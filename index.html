@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kamil Kowalewski — Korepetycje z Matematyki i Fizyki | AGH</title>
+    <meta name="description" content="Korepetycje online z matematyki i fizyki bez stresu — od szkoły podstawowej i matury rozszerzonej po analizę matematyczną na studiach i olimpiady. Kamil Karol Kowalewski (Informatyka Stosowana WFiIS AGH)." />
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0C0C0D',
+                        surface: '#151516',
+                        surfaceHover: '#1B1B1D',
+                        ink: '#EDEDED',
+                        muted: '#8E8E93',
+                        coral: '#FF7A59',
+                        coralHover: '#FF8D70'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    boxShadow: {
+                        'coral-glow': '0 0 34px -6px rgba(255, 122, 89, 0.28)',
+                        'card-elevated': '0 16px 42px -15px rgba(0, 0, 0, 0.72)'
+                    }
+                }
+            }
+        };
+    </script>
+
+
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-obsidian text-ink min-h-screen flex flex-col selection:bg-coral selection:text-obsidian relative">
+
+
+<div id="route-progress-bar"></div>
+
+
+<canvas id="global-science-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+<div class="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(12,12,13,0.06)_0%,rgba(12,12,13,0.52)_100%)]"></div>
+
+
+<header class="sticky top-0 z-50 bg-[#0C0C0D]/55 backdrop-blur-xl border-b border-white/[0.08]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-[72px] gap-2">
+
+
+            <a href="#/" data-route="/" class="group flex items-center gap-3 focus:outline-none shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-surface/60 backdrop-blur-md border border-white/10 group-hover:border-coral/60 flex items-center justify-center transition-all duration-300 shadow-sm">
+                    <span class="font-mono font-semibold text-coral text-base">∫dx</span>
+                </div>
+                <div class="flex flex-col">
+            <span class="font-display font-bold text-sm sm:text-base tracking-tight text-ink group-hover:text-white transition-colors">
+              Kamil Kowalewski
+            </span>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-muted">
+              Matematyka &amp; Fizyka
+            </span>
+                </div>
+            </a>
+
+
+            <nav id="desktop-nav" class="relative hidden lg:flex items-center gap-1" aria-label="Główna nawigacja">
+                <div id="nav-active-pill" class="opacity-0"></div>
+                <a href="#/" data-route="/" class="nav-link relative z-10 px-3 py-2 rounded-xl text-sm font-medium transition-colors duration-200">
+                    Start
+                </a>
+                <a href="#/zbiory-zadan/" data-route="/zbiory-zadan/" class="nav-link relative z-10 px-3 py-2 rounded-xl text-sm font-medium transition-colors duration-200">
+                    Zbiory zadań
+                </a>
+                <a href="#/matematyka/" data-route="/matematyka/" class="nav-link relative z-10 px-3 py-2 rounded-xl text-sm font-medium transition-colors duration-200">
+                    Matematyka
+                </a>
+                <a href="#/fizyka/" data-route="/fizyka/" class="nav-link relative z-10 px-3 py-2 rounded-xl text-sm font-medium transition-colors duration-200">
+                    Fizyka
+                </a>
+                <a href="#/o-mnie/" data-route="/o-mnie/" class="nav-link relative z-10 px-3 py-2 rounded-xl text-sm font-medium transition-colors duration-200">
+                    O mnie
+                </a>
+                <a href="#/kontakt/" data-route="/kontakt/" class="nav-link relative z-10 px-3 py-2 rounded-xl text-sm font-medium transition-colors duration-200">
+                    Kontakt
+                </a>
+            </nav>
+
+
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <button id="bg-intensity-btn" type="button" title="Przełącz intensywność obliczeń i rysunków w tle" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl glass-inset hover:border-coral/45 text-[11px] font-mono text-muted hover:text-ink transition-all cursor-pointer">
+                    <span id="bg-intensity-dot" class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+                    <span class="hidden sm:inline">Tło:</span>
+                    <span id="bg-intensity-label" class="text-coral font-semibold">Intensywne</span>
+                </button>
+
+                <a href="#/kontakt/" data-route="/kontakt/" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-sm transition-all duration-200 shadow-coral-glow active:scale-[0.98]">
+                    <span>Umów lekcję</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                </a>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Otwórz menu" class="lg:hidden p-2.5 rounded-xl glass-inset text-ink hover:border-coral/50 transition-colors cursor-pointer">
+                    <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                    <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/[0.08] bg-[#0C0C0D]/90 backdrop-blur-xl">
+        <div class="px-4 pt-3 pb-5 space-y-1.5">
+            <a href="#/" data-route="/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">1. Strona główna</a>
+            <a href="#/zbiory-zadan/" data-route="/zbiory-zadan/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">2. Zbiory zadań (PDF)</a>
+            <a href="#/matematyka/" data-route="/matematyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">3. Materiały z matematyki</a>
+            <a href="#/fizyka/" data-route="/fizyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">4. Materiały z fizyki</a>
+            <a href="#/o-mnie/" data-route="/o-mnie/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">5. O mnie</a>
+            <div class="pt-2">
+                <a href="#/kontakt/" data-route="/kontakt/" class="block w-full text-center px-4 py-3.5 rounded-xl bg-coral text-obsidian font-semibold text-base">
+                    6. Kontakt i terminy →
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+<div class="relative z-30 border-b border-white/[0.06] bg-[#0C0C0D]/35 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3 overflow-x-auto">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-muted mr-1 hidden sm:inline">Karty:</span>
+            <button type="button" data-route="/" class="quick-tab-btn px-2.5 py-1 rounded-lg font-mono text-xs transition-all cursor-pointer">/</button>
+            <button type="button" data-route="/zbiory-zadan/" class="quick-tab-btn px-2.5 py-1 rounded-lg font-mono text-xs transition-all cursor-pointer">/zbiory-zadan/</button>
+            <button type="button" data-route="/matematyka/" class="quick-tab-btn px-2.5 py-1 rounded-lg font-mono text-xs transition-all cursor-pointer">/matematyka/</button>
+            <button type="button" data-route="/fizyka/" class="quick-tab-btn px-2.5 py-1 rounded-lg font-mono text-xs transition-all cursor-pointer">/fizyka/</button>
+            <button type="button" data-route="/o-mnie/" class="quick-tab-btn px-2.5 py-1 rounded-lg font-mono text-xs transition-all cursor-pointer">/o-mnie/</button>
+            <button type="button" data-route="/kontakt/" class="quick-tab-btn px-2.5 py-1 rounded-lg font-mono text-xs transition-all cursor-pointer">/kontakt/</button>
+        </div>
+        <span class="hidden md:inline text-[11px] font-mono text-muted shrink-0">Klawisze <kbd class="px-1.5 py-0.5 rounded bg-surface/60 border border-white/10 text-ink">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-surface/60 border border-white/10 text-ink">6</kbd></span>
+    </div>
+</div>
+
+
+<main id="app-root" class="relative z-10 flex-grow"></main>
+
+
+<div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
+
+
+<div id="latex-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div class="card-surface w-full max-w-2xl rounded-2xl overflow-hidden shadow-card-elevated border border-white/15 animate-[pageReveal_0.25s_ease_forwards]">
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/[0.08] bg-[#111112]/85">
+            <span id="modal-badge" class="font-mono text-xs uppercase tracking-wider text-coral">ARKUSZ LATEX</span>
+            <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-white/5 transition-colors cursor-pointer" aria-label="Zamknij podgląd">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+            <div>
+                <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-ink"></h3>
+                <p id="modal-meta" class="text-xs font-mono text-muted mt-1"></p>
+            </div>
+
+            <div id="modal-problem-content" class="p-4 sm:p-5 rounded-xl glass-inset text-sm sm:text-base text-ink/95 leading-relaxed space-y-2 overflow-x-auto"></div>
+
+            <div id="modal-hint-box" class="hidden p-4 rounded-xl bg-coral/10 border border-coral/35 text-xs sm:text-sm text-ink/90 leading-relaxed">
+                <div class="font-mono text-xs uppercase tracking-wider text-coral mb-1">Wskazówka do rozwiązania:</div>
+                <div id="modal-hint-content"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-white/[0.08]">
+                <button id="modal-hint-btn" type="button" class="px-4 py-2.5 rounded-xl glass-inset hover:border-coral/45 font-mono text-xs text-coral transition-all cursor-pointer">
+                    Pokaż / ukryj wskazówkę
+                </button>
+                <button id="modal-download-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+                    <span>Pobierz pełny zbiór (.pdf)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="photo-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md">
+    <div class="card-surface w-full max-w-3xl rounded-2xl overflow-hidden shadow-card-elevated border border-white/15 animate-[pageReveal_0.25s_ease_forwards]">
+        <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.08] bg-[#111112]/80">
+            <span id="lightbox-tag" class="font-mono text-xs uppercase tracking-wider text-coral">GALERIA • PODGLĄD ZDJĘCIA</span>
+            <button id="lightbox-close-btn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-white/5 transition-colors cursor-pointer" aria-label="Zamknij zdjęcie">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="bg-[#09090A] flex items-center justify-center max-h-[70vh] overflow-hidden">
+            <img id="lightbox-img" src="" alt="" class="max-h-[70vh] w-auto object-contain" />
+        </div>
+        <div class="px-5 py-4 bg-[#111112]/85 border-t border-white/[0.08]">
+            <h3 id="lightbox-title" class="font-display font-bold text-base sm:text-lg text-ink"></h3>
+            <p id="lightbox-desc" class="text-xs sm:text-sm text-muted mt-1"></p>
+        </div>
+    </div>
+</div>
+
+
+<footer class="relative z-10 border-t border-white/[0.08] bg-[#0A0A0B]/60 backdrop-blur-xl mt-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/[0.08]">
+
+
+            <div class="md:col-span-5 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg glass-inset flex items-center justify-center font-mono text-coral text-sm font-semibold">
+                        ∑
+                    </div>
+                    <span class="font-display font-bold text-lg text-ink">Kamil Karol Kowalewski</span>
+                </div>
+                <p class="text-sm text-muted leading-relaxed max-w-sm">
+                    Korepetycje online z matematyki i fizyki bez stresu. Od egzaminu ósmoklasisty i matury rozszerzonej, po analizę matematyczną na studiach oraz olimpiady przedmiotowe.
+                </p>
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg glass-inset text-xs font-mono text-muted">
+                    <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+                    <span>AGH Kraków • Informatyka Stosowana (WFiIS)</span>
+                </div>
+            </div>
+
+
+            <div class="md:col-span-4 space-y-3">
+                <h4 class="text-xs font-mono uppercase tracking-wider text-muted">Mapa strony (6 kart)</h4>
+                <ul class="grid grid-cols-2 gap-2.5 text-sm">
+                    <li><a href="#/" data-route="/" class="text-ink/80 hover:text-coral transition-colors">/ Strona główna</a></li>
+                    <li><a href="#/zbiory-zadan/" data-route="/zbiory-zadan/" class="text-ink/80 hover:text-coral transition-colors">/ Zbiory zadań</a></li>
+                    <li><a href="#/matematyka/" data-route="/matematyka/" class="text-ink/80 hover:text-coral transition-colors">/ Matematyka</a></li>
+                    <li><a href="#/fizyka/" data-route="/fizyka/" class="text-ink/80 hover:text-coral transition-colors">/ Fizyka</a></li>
+                    <li><a href="#/o-mnie/" data-route="/o-mnie/" class="text-ink/80 hover:text-coral transition-colors">/ O mnie</a></li>
+                    <li><a href="#/kontakt/" data-route="/kontakt/" class="text-ink/80 hover:text-coral transition-colors">/ Kontakt</a></li>
+                </ul>
+            </div>
+
+
+            <div class="md:col-span-3 space-y-3">
+                <h4 class="text-xs font-mono uppercase tracking-wider text-muted">Szybki kontakt</h4>
+                <p class="text-xs font-mono text-ink break-all">kowalewski.kamil.korepetycje@gmail.com</p>
+                <p class="text-sm text-ink font-mono">+48 517 330 464</p>
+                <p class="text-xs text-muted">Zajęcia 100% online • IDroo, Miro, GoodNotes, Obsidian</p>
+                <div class="pt-1">
+                    <a href="#/kontakt/" data-route="/kontakt/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-coral hover:text-coralHover transition-colors">
+                        <span>Napisz wiadomość lub sprawdź terminy</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+            <p>© <span id="current-year">2026</span> Kamil Karol Kowalewski. Wszelkie prawa zastrzeżone.</p>
+            <div class="flex items-center gap-4 font-mono">
+                <span>Skróty: <kbd class="px-1.5 py-0.5 rounded bg-surface/60 border border-white/10 text-ink">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-surface/60 border border-white/10 text-ink">6</kbd></span>
+                <span class="text-coral">∀ε &gt; 0 ∃δ &gt; 0</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<script src="js/data.js"></script>
+<script src="js/components.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/pdf-engine.js"></script>
+<script src="js/labs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
