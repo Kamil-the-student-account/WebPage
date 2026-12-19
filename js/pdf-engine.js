@@ -76,16 +76,19 @@ const PdfEngine = (() => {
         PdfEngine.currentModalSetId = set.id;
 
         const titleEl = document.getElementById('modal-title');
-        const subEl = document.getElementById('modal-subtitle');
-        const probEl = document.getElementById('modal-problem');
-        const hintEl = document.getElementById('modal-hint');
-        const linesEl = document.getElementById('modal-lines');
+        const subEl = document.getElementById('modal-meta');
+        const probEl = document.getElementById('modal-problem-content');
+        const hintBox = document.getElementById('modal-hint-box');
+        const hintEl = document.getElementById('modal-hint-content');
 
         if (titleEl) titleEl.textContent = set.title;
-        if (subEl) subEl.textContent = `${set.categoryLabel} • ${set.fileName}`;
+        if (subEl) subEl.innerHTML = `<span>${set.categoryLabel}</span> • <span>${set.fileName}</span>`;
         if (probEl) probEl.innerHTML = set.previewProblem || '';
         if (hintEl) hintEl.innerHTML = set.previewHint || '';
-        if (linesEl) linesEl.textContent = (set.pdfLines || []).join('\n');
+        if (hintBox) hintBox.classList.add('hidden');
+        const hintButton = document.getElementById('modal-hint-btn');
+        if (hintButton) hintButton.disabled = !set.previewHint;
+        I18n.apply(modal);
 
         modal.classList.remove('hidden');
         modal.classList.add('flex');

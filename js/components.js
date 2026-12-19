@@ -28,7 +28,7 @@ const Components = {
                   <h3 class="font-display font-bold text-base text-ink">${rev.name}</h3>
                   <span class="px-2 py-0.5 rounded-md glass-inset text-[10px] font-mono text-muted">Zweryfikowana opinia</span>
                 </div>
-                <p class="text-xs font-mono text-muted mt-0.5">${rev.date} • ${rev.subjectTag}</p>
+                <p class="text-xs font-mono text-muted mt-0.5"><span>${rev.date}</span> • <span>${rev.subjectTag}</span></p>
               </div>
             </div>
             <div class="shrink-0">
@@ -37,7 +37,7 @@ const Components = {
           </div>
 
           <p class="text-sm text-ink/90 leading-relaxed italic">
-            „${rev.text}”
+            <span>„</span><span>${rev.text}</span><span>”</span>
           </p>
         </div>
       </article>
@@ -74,7 +74,7 @@ const Components = {
             <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-xs text-coral">
               ${set.categoryLabel}
             </span>
-            <span class="text-xs font-mono text-muted">${set.pages} • ${set.tasksCount} zadań</span>
+            <span class="text-xs font-mono text-muted"><span>${set.pages}</span> • ${set.tasksCount} <span>zadań</span></span>
           </div>
 
           <h2 class="font-display font-bold text-xl text-ink">${set.title}</h2>
@@ -169,7 +169,7 @@ const Components = {
           />
           <div class="absolute top-3 left-3">
             <span class="px-2.5 py-1 rounded-lg bg-[#0C0C0D]/80 backdrop-blur-md border border-white/10 font-mono text-[10px] text-coral">
-              ${photo.tag}
+              <span>${photo.tag}</span>
             </span>
           </div>
         </div>

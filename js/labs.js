@@ -7,26 +7,57 @@ const Labs = {
         const canvas = document.getElementById('global-science-canvas');
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
+        const formulaLayer = document.getElementById('global-science-formulas');
+        if (!formulaLayer) return;
 
         let width = 0;
         let height = 0;
         let time = 0;
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
         const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
 
         const analysisFormulas = [
-            { tex: '∮_∂Σ F · dr = ∬_Σ (∇ × F) · dS', sub: 'Twierdzenie Stokesa', rx: 0.05, ry: 0.12, phase: 0.0, coral: true },
-            { tex: '∭_V (∇ · F) dV = ∯_∂V F · dS', sub: 'Twierdzenie Gaussa-Ostrogradskiego', rx: 0.65, ry: 0.10, phase: 1.1, coral: false },
-            { tex: 'f̂(ξ) = ∫_{-∞}^{∞} f(x) e^{-2πi x ξ} dx', sub: 'Transformata Fouriera', rx: 0.58, ry: 0.34, phase: 2.2, coral: true },
-            { tex: 'f(z₀) = (1 / 2πi) ∮_γ f(z)/(z - z₀) dz', sub: 'Wzór całkowy Cauchy’ego', rx: 0.04, ry: 0.42, phase: 3.1, coral: false },
-            { tex: '∫_{-∞}^{∞} e^{-x²} dx = √π', sub: 'Całka Gaussa', rx: 0.74, ry: 0.62, phase: 4.0, coral: true },
-            { tex: '∀ε > 0  ∃δ > 0 : 0 < |x - x₀| < δ ⇒ |f(x) - L| < ε', sub: 'Definicja granicy Cauchy’ego', rx: 0.08, ry: 0.72, phase: 4.8, coral: false },
-            { tex: 'iℏ ∂ψ/∂t = [ -(ℏ²/2m)∇² + V(r,t) ] ψ', sub: 'Równanie Schrödingera', rx: 0.35, ry: 0.22, phase: 1.7, coral: false },
-            { tex: '∇²u = (1/c²) ∂²u/∂t²', sub: 'Równanie falowe d’Alemberta', rx: 0.38, ry: 0.56, phase: 2.9, coral: true },
-            { tex: 'd/dt (∂L/∂q̇_k) - ∂L/∂q_k = 0', sub: 'Równania Eulera-Lagrange’a', rx: 0.62, ry: 0.86, phase: 5.4, coral: false },
-            { tex: 'e^{iπ} + 1 = 0,   ζ(s) = ∑_{n=1}^{∞} n^{-s}', sub: 'Tożsamość Eulera & Funkcja Dzeta', rx: 0.06, ry: 0.90, phase: 0.8, coral: true },
-            { tex: '∇ × E = -∂B/∂t,   ∇ × B = μ₀J + μ₀ε₀ ∂E/∂t', sub: 'Równania Maxwella', rx: 0.34, ry: 0.82, phase: 3.6, coral: false },
-            { tex: 'f(x) = ∑_{n=0}^{∞} [ f^{(n)}(a) / n! ] (x - a)^n', sub: 'Szereg Taylora', rx: 0.36, ry: 0.41, phase: 2.4, coral: false }
+            { tex: '\\oint_{\\partial \\Sigma} \\mathbf{F} \\cdot d\\mathbf{r} = \\iint_{\\Sigma} (\\nabla \\times \\mathbf{F}) \\cdot d\\mathbf{S}', rx: 0.05, ry: 0.12, phase: 0.0, coral: true },
+            { tex: '\\iiint_V (\\nabla \\cdot \\mathbf{F})\\,dV = \\oiint_{\\partial V} \\mathbf{F} \\cdot d\\mathbf{S}', rx: 0.65, ry: 0.10, phase: 1.1, coral: false },
+            { tex: '\\hat{f}(\\xi) = \\int_{-\\infty}^{\\infty} f(x)e^{-2\\pi i x\\xi}\\,dx', rx: 0.58, ry: 0.34, phase: 2.2, coral: true },
+            { tex: 'f(z_0) = \\frac{1}{2\\pi i} \\oint_{\\gamma} \\frac{f(z)}{z-z_0}\\,dz', rx: 0.04, ry: 0.42, phase: 3.1, coral: false },
+            { tex: '\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}', rx: 0.74, ry: 0.62, phase: 4.0, coral: true },
+            { tex: '\\forall \\varepsilon > 0\\;\\exists \\delta > 0:\\;0 < |x-x_0| < \\delta \\Rightarrow |f(x)-L| < \\varepsilon', rx: 0.08, ry: 0.72, phase: 4.8, coral: false },
+            { tex: 'i\\hbar\\frac{\\partial\\psi}{\\partial t} = \\left[-\\frac{\\hbar^2}{2m}\\nabla^2 + V(\\mathbf{r},t)\\right]\\psi', rx: 0.35, ry: 0.22, phase: 1.7, coral: false },
+            { tex: '\\nabla^2 u = \\frac{1}{c^2}\\frac{\\partial^2 u}{\\partial t^2}', rx: 0.38, ry: 0.56, phase: 2.9, coral: true },
+            { tex: '\\frac{d}{dt}\\left(\\frac{\\partial L}{\\partial\\dot{q}_k}\\right) - \\frac{\\partial L}{\\partial q_k} = 0', rx: 0.62, ry: 0.86, phase: 5.4, coral: false },
+            { tex: 'e^{i\\pi} + 1 = 0,\\quad \\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^s}', rx: 0.06, ry: 0.90, phase: 0.8, coral: true },
+            { tex: '\\nabla \\times \\mathbf{E} = -\\frac{\\partial\\mathbf{B}}{\\partial t},\\quad \\nabla \\times \\mathbf{B} = \\mu_0\\mathbf{J} + \\mu_0\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}', rx: 0.34, ry: 0.82, phase: 3.6, coral: false },
+            { tex: 'f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x-a)^n', rx: 0.36, ry: 0.41, phase: 2.4, coral: false },
+            { tex: '\\ddot{x} + 2\\beta\\dot{x} + \\omega_0^2x = 0', rx: 0.14, ry: 0.30, offsetX: -44, offsetY: -26, phase: 1.8, coral: false },
+            { tex: '\\frac{dA}{dt} = \\frac{L}{2m} = \\mathrm{const}', rx: 0.82, ry: 0.76, offsetX: -52, offsetY: 58, phase: 3.2, coral: false },
+            { tex: 'L = T - V', rx: 0.50, ry: 0.74, offsetX: -22, offsetY: -12, phase: 0.9, coral: false }
         ];
+
+        const formulaElements = analysisFormulas.map((item) => {
+            const element = document.createElement('span');
+            element.className = 'background-formula';
+            element.style.color = item.coral ? '#ff7a59' : '#ededed';
+            formulaLayer.appendChild(element);
+            return element;
+        });
+
+        function renderBackgroundFormulas(retriesLeft = 50) {
+            if (typeof window.katex === 'undefined' || typeof window.katex.render !== 'function') {
+                if (retriesLeft > 0) {
+                    setTimeout(() => renderBackgroundFormulas(retriesLeft - 1), 100);
+                } else {
+                    console.error('KaTeX did not load; background formulas could not be formatted.');
+                }
+                return;
+            }
+
+            analysisFormulas.forEach((item, index) => {
+                window.katex.render(item.tex, formulaElements[index], { throwOnError: false });
+            });
+        }
+
+        renderBackgroundFormulas();
 
         function resize() {
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -143,9 +174,6 @@ const Labs = {
             ctx.fillStyle = `rgba(255, 122, 89, ${a(0.45)})`;
             ctx.fill();
 
-            ctx.font = '9px "JetBrains Mono", monospace';
-            ctx.fillStyle = `rgba(237, 237, 237, ${a(0.26)})`;
-            ctx.fillText('ẍ + 2βẋ + ω₀²x = 0', -44, -26);
             ctx.restore();
         }
 
@@ -189,9 +217,6 @@ const Labs = {
             ctx.fillStyle = `rgba(237, 237, 237, ${a(0.42)})`;
             ctx.fill();
 
-            ctx.font = '9px "JetBrains Mono", monospace';
-            ctx.fillStyle = `rgba(237, 237, 237, ${a(0.26)})`;
-            ctx.fillText('dA/dt = L / 2m = const', -52, 58);
             ctx.restore();
         }
 
@@ -306,9 +331,6 @@ const Labs = {
             ctx.fillStyle = `rgba(255, 122, 89, ${a(0.42)})`;
             ctx.fill();
 
-            ctx.font = '9px "JetBrains Mono", monospace';
-            ctx.fillStyle = `rgba(237, 237, 237, ${a(0.22)})`;
-            ctx.fillText('L = T - V', -22, -12);
             ctx.restore();
         }
 
@@ -330,29 +352,31 @@ const Labs = {
             drawDoublePendulum(width * 0.50 - mouse.x * 0.5, height * 0.74 - mouse.y * 0.5, diagScale, time);
 
             analysisFormulas.forEach((item, idx) => {
+                const element = formulaElements[idx];
+                const formulaWidth = element.offsetWidth;
+                if (!formulaWidth) return;
+
                 const driftX = Math.sin(time * 0.35 + item.phase) * 15 - mouse.x * (0.28 + (idx % 3) * 0.12);
                 const driftY = Math.cos(time * 0.28 + item.phase) * 11 - mouse.y * (0.28 + (idx % 3) * 0.12);
-                const x = width * item.rx + driftX;
-                const y = height * item.ry + driftY;
-
                 const cycle = (Math.sin(time * 0.44 + item.phase) + 1) * 0.5;
-                const revealRatio = Math.min(1, 0.45 + cycle * 0.75);
-                const visibleChars = Math.max(5, Math.floor(item.tex.length * revealRatio));
-                const partialTex = item.tex.slice(0, visibleChars);
+                const scale = Math.min(1, Math.max(0, width - 24) / formulaWidth);
+                const scaledWidth = formulaWidth * scale;
+                const desiredX = width * item.rx + (item.offsetX || 0) + driftX;
+                const x = Math.max(12, Math.min(width - scaledWidth - 12, desiredX));
+                const y = Math.max(16, Math.min(height - 16, height * item.ry + (item.offsetY || 0) + driftY));
 
-                ctx.font = isMobile ? '11px "JetBrains Mono", monospace' : '13px "JetBrains Mono", monospace';
-                ctx.fillStyle = item.coral
-                    ? `rgba(255, 122, 89, ${a(0.15 + cycle * 0.10)})`
-                    : `rgba(237, 237, 237, ${a(0.11 + cycle * 0.08)})`;
-                ctx.fillText(partialTex, x, y);
-
-                ctx.font = isMobile ? '9px "JetBrains Mono", monospace' : '10px "JetBrains Mono", monospace';
-                ctx.fillStyle = `rgba(142, 142, 147, ${a(0.16)})`;
-                ctx.fillText(`// ${item.sub}`, x, y + 15);
+                element.style.left = `${x}px`;
+                element.style.top = `${y}px`;
+                element.style.opacity = String(a(item.coral ? 0.15 + cycle * 0.10 : 0.11 + cycle * 0.08));
+                element.style.transform = `translateY(-50%) scale(${scale})`;
             });
 
-            requestAnimationFrame(renderLoop);
+            if (!motionPreference.matches) requestAnimationFrame(renderLoop);
         }
+
+        motionPreference.addEventListener('change', (event) => {
+            if (!event.matches) requestAnimationFrame(renderLoop);
+        });
 
         resize();
         renderLoop();

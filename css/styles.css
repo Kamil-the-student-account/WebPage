@@ -36,6 +36,136 @@ body {
     overflow-x: clip;
 }
 
+:focus-visible {
+    outline: 2px solid #ff7a59 !important;
+    outline-offset: 3px;
+}
+
+#contact-form input:not([type="hidden"]):not([type="radio"]),
+#contact-form select,
+#contact-form textarea {
+    color: #fff;
+    color-scheme: dark;
+    background-color: #101114;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    caret-color: #ff7a59;
+}
+
+#contact-form input::placeholder,
+#contact-form textarea::placeholder {
+    color: #b8bfcc;
+    opacity: 1;
+}
+
+#contact-form select option {
+    color: #fff;
+    background-color: #101114;
+}
+
+#contact-form input:not([type="hidden"]):not([type="radio"]):focus,
+#contact-form select:focus,
+#contact-form textarea:focus {
+    border-color: #ff7a59;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 122, 89, 0.2);
+}
+
+.background-formula {
+    position: absolute;
+    display: block;
+    color: #ededed;
+    font-size: clamp(9px, 1vw, 13px);
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: left center;
+    white-space: nowrap;
+    will-change: left, top, opacity, transform;
+}
+
+.background-formula .katex {
+    color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html,
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.privacy-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 1.25rem;
+}
+
+.privacy-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: min(100%, 900px);
+    margin: 0 auto;
+}
+
+.privacy-header a,
+.privacy-content a {
+    color: #ff7a59;
+}
+
+.privacy-header a:hover,
+.privacy-content a:hover {
+    color: #ff8d70;
+}
+
+.privacy-language {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.privacy-language button {
+    padding: 0.45rem 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 0.6rem;
+    color: #a1a7b5;
+    background: #151516;
+    cursor: pointer;
+}
+
+.privacy-language button[aria-pressed="true"] {
+    color: #0c0c0d;
+    background: #ff7a59;
+    font-weight: 700;
+}
+
+.privacy-content {
+    width: min(100%, 800px);
+    margin: 3rem auto;
+}
+
+.privacy-content h1 {
+    margin: 1rem 0 0.5rem;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    line-height: 1.15;
+}
+
+.privacy-content h2 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.15rem;
+}
+
+.privacy-content p {
+    color: var(--text-secondary);
+    line-height: 1.75;
+}
+
 
 header nav a,
 header nav button {

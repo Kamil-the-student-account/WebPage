@@ -59,7 +59,7 @@ const Pages = {
             </div>
 
             <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-tight text-ink">
-              Matematyka i fizyka <span class="text-coral">bez stresu</span> — od podstaw po olimpiady.
+              Matematyka i fizyka <span class="text-coral">bez stresu</span> - od podstaw po olimpiady.
             </h1>
 
             <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
@@ -85,7 +85,7 @@ const Pages = {
                   <div class="space-y-0.5 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="text-[11px] font-mono uppercase tracking-wider text-coral">Nowy zbiór LaTeX</span>
-                      <span class="text-[11px] font-mono text-muted">• ${set.tasksCount} zadań</span>
+                      <span class="text-[11px] font-mono text-muted">• ${set.tasksCount} <span>zadań</span></span>
                     </div>
                     <div class="font-display font-bold text-sm sm:text-base text-ink truncate">${set.title}</div>
                   </div>
@@ -108,7 +108,7 @@ const Pages = {
               <div data-lightbox-photo="photo-me" class="group relative rounded-2xl overflow-hidden aspect-[4/4] bg-[#0F0F10] cursor-pointer border border-white/10">
                 <img
                   src="52ae78ee-622f-4dac-8ff9-59b042701d9f.jpg"
-                  alt="Kamil Karol Kowalewski — korepetytor matematyki i fizyki"
+                  alt="Kamil Karol Kowalewski - korepetytor matematyki i fizyki"
                   onerror="this.onerror=null;this.src='https://placehold.co/600x600/151516/FF7A59?text=Kamil+Kowalewski';"
                   class="w-full h-full object-cover object-center photo-card-img"
                 />
@@ -259,7 +259,7 @@ const Pages = {
             Autorskie zbiory zadań <span class="text-coral">(PDF)</span>
           </h1>
           <p class="text-base sm:text-lg text-muted leading-relaxed">
-            Wszystkie arkusze przygotowuję osobiście w systemie <span class="font-mono text-ink">LaTeX</span> — w tym 4 obszerne zbiory po 100 zadań z analizy matematycznej (Wrzesień 2026) oraz zestawy maturalne. Poniżej znajdziesz też bezpośrednie odnośniki do oficjalnych arkuszy na <a href="https://arkusze.pl/" target="_blank" rel="noopener noreferrer" class="text-coral underline hover:text-coralHover">arkusze.pl</a>.
+            Wszystkie arkusze przygotowuję osobiście w systemie <span class="font-mono text-ink">LaTeX</span> - w tym 4 obszerne zbiory po 100 zadań z analizy matematycznej (Wrzesień 2026) oraz zestawy maturalne. Poniżej znajdziesz też bezpośrednie odnośniki do oficjalnych arkuszy na <a href="https://arkusze.pl/" target="_blank" rel="noopener noreferrer" class="text-coral underline hover:text-coralHover">arkusze.pl</a>.
           </p>
         </div>
 
@@ -620,10 +620,10 @@ const Pages = {
                 Nazywam się <strong class="text-ink">Kamil Karol Kowalewski</strong> i zajmuję się matematyką, fizyką oraz naukami informatycznymi i wokółekonomicznymi. Obecnie studiuję <strong class="text-coral">Informatykę Stosowaną</strong> na Wydziale Fizyki i Informatyki Stosowanej <strong class="text-ink">Akademii Górniczo-Hutniczej im. Stanisława Staszica w Krakowie</strong>, gdzie działam również w sekcji olimpijskiej Matematycznego Koła Studenckiego (SKM).
               </p>
               <p>
-                Wcześniej uczęszczałem do <strong class="text-ink">VIII Liceum Ogólnokształcącego w Katowicach</strong>, należąc do klasy olimpijskiej w tzw. „Piku”. W latach 2024–2025 uczestniczyłem także w grupie olimpijskiej Uniwersytetu Jagiellońskiego, brałem udział w laboratoriach chemicznych, kursie naukowym Explory oraz licznych olimpiadach — zdobywając <strong class="text-ink">2 tytuły laureata</strong> i <strong class="text-ink">4-krotnie awansując do finałów</strong>.
+                Wcześniej uczęszczałem do <strong class="text-ink">VIII Liceum Ogólnokształcącego w Katowicach</strong>, należąc do klasy olimpijskiej w tzw. „Piku”. W latach 2024–2025 uczestniczyłem także w grupie olimpijskiej Uniwersytetu Jagiellońskiego, brałem udział w laboratoriach chemicznych, kursie naukowym Explory oraz licznych olimpiadach - zdobywając <strong class="text-ink">2 tytuły laureata</strong> i <strong class="text-ink">4-krotnie awansując do finałów</strong>.
               </p>
               <p class="text-muted">
-                Uczeniem matematyki i fizyki zajmuję się od 4 lat — w tym czasie pomogłem już blisko 100 osobom na bardzo różnych etapach edukacji. Na co dzień rozwijam się także w obszarze data science i nowoczesnych technologii.
+                Uczeniem matematyki i fizyki zajmuję się od 4 lat - w tym czasie pomogłem już blisko 100 osobom na bardzo różnych etapach edukacji. Na co dzień rozwijam się także w obszarze data science i nowoczesnych technologii.
               </p>
             </div>
 
@@ -726,7 +726,7 @@ const Pages = {
             Napisz i umówmy <span class="text-coral">pierwsze zajęcia</span>
           </h1>
           <p class="text-base sm:text-lg text-muted leading-relaxed">
-            Wypełnij krótki formularz poniżej — wiadomość zostanie wysłana bezpośrednio na mój adres <span class="font-mono text-ink">kowalewski.kamil.korepetycje@gmail.com</span>. Możesz też zadzwonić lub napisać SMS.
+            Wypełnij krótki formularz poniżej - wiadomość zostanie wysłana bezpośrednio na mój adres <span class="font-mono text-ink">kowalewski.kamil.korepetycje@gmail.com</span>. Możesz też zadzwonić lub napisać SMS.
           </p>
         </div>
 
@@ -746,9 +746,12 @@ const Pages = {
               </div>
 
               <div class="p-3.5 rounded-xl glass-inset flex items-center justify-between gap-2">
-                <div>
-                  <div class="text-[11px] font-mono text-muted">Telefon / SMS / WhatsApp</div>
-                  <div class="text-sm font-mono text-ink">+48 517 330 464</div>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-mono text-muted">Telefon / SMS</div>
+                  <div class="flex flex-wrap items-center gap-x-3">
+                    <a href="tel:+48517330464" class="text-sm font-mono text-ink hover:text-coral transition-colors">+48 517 330 464</a>
+                    <a href="sms:+48517330464" class="text-xs font-mono text-coral hover:text-coralHover transition-colors">Napisz SMS</a>
+                  </div>
                 </div>
                 <button id="copy-phone-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-coral/15 hover:bg-coral/25 border border-coral/35 text-xs font-mono text-coral transition-colors cursor-pointer">
                   Kopiuj
@@ -784,26 +787,31 @@ const Pages = {
           </div>
 
           <div class="lg:col-span-7 stagger-item" style="animation-delay: 160ms;">
-            <form id="contact-form" class="card-surface rounded-3xl p-6 sm:p-8 space-y-5">
+            <form id="contact-form" method="POST" action="https://formsubmit.co/kowalewski.kamil.korepetycje@gmail.com" class="card-surface rounded-3xl p-6 sm:p-8 space-y-5">
+              <input type="hidden" name="_subject" value="Nowe zapytanie o korepetycje" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input id="lead-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
               <div class="border-b border-white/[0.08] pb-4">
                 <h2 class="font-display font-bold text-xl sm:text-2xl text-ink">Formularz zgłoszeniowy</h2>
                 <p class="text-xs text-muted mt-1">Odpowiadam zazwyczaj tego samego dnia.</p>
+                <p class="text-xs text-muted mt-2">Administratorem danych jest Kamil Karol Kowalewski. Szczegóły znajdziesz w <a href="polityka-prywatnosci.html" class="text-coral underline hover:text-coralHover">polityce prywatności</a>.</p>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="space-y-1.5">
                   <label for="lead-name" class="block text-xs font-mono text-muted">Twoje imię *</label>
-                  <input id="lead-name" type="text" required placeholder="np. Michał" class="w-full px-4 py-3 rounded-xl glass-inset text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-coral transition-colors" />
+                  <input id="lead-name" name="Imie" type="text" required placeholder="np. Michał" class="w-full px-4 py-3 rounded-xl glass-inset text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-coral transition-colors" />
                 </div>
                 <div class="space-y-1.5">
                   <label for="lead-email" class="block text-xs font-mono text-muted">Twój adres e-mail *</label>
-                  <input id="lead-email" type="email" required placeholder="np. michal@gmail.com" class="w-full px-4 py-3 rounded-xl glass-inset text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-coral transition-colors" />
+                  <input id="lead-email" name="email" type="email" required placeholder="np. michal@gmail.com" class="w-full px-4 py-3 rounded-xl glass-inset text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-coral transition-colors" />
                 </div>
               </div>
 
               <div class="space-y-1.5">
                 <label for="lead-contact" class="block text-xs font-mono text-muted">Telefon / Discord / Messenger (opcjonalnie)</label>
-                <input id="lead-contact" type="text" placeholder="np. +48 600 000 000 lub nick na Discordzie" class="w-full px-4 py-3 rounded-xl glass-inset text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-coral transition-colors" />
+                <input id="lead-contact" name="Telefon_lub_komunikator" type="text" placeholder="np. +48 600 000 000 lub nick na Discordzie" class="w-full px-4 py-3 rounded-xl glass-inset text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-coral transition-colors" />
               </div>
 
               <div class="space-y-2">
@@ -833,7 +841,7 @@ const Pages = {
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="space-y-1.5">
                   <label for="lead-level" class="block text-xs font-mono text-muted">Etap edukacji</label>
-                  <select id="lead-level" class="w-full px-4 py-3 rounded-xl glass-inset bg-[#151516] text-sm text-ink focus:outline-none focus:border-coral transition-colors">
+                  <select id="lead-level" name="Poziom" class="w-full px-4 py-3 rounded-xl glass-inset bg-[#151516] text-sm text-ink focus:outline-none focus:border-coral transition-colors">
                     <option value="Matura Rozszerzona">Matura Rozszerzona</option>
                     <option value="Matura Podstawowa">Matura Podstawowa</option>
                     <option value="Szkoła średnia (bieżący materiał)">Szkoła średnia (bieżący materiał)</option>
@@ -845,7 +853,7 @@ const Pages = {
 
                 <div class="space-y-1.5">
                   <label for="lead-slot" class="block text-xs font-mono text-muted">Preferowany termin</label>
-                  <select id="lead-slot" class="w-full px-4 py-3 rounded-xl glass-inset bg-[#151516] text-sm text-ink focus:outline-none focus:border-coral transition-colors">
+                  <select id="lead-slot" name="Preferowany_termin" class="w-full px-4 py-3 rounded-xl glass-inset bg-[#151516] text-sm text-ink focus:outline-none focus:border-coral transition-colors">
                     <option value="Sobota do południa (najwięcej miejsc)">Sobota do południa (najwięcej miejsc)</option>
                     <option value="Dni powszednie (16:00 – 19:00)">Dni powszednie (16:00 – 19:00)</option>
                     <option value="Dni powszednie wieczorem (19:00 – 21:30)">Dni powszednie wieczorem (19:00 – 21:30)</option>
@@ -856,7 +864,7 @@ const Pages = {
 
               <div class="space-y-1.5">
                 <label for="lead-notes" class="block text-xs font-mono text-muted">Wiadomość / cel zajęć</label>
-                <textarea id="lead-notes" rows="4" placeholder="Napisz krótko, nad czym chcesz popracować (np. przygotowanie do matury z fizyki, całki na studiach, nadrobienie zaległości)..." class="w-full px-4 py-3 rounded-xl glass-inset text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-coral transition-colors"></textarea>
+                <textarea id="lead-notes" name="Wiadomosc" rows="4" placeholder="Napisz krótko, nad czym chcesz popracować (np. przygotowanie do matury z fizyki, całki na studiach, nadrobienie zaległości)..." class="w-full px-4 py-3 rounded-xl glass-inset text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:border-coral transition-colors"></textarea>
               </div>
 
               <button id="contact-submit-btn" type="submit" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-bold text-sm sm:text-base transition-all shadow-coral-glow cursor-pointer">

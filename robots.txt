@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://korepetycje-kowalewski.pl/sitemap.xml

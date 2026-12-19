@@ -13,7 +13,8 @@ function showToast(title, message) {
       <p class="text-xs text-muted leading-relaxed">${message}</p>
     </div>
   `;
-    container.appendChild(toast);
+  I18n.apply(toast);
+  container.appendChild(toast);
 
     setTimeout(() => {
         toast.style.opacity = '0';
@@ -75,11 +76,11 @@ function openPhotoLightbox(photoId) {
     const photo = DataStore.galleryPhotos.find((p) => p.id === photoId);
     if (!photo) return;
     const box = document.getElementById('photo-lightbox');
-    document.getElementById('lightbox-tag').textContent = `${photo.tag} • POWIĘKSZENIE`;
+    document.getElementById('lightbox-tag').innerHTML = `<span>${photo.tag}</span> • <span>POWIĘKSZENIE</span>`;
     const img = document.getElementById('lightbox-img');
     img.onerror = () => {
         img.onerror = null;
-        img.src = `https://placehold.co/800x600/151516/FF7A59?text=${encodeURIComponent(photo.tag)}`;
+        img.src = `https://placehold.co/800x600/151516/FF7A59?text=${encodeURIComponent(I18n.t(photo.tag))}`;
     };
     img.src = photo.src;
     img.alt = photo.title;
@@ -87,6 +88,7 @@ function openPhotoLightbox(photoId) {
     document.getElementById('lightbox-desc').textContent = photo.description;
     box.classList.remove('hidden');
     box.classList.add('flex');
+    I18n.apply(box);
 }
 
 function closePhotoLightbox() {
@@ -127,7 +129,7 @@ function initScrollAnimations(root) {
             const progress = Math.min((now - startTime) / duration, 1);
             const eased = 1 - Math.pow(1 - progress, 3);
             const currentVal = Math.round(eased * target);
-            counterEl.textContent = `${currentVal}${suffix}`;
+            counterEl.textContent = `${currentVal}${suffix ? `${suffix.startsWith(' ') ? ' ' : ''}${I18n.t(suffix.trim())}` : ''}`;
             if (progress < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
@@ -234,6 +236,45 @@ function bindProblemSetsEvents(root) {
     });
 }
 
+function buildContactSummary(submission) {
+    const { name, email, contact, subject, level, slot, notes } = submission;
+    return [
+        I18n.t('Dzień dobry Panie Kamilu,'),
+        I18n.t('chciałbym/chciałabym umówić korepetycje online.'),
+        `${I18n.t('• Imię: ')}${name}`,
+        `${I18n.t('• E-mail zwrotny: ')}${email}`,
+        contact ? `${I18n.t('• Telefon / komunikator: ')}${contact}` : null,
+        `${I18n.t('• Przedmiot: ')}${I18n.t(subject)}`,
+        `${I18n.t('• Poziom: ')}${I18n.t(level)}`,
+        `${I18n.t('• Preferowany termin: ')}${I18n.t(slot)}`,
+        notes ? `${I18n.t('• Wiadomość: ')}${notes}` : null
+    ].filter(Boolean).join('\n');
+}
+
+function refreshContactSubmission(form) {
+    const submission = form && form.__submission;
+    const elements = form && form.__submissionElements;
+    if (!submission) return;
+
+    const submitText = form.querySelector('#contact-submit-text');
+    if (submitText) {
+        submitText.textContent = I18n.t(submission.sending ? 'Wysyłanie wiadomości na e-mail...' : 'Wyślij wiadomość na e-mail');
+    }
+    if (!elements) return;
+
+    const summary = buildContactSummary(submission);
+    const mailSubject = `${I18n.t('[Korepetycje]')} ${I18n.t(submission.subject)} (${I18n.t(submission.level)}) - ${submission.name}`;
+    elements.pre.textContent = summary;
+    elements.mailtoLink.href = `mailto:kowalewski.kamil.korepetycje@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(summary)}`;
+    elements.smsLink.href = `sms:+48517330464?body=${encodeURIComponent(summary)}`;
+
+    if (submission.status === 'sent') {
+        elements.statusBadge.textContent = I18n.t('✓ Wysłano na kowalewski.kamil.korepetycje@gmail.com');
+    } else if (submission.status === 'fallback') {
+        elements.statusBadge.textContent = I18n.t('⚠ Tryb awaryjny - wyślij przez swój program pocztowy lub SMS');
+    }
+}
+
 function bindContactEvents(root) {
     const copyEmailBtn = root.querySelector('#copy-email-btn');
     if (copyEmailBtn) {
@@ -261,33 +302,28 @@ function bindContactEvents(root) {
             const level = root.querySelector('#lead-level').value;
             const slot = root.querySelector('#lead-slot').value;
             const notes = root.querySelector('#lead-notes').value.trim();
+            const honeypot = root.querySelector('#lead-honey').value;
 
             const submitBtn = root.querySelector('#contact-submit-btn');
             const submitText = root.querySelector('#contact-submit-text');
 
-            const summary = [
-                `Dzień dobry Panie Kamilu,`,
-                `chciałbym/chciałabym umówić korepetycje online.`,
-                `• Imię: ${name}`,
-                `• E-mail zwrotny: ${email}`,
-                contact ? `• Telefon / komunikator: ${contact}` : null,
-                `• Przedmiot: ${subject}`,
-                `• Poziom: ${level}`,
-                `• Preferowany termin: ${slot}`,
-                notes ? `• Wiadomość: ${notes}` : null
-            ].filter(Boolean).join('\n');
+            const submission = { name, email, contact, subject, level, slot, notes };
+            submission.sending = true;
+            form.__submission = submission;
+            const summary = buildContactSummary(submission);
 
             submitBtn.disabled = true;
             submitBtn.classList.add('opacity-75', 'cursor-wait');
-            submitText.textContent = 'Wysyłanie wiadomości na e-mail...';
+            submitText.textContent = I18n.t('Wysyłanie wiadomości na e-mail...');
 
             const box = root.querySelector('#contact-summary-box');
             const statusBadge = root.querySelector('#contact-status-badge');
             const pre = root.querySelector('#contact-summary-text');
             const mailtoLink = root.querySelector('#mailto-direct-link');
             const smsLink = root.querySelector('#sms-direct-link');
+            form.__submissionElements = { pre, mailtoLink, smsLink, statusBadge };
 
-            const mailSubject = `[Korepetycje] ${subject} (${level}) — ${name}`;
+            const mailSubject = `${I18n.t('[Korepetycje]')} ${I18n.t(subject)} (${I18n.t(level)}) - ${name}`;
             pre.textContent = summary;
             mailtoLink.href = `mailto:kowalewski.kamil.korepetycje@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(summary)}`;
             smsLink.href = `sms:+48517330464?body=${encodeURIComponent(summary)}`;
@@ -303,20 +339,27 @@ function bindContactEvents(root) {
                         _subject: mailSubject,
                         _template: 'table',
                         _captcha: 'false',
+                        _honey: honeypot,
                         _replyto: email,
                         Imie: name,
                         Email_zwrotny: email,
-                        Telefon_lub_komunikator: contact || 'Nie podano',
-                        Przedmiot: subject,
-                        Poziom: level,
-                        Preferowany_termin: slot,
+                        Telefon_lub_komunikator: contact || I18n.t('Nie podano'),
+                        Przedmiot: I18n.t(subject),
+                        Poziom: I18n.t(level),
+                        Preferowany_termin: I18n.t(slot),
                         Wiadomosc: notes
                     })
                 });
 
-                if (!response.ok) throw new Error('Błąd odpowiedzi serwera pocztowego');
+                const result = await response.json();
+                if (!response.ok || !result || (result.success !== true && result.success !== 'true')) {
+                    throw new Error(result && typeof result.message === 'string'
+                        ? result.message
+                        : 'Serwer pocztowy nie potwierdził wysłania wiadomości');
+                }
 
-                statusBadge.textContent = '✓ Wysłano na kowalewski.kamil.korepetycje@gmail.com';
+                form.__submission.status = 'sent';
+                statusBadge.textContent = I18n.t('✓ Wysłano na kowalewski.kamil.korepetycje@gmail.com');
                 box.classList.remove('hidden');
                 form.reset();
 
@@ -324,8 +367,10 @@ function bindContactEvents(root) {
                     'Wiadomość została wysłana!',
                     'Twoje zgłoszenie trafiło na adres kowalewski.kamil.korepetycje@gmail.com.'
                 );
-            } catch (_) {
-                statusBadge.textContent = '⚠ Tryb awaryjny — wyślij przez swój program pocztowy lub SMS';
+            } catch (error) {
+                console.error('Nie udało się wysłać zgłoszenia przez FormSubmit:', error);
+                form.__submission.status = 'fallback';
+                statusBadge.textContent = I18n.t('⚠ Tryb awaryjny - wyślij przez swój program pocztowy lub SMS');
                 box.classList.remove('hidden');
 
                 showToast(
@@ -333,9 +378,10 @@ function bindContactEvents(root) {
                     'Przygotowałem gotową wiadomość do wysłania jednym kliknięciem.'
                 );
             } finally {
+                submission.sending = false;
                 submitBtn.disabled = false;
                 submitBtn.classList.remove('opacity-75', 'cursor-wait');
-                submitText.textContent = 'Wyślij wiadomość na e-mail';
+                submitText.textContent = I18n.t('Wyślij wiadomość na e-mail');
             }
         });
     }
@@ -379,6 +425,7 @@ function renderCurrentRoute() {
             break;
     }
 
+    I18n.apply(root);
     renderMathIn(root);
     initScrollAnimations(root);
 
@@ -453,27 +500,38 @@ function closeMobileMenu() {
     const menu = document.getElementById('mobile-menu');
     const iconOpen = document.getElementById('icon-menu-open');
     const iconClose = document.getElementById('icon-menu-close');
+    const button = document.getElementById('mobile-menu-btn');
     if (menu) menu.classList.add('hidden');
     if (iconOpen) iconOpen.classList.remove('hidden');
     if (iconClose) iconClose.classList.add('hidden');
+    if (button) {
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-label', I18n.t('Otwórz menu'));
+    }
 }
 
 function toggleMobileMenu() {
     const menu = document.getElementById('mobile-menu');
     const iconOpen = document.getElementById('icon-menu-open');
     const iconClose = document.getElementById('icon-menu-close');
+    const mobileBtn = document.getElementById('mobile-menu-btn');
     if (!menu) return;
     const isHidden = menu.classList.contains('hidden');
     if (isHidden) {
         menu.classList.remove('hidden');
         iconOpen.classList.add('hidden');
         iconClose.classList.remove('hidden');
+        if (mobileBtn) {
+            mobileBtn.setAttribute('aria-expanded', 'true');
+            mobileBtn.setAttribute('aria-label', I18n.t('Zamknij menu'));
+        }
     } else {
         closeMobileMenu();
     }
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+    I18n.init();
     Labs.initGlobalScienceCanvas();
 
     const yearEl = document.getElementById('current-year');
@@ -493,15 +551,31 @@ window.addEventListener('DOMContentLoaded', () => {
         bgBtn.addEventListener('click', () => {
             if (Labs.bgIntensityMultiplier > 1.1) {
                 Labs.bgIntensityMultiplier = 0.72;
-                bgLabel.textContent = 'Subtelne';
+                bgLabel.textContent = I18n.t('Subtelne');
                 showToast('Tło naukowe: Subtelne', 'Zmniejszono intensywność wzorów i schematów w tle.');
             } else {
                 Labs.bgIntensityMultiplier = 1.45;
-                bgLabel.textContent = 'Intensywne';
+                bgLabel.textContent = I18n.t('Intensywne');
                 showToast('Tło naukowe: Intensywne', 'Zwiększono widoczność obliczeń z analizy wyższej i rysunków fizycznych.');
             }
         });
     }
+
+    window.addEventListener('website-languagechange', () => {
+        const bgLabel = document.getElementById('bg-intensity-label');
+        if (bgLabel) bgLabel.textContent = I18n.t(Labs.bgIntensityMultiplier > 1.1 ? 'Intensywne' : 'Subtelne');
+        const menuButton = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        if (menuButton) {
+            menuButton.setAttribute('aria-label', I18n.t(menu && !menu.classList.contains('hidden') ? 'Zamknij menu' : 'Otwórz menu'));
+        }
+        document.querySelectorAll('.counter-number').forEach((counterEl) => {
+            const target = counterEl.getAttribute('data-target');
+            const suffix = counterEl.getAttribute('data-suffix') || '';
+            counterEl.textContent = `${target}${suffix ? `${suffix.startsWith(' ') ? ' ' : ''}${I18n.t(suffix.trim())}` : ''}`;
+        });
+        refreshContactSubmission(document.getElementById('contact-form'));
+    });
 
     window.addEventListener('resize', () => {
         updateActiveNavLinks(currentRoute);
@@ -513,8 +587,13 @@ window.addEventListener('DOMContentLoaded', () => {
     const modalCloseBtn = document.getElementById('modal-close-btn');
     const modalOverlay = document.getElementById('latex-modal');
     const modalDownloadBtn = document.getElementById('modal-download-btn');
+    const modalHintBtn = document.getElementById('modal-hint-btn');
+    const modalHintBox = document.getElementById('modal-hint-box');
 
     if (modalCloseBtn) modalCloseBtn.addEventListener('click', PdfEngine.closePreview);
+    if (modalHintBtn && modalHintBox) {
+        modalHintBtn.addEventListener('click', () => modalHintBox.classList.toggle('hidden'));
+    }
     if (modalOverlay) {
         modalOverlay.addEventListener('click', (e) => {
             if (e.target === modalOverlay) PdfEngine.closePreview();

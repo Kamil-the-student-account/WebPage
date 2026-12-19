@@ -3,13 +3,13 @@
 const DataStore = {
     pdfFiles: {
         math: [
-            { title: 'Ciągi i szeregi — zbiór zadań', file: 'zadania/Ciągi_szeregi__zbiór_zadań.pdf' },
-            { title: 'Funkcja kwadratowa — zbiór zadań', file: 'zadania/Funkcja_kwadratowa___zbiór_zadań.pdf' },
-            { title: 'Geometria analityczna — zbiór zadań', file: 'zadania/Geometria_analityczna___zbiór_zadań.pdf' },
-            { title: 'Kombinatoryka i statystyka — zbiór zadań', file: 'zadania/Kombinatoryka_i_statystyka___zbiór_zadań.pdf' },
-            { title: 'Planimetria — zbiór zadań', file: 'zadania/Planimetria___zbiór_zadań.pdf' },
-            { title: 'Równania trygonometryczne — zbiór zadań', file: 'zadania/Równania_trygonometryczne___zbiór_zadań.pdf' },
-            { title: 'Wielomiany — zbiór zadań', file: 'zadania/Wielomiany___zbiór_zadań.pdf' },
+            { title: 'Ciągi i szeregi - zbiór zadań', file: 'zadania/Ciągi_szeregi__zbiór_zadań.pdf' },
+            { title: 'Funkcja kwadratowa - zbiór zadań', file: 'zadania/Funkcja_kwadratowa___zbiór_zadań.pdf' },
+            { title: 'Geometria analityczna - zbiór zadań', file: 'zadania/Geometria_analityczna___zbiór_zadań.pdf' },
+            { title: 'Kombinatoryka i statystyka - zbiór zadań', file: 'zadania/Kombinatoryka_i_statystyka___zbiór_zadań.pdf' },
+            { title: 'Planimetria - zbiór zadań', file: 'zadania/Planimetria___zbiór_zadań.pdf' },
+            { title: 'Równania trygonometryczne - zbiór zadań', file: 'zadania/Równania_trygonometryczne___zbiór_zadań.pdf' },
+            { title: 'Wielomiany - zbiór zadań', file: 'zadania/Wielomiany___zbiór_zadań.pdf' },
             { title: 'Zbiór całek: granice', file: 'zadania/Zbiór_całek_granice.pdf' },
             { title: 'Zbiór całek: krzywa', file: 'zadania/Zbiór_całek_krzywa.pdf' },
             { title: 'Zbiór całek: podstawienie', file: 'zadania/Zbiór_całek_podstawienie.pdf' },
@@ -93,7 +93,7 @@ const DataStore = {
         <p><strong>Część I, Zadanie 38 (Całka po łuku cykloidy).</strong> Oblicz całkę $\\int_L y\\,ds$ wzdłuż jednego łuku cykloidy $x = t - \\sin t,\\; y = 1 - \\cos t,\\; t \\in [0, 2\\pi]$.</p>
         <p class="pt-2"><strong>Część II, Zadanie 74 (Całka zorientowana).</strong> Oblicz $\\oint_L \\frac{-y\\,dx + x\\,dy}{x^2 + y^2}$ po okręgu $x^2 + y^2 = 4$ zorientowanym dodatnio.</p>
       `,
-            previewHint: 'Dla cykloidy element łuku wynosi $ds = 2\\sin(t/2)\\,dt$. W zadaniu 74 sparametryzuj okrąg $x = 2\\cos t, y = 2\\sin t$ — wynik wynosi $2\\pi$.',
+            previewHint: 'Dla cykloidy element łuku wynosi $ds = 2\\sin(t/2)\\,dt$. W zadaniu 74 sparametryzuj okrąg $x = 2\\cos t, y = 2\\sin t$ - wynik wynosi $2\\pi$.',
             pdfLines: [
                 'ZBIOR ZADAN: CALKI KRZYWOLINIOWE (Niezorientowane i zorientowane)',
                 'Autor: Kamil Kowalewski | Wrzesien 2026 | Korepetycje AGH'
@@ -117,7 +117,7 @@ const DataStore = {
         <p class="pt-2"><strong>Część II, Zadanie 91 (Granica funkcji).</strong> Oblicz granicę:</p>
         <div class="py-1 text-center">$$\\lim_{x \\to 1} \\left(\\frac{1}{\\ln x} - \\frac{1}{x - 1}\\right)$$</div>
       `,
-            previewHint: 'W zadaniu 43 zastosuj twierdzenie o trzech ciągach — granica wynosi $\\frac{1}{2}$. W zadaniu 91 sprowadź do wspólnego mianownika i zastosuj dwukrotnie regułę de l’Hospitala (wynik: $\\frac{1}{2}$).',
+            previewHint: 'W zadaniu 43 zastosuj twierdzenie o trzech ciągach - granica wynosi $\\frac{1}{2}$. W zadaniu 91 sprowadź do wspólnego mianownika i zastosuj dwukrotnie regułę de l’Hospitala (wynik: $\\frac{1}{2}$).',
             pdfLines: [
                 'ZBIOR ZADAN: GRANICE CIAGOW I FUNKCJI',
                 'Autor: Kamil Kowalewski | Wrzesien 2026 | Korepetycje AGH'
@@ -132,7 +132,7 @@ const DataStore = {
             featured: false,
             category: 'matura-mat',
             categoryLabel: 'Matura Rozszerzona (Matematyka)',
-            title: 'Wielomiany — zbiór zadań',
+            title: 'Wielomiany - zbiór zadań',
             subtitle: 'Twierdzenie Bézouta, pierwiastki wymierne, równania z parametrem i wzory Viète’a',
             level: 'Liceum / Matura PR (90%+)',
             pages: 'Arkusz PDF (LaTeX)',
@@ -152,7 +152,7 @@ const DataStore = {
             featured: false,
             category: 'matura-mat',
             categoryLabel: 'Matura Rozszerzona (Matematyka)',
-            title: 'Funkcja kwadratowa — zbiór zadań',
+            title: 'Funkcja kwadratowa - zbiór zadań',
             subtitle: 'Równania i nierówności z parametrem, wzory Viète’a, położenie pierwiastków i optymalizacja',
             level: 'Liceum / Matura PR (90%+)',
             pages: 'Arkusz PDF (LaTeX)',
@@ -172,7 +172,7 @@ const DataStore = {
             featured: false,
             category: 'matura-mat',
             categoryLabel: 'Matura Rozszerzona (Matematyka)',
-            title: 'Ciągi i szeregi — zbiór zadań',
+            title: 'Ciągi i szeregi - zbiór zadań',
             subtitle: 'Ciągi arytmetyczne i geometryczne, monotoniczność, granice ciągów oraz szeregi zbieżne',
             level: 'Liceum / Matura PR (90%+)',
             pages: 'Arkusz PDF (LaTeX)',
@@ -192,7 +192,7 @@ const DataStore = {
             featured: false,
             category: 'matura-mat',
             categoryLabel: 'Matura Rozszerzona (Matematyka)',
-            title: 'Geometria analityczna — zbiór zadań',
+            title: 'Geometria analityczna - zbiór zadań',
             subtitle: 'Wektory, proste, okręgi, styczne, jednokładność i zadania dowodowe w układzie współrzędnych',
             level: 'Liceum / Matura PR (90%+)',
             pages: 'Arkusz PDF (LaTeX)',
@@ -212,7 +212,7 @@ const DataStore = {
             featured: false,
             category: 'matura-mat',
             categoryLabel: 'Matura Rozszerzona (Matematyka)',
-            title: 'Planimetria — zbiór zadań',
+            title: 'Planimetria - zbiór zadań',
             subtitle: 'Twierdzenie sinusów i cosinusów, okręgi wpisane i opisane, podobieństwo i dowody geometryczne',
             level: 'Liceum / Matura PR (90%+)',
             pages: 'Arkusz PDF (LaTeX)',
@@ -232,7 +232,7 @@ const DataStore = {
             featured: false,
             category: 'matura-mat',
             categoryLabel: 'Matura Rozszerzona (Matematyka)',
-            title: 'Równania trygonometryczne — zbiór zadań',
+            title: 'Równania trygonometryczne - zbiór zadań',
             subtitle: 'Tożsamości, wzory redukcyjne, funkcje podwojonego kąta i równania z parametrem',
             level: 'Liceum / Matura PR (90%+)',
             pages: 'Arkusz PDF (LaTeX)',
@@ -252,7 +252,7 @@ const DataStore = {
             featured: false,
             category: 'matura-mat',
             categoryLabel: 'Matura Rozszerzona (Matematyka)',
-            title: 'Kombinatoryka i statystyka — zbiór zadań',
+            title: 'Kombinatoryka i statystyka - zbiór zadań',
             subtitle: 'Zliczanie, prawdopodobieństwo warunkowe, schemat Bernoulliego oraz miary statystyczne',
             level: 'Liceum / Matura PR (90%+)',
             pages: 'Arkusz PDF (LaTeX)',
@@ -274,7 +274,7 @@ const DataStore = {
             featured: false,
             category: 'matura-fiz',
             categoryLabel: 'Matura Rozszerzona (Fizyka)',
-            title: 'Bryła sztywna — zbiór zadań',
+            title: 'Bryła sztywna - zbiór zadań',
             subtitle: 'Moment bezwładności, twierdzenie Steinera, toczenie bez poślizgu i moment pędu',
             level: 'Matura PR / Indeks AGH',
             pages: 'Arkusz PDF (LaTeX)',
@@ -295,7 +295,7 @@ const DataStore = {
             featured: false,
             category: 'matura-fiz',
             categoryLabel: 'Matura Rozszerzona (Fizyka)',
-            title: 'Kinematyka i ruchy względne — zbiór zadań',
+            title: 'Kinematyka i ruchy względne - zbiór zadań',
             subtitle: 'Ruch jednostajnie zmienny, analiza wykresów $v(t), a(t)$, ruch po okręgu i składanie prędkości',
             level: 'Matura PR / Indeks AGH',
             pages: 'Arkusz PDF (LaTeX)',
@@ -315,7 +315,7 @@ const DataStore = {
             featured: false,
             category: 'matura-fiz',
             categoryLabel: 'Matura Rozszerzona (Fizyka)',
-            title: 'Dynamika — zbiór zadań',
+            title: 'Dynamika - zbiór zadań',
             subtitle: 'Zasady dynamiki Newtona, układy połączonych ciał, równia pochyła, tarcie i układy nieinercjalne',
             level: 'Matura PR / Indeks AGH',
             pages: 'Arkusz PDF (LaTeX)',
@@ -335,7 +335,7 @@ const DataStore = {
             featured: false,
             category: 'matura-fiz',
             categoryLabel: 'Matura Rozszerzona (Fizyka)',
-            title: 'Rzuty (pionowy, poziomy i ukośny) — zbiór zadań',
+            title: 'Rzuty (pionowy, poziomy i ukośny) - zbiór zadań',
             subtitle: 'Złożenie ruchów, równanie toru $y(x)$, zasięg, wysokość maksymalna oraz rzut z wysokości $h$',
             level: 'Matura PR / Indeks AGH',
             pages: 'Arkusz PDF (LaTeX)',
@@ -355,7 +355,7 @@ const DataStore = {
             featured: false,
             category: 'matura-fiz',
             categoryLabel: 'Matura Rozszerzona (Fizyka)',
-            title: 'Ruch harmoniczny i fale — zbiór zadań',
+            title: 'Ruch harmoniczny i fale - zbiór zadań',
             subtitle: 'Wahadło matematyczne i sprężynowe, równania $x(t), v(t), a(t)$ oraz przemiany energii w drganiach',
             level: 'Matura PR / Indeks AGH',
             pages: 'Arkusz PDF (LaTeX)',
@@ -375,7 +375,7 @@ const DataStore = {
             featured: false,
             category: 'matura-fiz',
             categoryLabel: 'Matura Rozszerzona (Fizyka)',
-            title: 'Pole grawitacyjne i astrofizyka — zbiór zadań',
+            title: 'Pole grawitacyjne i astrofizyka - zbiór zadań',
             subtitle: 'Prawo powszechnego ciążenia, prawa Keplera, energia potencjalna i prędkości kosmiczne',
             level: 'Matura PR / Indeks AGH',
             pages: 'Arkusz PDF (LaTeX)',
@@ -395,7 +395,7 @@ const DataStore = {
             featured: false,
             category: 'matura-fiz',
             categoryLabel: 'Matura Rozszerzona (Fizyka)',
-            title: 'Hydrostatyka i aerostatyka — zbiór zadań',
+            title: 'Hydrostatyka i aerostatyka - zbiór zadań',
             subtitle: 'Ciśnienie hydrostatyczne, prawo Pascala, prawo Archimedesa, pływanie ciał i naczynia połączone',
             level: 'Matura PR / Indeks AGH',
             pages: 'Arkusz PDF (LaTeX)',
@@ -451,7 +451,7 @@ const DataStore = {
             id: 'om-mimuw',
             category: 'olimpiady',
             badge: 'om.mimuw.edu.pl • Olimpiada',
-            title: 'Olimpiada Matematyczna (OM) — Zadania i rozwiązania',
+            title: 'Olimpiada Matematyczna (OM) - Zadania i rozwiązania',
             description: 'Oficjalna strona Olimpiady Matematycznej z archiwum zadań wszystkich etapów oraz wzorcowymi rozwiązaniami.',
             url: 'https://om.mimuw.edu.pl/',
             cta: 'Przejdź do om.mimuw.edu.pl'
@@ -643,7 +643,7 @@ const DataStore = {
         },
         {
             year: '2022 – 2024',
-            title: 'VIII LO w Katowicach („Pik”) — Klasa Olimpijska',
+            title: 'VIII LO w Katowicach („Pik”) - Klasa Olimpijska',
             subtitle: '2 tytuły laureata • 4-krotny finalista olimpiad przedmiotowych',
             description: 'Nauka w klasie olimpijskiej w VIII Liceum Ogólnokształcącym w Katowicach oraz udział w miejskich i międzyszkolnych kołach olimpijskich z matematyki, fizyki i chemii. Zdobycie tytułów laureata i finalisty (m.in. Diamentowy Indeks AGH, Złoty Indeks PŚ/PW/PG).'
         },
@@ -661,8 +661,8 @@ const DataStore = {
             showInAbout: true,
             src: '52ae78ee-622f-4dac-8ff9-59b042701d9f.jpg',
             tag: '01 / JA',
-            title: 'Kamil Karol Kowalewski — korepetytor matematyki i fizyki',
-            description: 'Od 4 lat pomagam uczniom i studentom zrozumieć nauki ścisłe bez stresu — od podstaw po poziom olimpijski.',
+            title: 'Kamil Karol Kowalewski - korepetytor matematyki i fizyki',
+            description: 'Od 4 lat pomagam uczniom i studentom zrozumieć nauki ścisłe bez stresu - od podstaw po poziom olimpijski.',
             objectPos: 'object-center'
         },
         {
@@ -671,7 +671,7 @@ const DataStore = {
             src: 'Szkola.jpg',
             tag: '02 / SZKOŁA ŚREDNIA',
             title: 'VIII Liceum Ogólnokształcące w Katowicach („Pik”)',
-            description: 'Klasa olimpijska oraz koła olimpijskie z matematyki, fizyki i chemii — miejsce, w którym zdobyłem 2 tytuły laureata i 4 finały.',
+            description: 'Klasa olimpijska oraz koła olimpijskie z matematyki, fizyki i chemii - miejsce, w którym zdobyłem 2 tytuły laureata i 4 finały.',
             objectPos: 'object-center'
         },
         {
@@ -680,7 +680,7 @@ const DataStore = {
             src: 'AGH01.jpg',
             tag: '03 / STUDIA',
             title: 'Akademia Górniczo-Hutnicza w Krakowie (WFiIS)',
-            description: 'Gmach Główny AGH — tutaj studiuję Informatykę Stosowaną na Wydziale Fizyki i Informatyki Stosowanej oraz działam w sekcji olimpijskiej SKM.',
+            description: 'Gmach Główny AGH - tutaj studiuję Informatykę Stosowaną na Wydziale Fizyki i Informatyki Stosowanej oraz działam w sekcji olimpijskiej SKM.',
             objectPos: 'object-center'
         }
     ]
