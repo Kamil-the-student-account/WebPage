@@ -555,8 +555,8 @@ header nav button {
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 0.85rem;
     background:
-        radial-gradient(ellipse at 50% 45%, rgba(255, 122, 89, 0.045), transparent 68%),
-        rgba(8, 8, 10, 0.56);
+            radial-gradient(ellipse at 50% 45%, rgba(255, 122, 89, 0.045), transparent 68%),
+            rgba(8, 8, 10, 0.56);
 }
 
 .simulation-canvas-wrap canvas {
@@ -1121,9 +1121,9 @@ header nav button {
     border-color: rgba(192, 165, 104, .2);
     background-color: #111a15;
     background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(108, 139, 86, .16), transparent 58%),
-        radial-gradient(circle at 50% 100%, rgba(150, 106, 57, .1), transparent 45%),
-        linear-gradient(135deg, rgba(174, 148, 97, .035) 25%, transparent 25%, transparent 75%, rgba(174, 148, 97, .035) 75%);
+            radial-gradient(ellipse at 50% 0%, rgba(108, 139, 86, .16), transparent 58%),
+            radial-gradient(circle at 50% 100%, rgba(150, 106, 57, .1), transparent 45%),
+            linear-gradient(135deg, rgba(174, 148, 97, .035) 25%, transparent 25%, transparent 75%, rgba(174, 148, 97, .035) 75%);
     background-size: auto, auto, 36px 36px;
 }
 
@@ -1331,9 +1331,9 @@ header nav button {
     border-color: rgba(255, 255, 255, .1);
     background-color: #0b0c0e;
     background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .035), transparent 55%),
-        linear-gradient(rgba(220, 224, 229, .018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(220, 224, 229, .018) 1px, transparent 1px);
+            radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .035), transparent 55%),
+            linear-gradient(rgba(220, 224, 229, .018) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(220, 224, 229, .018) 1px, transparent 1px);
     background-size: auto, 38px 38px, 38px 38px;
 }
 
@@ -1499,4 +1499,220 @@ header nav button {
     .knowledge-node-title {
         font-size: 12px !important;
     }
+}
+
+/* ==========================================================================
+   ROZSZERZENIE MOTYWU DRZEWKA ROZWOJU (SKILL TREE: 4 stany, postęp, checklista)
+   ========================================================================== */
+
+/* Stan 1: Zablokowany — zachowuje nieprzezroczyste tło, by krawędzie nie prześwitywały */
+.knowledge-node.is-locked .knowledge-node-frame {
+    fill: #090a0c;
+    stroke: #3f444e;
+    stroke-width: 1.8;
+    stroke-dasharray: 4 4;
+}
+
+.knowledge-node.is-locked .knowledge-node-inset {
+    stroke: rgba(230, 233, 237, 0.035);
+}
+
+.knowledge-node.is-locked text {
+    opacity: 0.44;
+}
+
+.knowledge-node.is-locked .knowledge-node-progress-track {
+    opacity: 0.35;
+}
+
+/* Stan 2: W trakcie nauki (część zagadnień zaliczona) */
+.knowledge-node.is-in-progress .knowledge-node-frame,
+.knowledge-node.physics.is-in-progress .knowledge-node-frame {
+    stroke: #ff7a59;
+    stroke-width: 2.6;
+    filter: drop-shadow(0 0 10px rgba(255, 122, 89, 0.22));
+}
+
+/* Stan 3: Opanowany */
+.knowledge-node.completed .knowledge-node-frame,
+.knowledge-node.is-completed .knowledge-node-frame,
+.knowledge-node.physics.completed .knowledge-node-frame,
+.knowledge-node.physics.is-completed .knowledge-node-frame {
+    fill: #0b120f;
+    stroke: #66d49a;
+    stroke-width: 2.6;
+    filter: drop-shadow(0 0 11px rgba(102, 212, 154, 0.2));
+}
+
+.knowledge-node.selected.is-in-progress .knowledge-node-frame {
+    stroke: #ff7a59;
+    stroke-width: 3.5;
+    filter: drop-shadow(0 0 14px rgba(255, 122, 89, 0.38));
+}
+
+.knowledge-node.selected.completed .knowledge-node-frame,
+.knowledge-node.selected.is-completed .knowledge-node-frame {
+    stroke: #66d49a;
+    stroke-width: 3.5;
+    filter: drop-shadow(0 0 14px rgba(102, 212, 154, 0.35));
+}
+
+/* Znacznik LOCK, licznik X/Y i pasek postępu wewnątrz kafelka */
+.knowledge-node-lock {
+    fill: #6e7480 !important;
+    font-family: "JetBrains Mono", monospace !important;
+    font-size: 8.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em;
+}
+
+.knowledge-node-subcount {
+    fill: #9da3ac !important;
+    font-family: "JetBrains Mono", monospace !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em;
+}
+
+.knowledge-node.is-in-progress .knowledge-node-subcount {
+    fill: #ff7a59 !important;
+}
+
+.knowledge-check {
+    fill: #66d49a !important;
+    font-family: "JetBrains Mono", monospace !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+}
+
+.knowledge-node-progress-track {
+    fill: rgba(255, 255, 255, 0.08);
+}
+
+.knowledge-node-progress-fill {
+    fill: #79aef8;
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), fill 0.22s ease;
+}
+
+.knowledge-node.physics .knowledge-node-progress-fill {
+    fill: #f4b24f;
+}
+
+.knowledge-node.is-in-progress .knowledge-node-progress-fill {
+    fill: #ff7a59;
+}
+
+.knowledge-node.completed .knowledge-node-progress-fill,
+.knowledge-node.is-completed .knowledge-node-progress-fill {
+    fill: #66d49a;
+}
+
+/* Podświetlenie odblokowanych i aktywnych ścieżek */
+.knowledge-edge.is-unlocked-path {
+    stroke: rgba(121, 174, 248, 0.56);
+    stroke-width: 2.5;
+    opacity: 0.85;
+}
+
+.knowledge-edge.cross.is-unlocked-path {
+    stroke: rgba(244, 178, 79, 0.62);
+}
+
+.knowledge-edge.highlight {
+    stroke: #ff7a59;
+    stroke-width: 3.2;
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(255, 122, 89, 0.42));
+}
+
+#knowledge-arrow-highlight path {
+    fill: #ff7a59;
+}
+
+/* Panel szczegółów — odznaka statusu, baner odblokowania i checklista zagadnień */
+.knowledge-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.62rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.045);
+    color: #d5d8e0;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.66rem;
+    font-weight: 600;
+}
+
+.knowledge-status-badge.is-mastered {
+    border-color: rgba(102, 212, 154, 0.42);
+    background: rgba(102, 212, 154, 0.13);
+    color: #7ee2ad;
+}
+
+.knowledge-prereq-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin: 0.85rem 0;
+    padding: 0.72rem 0.9rem;
+    border: 1px solid rgba(255, 122, 89, 0.34);
+    border-radius: 0.75rem;
+    background: rgba(255, 122, 89, 0.08);
+    color: #e4e6ec;
+    font-size: 0.8rem;
+}
+
+.knowledge-prereq-banner strong {
+    color: #ffad99;
+}
+
+.knowledge-override-btn {
+    padding: 0.36rem 0.72rem;
+    border: 1px solid rgba(255, 122, 89, 0.48);
+    border-radius: 0.55rem;
+    background: rgba(255, 122, 89, 0.18);
+    color: #ff9a7f;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.knowledge-override-btn:hover {
+    background: #ff7a59;
+    color: #0a0b0e;
+}
+
+.knowledge-topics ol.knowledge-topics-checklist {
+    list-style: none;
+    padding-left: 0;
+}
+
+.knowledge-topics ol.knowledge-topics-checklist li {
+    padding-left: 0;
+}
+
+.knowledge-topic-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    cursor: pointer;
+    transition: color 0.18s ease;
+}
+
+.knowledge-topic-item input[type="checkbox"] {
+    width: 0.95rem;
+    height: 0.95rem;
+    margin-top: 0.28rem;
+    flex-shrink: 0;
+    accent-color: #ff7a59;
+    cursor: pointer;
+}
+
+.knowledge-topic-item.is-done span {
+    color: #7c8290;
+    text-decoration: line-through;
 }
