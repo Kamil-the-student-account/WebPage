@@ -1,0 +1,116 @@
+================================================================================
+MATEMATYKA — POZIOM ROZSZERZONY
+================================================================================
+
+1. Liczby rzeczywiste i wyrażenia algebraiczne
+- Wartość bezwzględna: definicja, interpretacja geometryczna na osi liczbowej, równania i nierówności z wielokrotną wartością bezwzględną oraz parametrem.
+- Potęgi, pierwiastki i logarytmy: działania na potęgach o wykładniku wymiernym i rzeczywistym, definicja i własności logarytmów, wzór na zamianę podstawy logarytmu, logarytmowanie stronami.
+- Wzory skróconego mnożenia i dwumian Newtona: wzory dla n-tych potęg (a^n - b^n), symbol Newtona, trójkąt Pascala, rozwinięcie (a + b)^n.
+- Dowody algebraiczne: wykazywanie podzielności liczb całkowitych, dowodzenie nierówności metodą szacowania, wykorzystanie nierówności między średnią arytmetyczną a geometryczną.
+
+2. Wielomiany i wyrażenia wymierne
+- Operacje na wielomianach: dodawanie, mnożenie, dzielenie wielomianów (pisemne oraz schemat Hornera), równość wielomianów.
+- Pierwiastki i rozkład na czynniki: twierdzenie Bézouta, twierdzenie o pierwiastkach wymiernych wielomianu o współczynnikach całkowitych, grupowanie wyrazów.
+- Równania i nierówności wielomianowe: wyznaczanie pierwiastków wielokrotnych, metoda „wężyka” (siatki znaków).
+- Wyrażenia wymierne: wyznaczanie dziedziny, skracanie i wykonywanie działań na ułamkach algebraicznych, równania i nierówności wymierne, równania z wartością bezwzględną i parametrem.
+
+3. Funkcje i ich własności
+- Podstawowe własności: dziedzina, zbiór wartości, miejsca zerowe, monotoniczność przedziałami, różnowartościowość, parzystość i nieparzystość, okresowość.
+- Przekształcenia wykresów: przesunięcia równoległe, symetrie osiowe i środkowe, przekształcenia typu y = |f(x)|, y = f(|x|) oraz y = k * f(ax).
+- Złożenie i funkcja odwrotna: składanie funkcji f(g(x)) i określanie dziedziny złożenia, warunek istnienia funkcji odwrotnej oraz wyznaczanie jej wzoru i wykresu.
+
+4. Funkcja kwadratowa i równania z parametrem
+- Postacie funkcji kwadratowej: ogólna, kanoniczna i iloczynowa, wyznaczanie wartości najmniejszej i największej w przedziale domkniętym.
+- Wzory Viète’a: suma i iloczyn pierwiastków, wyrażenia symetryczne pierwiastków (np. x_1^2 + x_2^2, 1/x_1 + 1/x_2).
+- Analiza z parametrem: liczba rozwiązań w zależności od parametru (uwzględnienie przypadku liniowego a = 0), badanie znaków pierwiastków, położenie pierwiastków względem zadanej liczby k, nierówności kwadratowe spełnione dla każdego x należącego do R.
+
+5. Funkcje wykładnicza i logarytmiczna
+- Funkcja wykładnicza: monotoniczność w zależności od podstawy a, asymptota pozioma, równania i nierówności wykładnicze sprowadzane do wspólnej podstawy lub rozwiązywane przez podstawienie t = a^x (t > 0).
+- Funkcja logarytmiczna: dziedzina wyrażenia logarytmicznego, wykres i własności, równania i nierówności logarytmiczne (zmiana podstawy, podstawienie t = log_a(x)), układy równań wykładniczo-logarytmicznych.
+
+6. Trygonometria
+- Miara kąta i definicje: miara łukowa kąta, definicje funkcji trygonometrycznych dowolnego kąta w układzie współrzędnych, znaki funkcji w ćwiartkach.
+- Tożsamości trygonometryczne: jedynka trygonometryczna, wzory redukcyjne, funkcje sumy i różnicy kątów, wzory na funkcje kąta podwojonego i połówkowego, zamiana sumy i różnicy funkcji na iloczyn.
+- Wykresy, równania i nierówności: przekształcenia wykresów funkcji sin(x), cos(x), tg(x), ctg(x), rozwiązywanie równań i nierówności trygonometrycznych z uwzględnieniem okresowości oraz przedziału.
+
+7. Ciągi liczbowe
+- Własności ogólne: ciąg określony wzorem ogólnym i rekurencyjnie, badanie monotoniczności (różnica a_{n+1} - a_n lub iloraz a_{n+1} / a_n).
+- Ciąg arytmetyczny i geometryczny: wzór na n-ty wyraz, suma n początkowych wyrazów, własność trzech kolejnych wyrazów, zadania mieszane i procent składany.
+- Granica ciągu i szereg geometryczny: granice właściwe i niewłaściwe, arytmetyka granic, symbole nieoznaczone (nieskończoność/nieskończoność, nieskończoność - nieskończoność), twierdzenie o trzech ciągach, suma nieskończonego szeregu geometrycznego zbieżnego (|q| < 1).
+
+8. Rachunek różniczkowy (Granice funkcji i pochodne)
+- Granica i ciągłość funkcji: granica funkcji w punkcie i w nieskończoności, granice jednostronne, ciągłość funkcji w punkcie i na przedziale (funkcje sklejane z parametrem), asymptoty pionowe, poziome i ukośne.
+- Pochodna funkcji: interpretacja geometryczna i fizyczna, obliczanie pochodnych funkcji elementarnych, pochodna sumy, iloczynu, ilorazu oraz funkcji złożonej.
+- Zastosowania pochodnej: równanie stycznej do wykresu funkcji (w punkcie wykresu oraz przechodzącej przez punkt spoza wykresu), przedziały monotoniczności, ekstrema lokalne i globalne, zadania optymalizacyjne.
+
+9. Planimetria
+- Trójkąty: twierdzenie sinusów i cosinusów, twierdzenie Talesa, cechy podobieństwa i przystawania, stosunek pól figur podobnych, twierdzenie o dwusiecznej kąta wewnętrznego, wzory na pole trójkąta (m.in. wzór Herona, z promieniem okręgu wpisanego r i opisanego R).
+- Okręgi i czworokąty: kąty środkowe, wpisane i kąt dopisany (między styczną a cięciwą), twierdzenie o stycznej i siecznej oraz o cięciwach, warunek wpisania okręgu w czworokąt i opisania okręgu na czworokącie, własności trapezów i równoległoboków.
+- Dowody geometryczne: dowodzenie współliniowości punktów, prostopadłości prostych, równości odcinków i kątów.
+
+10. Geometria analityczna
+- Wektory i proste: działania na wektorach, długość wektora, iloczyn skalarny i warunek prostopadłości wektorów, równanie kierunkowe i ogólne prostej, warunki równoległości i prostopadłości prostych, odległość punktu od prostej, kąt między prostymi.
+- Okręgi i przekształcenia: równanie okręgu (postać kanoniczna i ogólna), wzajemne położenie prostej i okręgu oraz dwóch okręgów, styczna do okręgu, symetria osiowa, środkowa oraz jednokładność w układzie współrzędnych.
+
+11. Stereometria
+- Geometria w przestrzeni: kąt między prostą a płaszczyzną, kąt dwuścienny między płaszczyznami, twierdzenie o trzech prostych prostopadłych, wyznaczanie przekrojów graniastosłupów i ostrosłupów.
+- Wielościany i bryły obrotowe: pola powierzchni i objętości graniastosłupów, ostrosłupów, walca, stożka oraz kuli, kula wpisana w bryłę i opisana na bryle, zadania optymalizacyjne w przestrzeni.
+
+12. Kombinatoryka i rachunek prawdopodobieństwa
+- Kombinatoryka: reguła mnożenia i dodawania, permutacje (bez powtórzeń i z powtórzeniami), wariacje bez powtórzeń i z powtórzeniami, kombinacje.
+- Rachunek prawdopodobieństwa: przestrzeń zdarzeń elementarnych, prawdopodobieństwo klasyczne, własności prawdopodobieństwa (P(A u B), P(A')), niezależność zdarzeń, prawdopodobieństwo warunkowe, wzór na prawdopodobieństwo całkowite, wzór Bayesa, schemat Bernoulliego.
+
+
+================================================================================
+FIZYKA — POZIOM ROZSZERZONY
+================================================================================
+
+1. Wprowadzenie i analiza eksperymentalna
+- Wielkości fizyczne: układ jednostek SI, rachunek jednostek i analiza wymiarowa, działania na wektorach (dodawanie, odejmowanie, rozkład na składowe).
+- Opracowanie pomiarów: niepewność bezwzględna i względna, niepewności pomiarów złożonych, wyznaczanie stałych fizycznych ze współczynnika kierunkowego prostej dopasowanej do punktów pomiarowych.
+
+2. Kinematyka
+- Ruch prostoliniowy: względność ruchu, droga a przemieszczenie, prędkość średnia i chwilowa, przyspieszenie, wykresy zależności x(t), v(t), a(t) i odczytywanie drogi jako pola pod wykresem v(t), ruch jednostajny i jednostajnie zmienny, swobodny spadek.
+- Ruchy krzywoliniowe: rzut pionowy, poziomy i ukośny (zasięg, wysokość maksymalna, równanie toru), ruch jednostajny i zmienny po okręgu (okres, częstotliwość, prędkość kątowa omega, przyspieszenie dośrodkowe i styczne).
+
+3. Dynamika punktu materialnego
+- Zasady dynamiki Newtona: bezwładność, pierwsza, druga i trzecia zasada dynamiki, układy inercjalne oraz nieinercjalne (siła bezwładności).
+- Rodzaje sił i układy ciał: siła ciężkości, siła sprężystości (prawo Hooke’a), siła tarcia statycznego i kinetycznego, ruch ciała na równi pochyłej, dynamika układów ciał połączonych (bloczki, nici), siła dośrodkowa w zakrętach i pętlach.
+- Pęd i zasada zachowania pędu: popęd siły, zasada zachowania pędu dla układu izolowanego, zderzenia centralne sprężyste i doskonale niesprężyste, odrzut.
+
+4. Praca, moc, energia mechaniczna
+- Praca i moc: praca stałej siły W = F * s * cos(alfa), praca siły zmiennej (np. siły sprężystości) jako pole pod wykresem F(x), moc chwilowa P = F * v i moc średnia.
+- Energia i jej zachowanie: energia kinetyczna, energia potencjalna ciężkości i sprężystości, zasada zachowania energii mechanicznej, związek między pracą sił zewnętrznych (np. tarcia) a zmianą energii mechanicznej układu.
+
+5. Dynamika bryły sztywnej
+- Statyka i moment siły: środek masy, moment siły M = r x F, warunki równowagi bryły sztywnej (równowaga sił i momentów sił).
+- Ruch obrotowy: moment bezwładności, twierdzenie Steinera, druga zasada dynamiki dla ruchu obrotowego (M = I * epsilon), energia kinetyczna ruchu obrotowego i toczenia bez poślizgu, moment pędu i zasada zachowania momentu pędu.
+
+6. Grawitacja i astronomia
+- Pole grawitacyjne: prawo powszechnego ciążenia Newtona, natężenie pola grawitacyjnego (wewnątrz i na zewnątrz jednorodnej kuli), energia potencjalna w centralnym polu grawitacyjnym (E_p = -GMm/r).
+- Ruch ciał niebieskich i satelitów: pierwsza i druga prędkość kosmiczna, prawa Keplera, orbity kołowe i eliptyczne, satelity geostacjonarne, stan nieważkości i przeciążenia.
+
+7. Drgania i fale mechaniczne
+- Ruch harmoniczny: równanie ruchu drgającego x(t) = A * sin(omega * t + phi_0), wykresy x(t), v(t), a(t), przemiany energii w ruchu harmonicznym, wahadło matematyczne i ciężarek na sprężynie, drgania tłumione i wymuszone, rezonans.
+- Fale mechaniczne: fale podłużne i poprzeczne, długość fali, prędkość fazowa, równanie fali biegnącej, zasada Huygensa, odbicie, załamanie, dyfrakcja i interferencja fal, fala stojąca (struny i piszczałki), akustyka i efekt Dopplera.
+
+8. Termodynamika
+- Gaz doskonały i przemiany: równanie stanu gazu doskonałego (Clapeyrona), ciśnienie i temperatura w ujęciu kinetyczno-molekularnym, izoterma, izobara, izochora i adiabata (wykresy w układach p(V), p(T), V(T)).
+- Zasady termodynamiki i ciepło: energia wewnętrzna, pierwsza zasada termodynamiki, ciepło właściwe i molowe (C_p, C_V), bilans cieplny, przemiany fazowe (topnienie, parowanie, sublimacja), silniki cieplne, cykl Carnota i maksymalna sprawność, druga zasada termodynamiki.
+
+9. Elektrostatyka
+- Oddziaływania elektrostatyczne: zasada zachowania ładunku, elektryzowanie ciał, prawo Coulomba, zasada superpozycji sił i natężeń pola elektrostatycznego.
+- Potencjał i kondensatory: potencjał i napięcie elektryczne, powierzchnie ekwipotencjalne, praca sił pola elektrostatycznego, ruch ładunku w polu jednorodnym, przewodniki w polu (ekranowanie), pojemność elektryczna, kondensator płaski, połączenia szeregowe i równoległe kondensatorów, energia pola elektrycznego.
+
+10. Prąd elektryczny
+- Prawa obwodów prądu stałego: natężenie prądu, prawo Ohma, opór przewodnika i jego zależność od temperatury, łączenie oporników, pierwsze i drugie prawo Kirchhoffa.
+- Praca, moc i źródła napięcia: praca i moc prądu elektrycznego, prawo Joule’a-Lenza, siła elektromotoryczna (SEM) i opór wewnętrzny ogniwa, zwarcie źródła, bocznikowanie amperomierza i poszerzanie zakresu woltomierza.
+
+11. Magnetyzm i indukcja elektromagnetyczna
+- Pole magnetyczne: źródła pola magnetycznego (przewodnik prostoliniowy, pętla, zwojnica), wektor indukcji magnetycznej B, siła elektrodynamiczna, siła Lorentza, ruch cząstki naładowanej w jednorodnym polu magnetycznym (promień okręgu, okres obiegu, linia śrubowa).
+- Indukcja i prąd przemienny: strumień indukcji magnetycznej, prawo indukcji elektromagnetycznej Faradaya, reguła Lenza, zjawisko samoindukcji i indukcyjność cewki, prąd przemienny sinusoidalny (wartości skuteczne napięcia i natężenia), budowa i zasada działania transformatora, widmo fal elektromagnetycznych.
+
+12. Optyka oraz fizyka atomowa i jądrowa
+- Optyka geometryczna: prawo odbicia, prawo załamania światła (Snelliusa), bezwzględny i względny współczynnik załamania, zjawisko całkowitego wewnętrznego odbicia, bieg promieni w pryzmacie i rozszczepienie światła białego, równanie soczewki cienkiej i zwierciadła sferycznego, powiększenie i konstrukcje obrazów.
+- Optyka falowa i kwantowa: dyfrakcja na siatce dyfrakcyjnej, interferencja światła, polaryzacja (prawo Malusa, kąt Brewstera), energia i pęd fotonu, zjawisko fotoelektryczne zewnętrzne (praca wyjścia, napięcie hamowania), fale materii de Broglie’a.
+- Fizyka atomowa i jądrowa: postulaty Bohra, poziomy energetyczne atomu wodoru, widma emisyjne i absorpcyjne, skład jądra atomowego, izotopy, deficyt masy i energia wiązania jądra, promieniotwórczość naturalna i sztuczna (reguły przesunięć dla rozpadów alfa, beta-, beta+), prawo rozpadu promieniotwórczego i czas połowicznego rozpadu, reakcje rozszczepienia i syntezy jądrowej.
