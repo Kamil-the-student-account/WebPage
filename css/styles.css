@@ -99,6 +99,47 @@ body {
     }
 }
 
+#nav-active-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+    border: 1px solid rgba(255, 122, 89, 0.18);
+    border-radius: 0.75rem;
+    background: rgba(255, 122, 89, 0.1);
+    transition: width 180ms ease, height 180ms ease, transform 180ms ease, opacity 180ms ease;
+}
+
+@media (min-width: 1280px) {
+    #desktop-nav {
+        width: 554px;
+        flex: 0 0 554px;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    #desktop-nav .nav-link {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        padding-right: 4px;
+        padding-left: 4px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    #desktop-nav .nav-link[data-route="/"] { width: 40px; }
+    #desktop-nav .nav-link[data-route="/zbiory-zadan/"] { width: 78px; }
+    #desktop-nav .nav-link[data-route="/matematyka/"] { width: 84px; }
+    #desktop-nav .nav-link[data-route="/fizyka/"] { width: 44px; }
+    #desktop-nav .nav-link[data-route="/animacje-fizyka/"] { width: 118px; }
+    #desktop-nav .nav-link[data-route="/mapa-wiedzy/"] { width: 94px; }
+    #desktop-nav .nav-link[data-route="/o-mnie/"] { width: 44px; }
+    #desktop-nav .nav-link[data-route="/kontakt/"] { width: 52px; }
+}
+
 .privacy-page {
     display: flex;
     flex-direction: column;
@@ -415,5 +456,1047 @@ header nav button {
 
     .hero-actions .btn {
         width: 100%;
+    }
+}
+
+.physics-lab-page { min-width: 0; }
+.physics-category-nav { overflow-x: auto; padding-bottom: .35rem; }
+.physics-category-nav [role="tablist"] { display: grid; grid-template-columns: repeat(5,minmax(8.5rem,1fr)); gap: .5rem; min-width: 44rem; }
+.physics-category-tab { display:flex; align-items:center; gap:.55rem; min-height:2.8rem; padding:.65rem .75rem; border:1px solid rgba(255,255,255,.08); border-radius:.75rem; background:rgba(255,255,255,.025); color:#a1a7b5; font-size:.78rem; font-weight:700; cursor:pointer; transition:.18s ease; }
+.physics-category-tab span { color:#ff7a59; font-family:"JetBrains Mono",monospace; font-size:.65rem; }
+.physics-category-tab:hover { background:rgba(255,255,255,.055); color:#ededed; }
+.physics-category-tab.is-active { border-color:rgba(255,122,89,.65); background:rgba(255,122,89,.11); color:#ededed; box-shadow:0 0 0 1px rgba(255,122,89,.08) inset; }
+.physics-category-tab:focus-visible { outline:2px solid #ff7a59; outline-offset:2px; }
+.physics-category-panel[hidden] { display:none !important; }
+.physics-count { flex:0 0 auto; color:#a1a7b5; font-family:"JetBrains Mono",monospace; font-size:.68rem; }
+
+@media (max-width:520px) {
+    .physics-category-nav [role="tablist"] { grid-template-columns: repeat(5,8.5rem); min-width:max-content; }
+}
+
+.simulation-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    padding-bottom: 0.85rem;
+}
+
+.simulation-card {
+    min-width: 0;
+    border-color: rgba(255, 255, 255, 0.09);
+}
+
+.simulation-controls {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.simulation-control {
+    display: block;
+    min-width: 0;
+    color: #a1a7b5;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+}
+
+.simulation-control-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 0.55rem;
+}
+
+.simulation-control-heading output {
+    flex: 0 0 auto;
+    color: #ff7a59;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.simulation-control input[type="range"] {
+    width: 100%;
+    accent-color: #ff7a59;
+    cursor: pointer;
+}
+
+.simulation-control input[type="range"]:focus-visible,
+.simulation-toggle input:focus-visible {
+    outline: 2px solid #ff7a59;
+    outline-offset: 3px;
+}
+
+.simulation-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #a1a7b5;
+    font-size: 0.75rem;
+}
+
+.simulation-toggle input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: #ff7a59;
+}
+
+.simulation-canvas-wrap {
+    width: 100%;
+    height: 13.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 0.85rem;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 122, 89, 0.045), transparent 68%),
+        rgba(8, 8, 10, 0.56);
+}
+
+.simulation-canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.simulation-readouts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.55rem;
+}
+
+.simulation-readout {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0.65rem;
+    background: rgba(255, 255, 255, 0.025);
+    color: #a1a7b5;
+    font-size: 0.65rem;
+    line-height: 1.35;
+}
+
+.simulation-readout output {
+    overflow-wrap: anywhere;
+    color: #ededed;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+@media (max-width: 520px) {
+    .simulation-canvas-wrap {
+        height: 12rem;
+    }
+
+    .simulation-readouts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.problem-sets-hero {
+    max-width: 54rem;
+}
+
+.problem-sets-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+.problem-sets-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    min-width: 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.problem-sets-stat-value {
+    color: #ff7a59;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.problem-sets-stat-label {
+    color: #a1a7b5;
+    font-size: 0.72rem;
+    line-height: 1.35;
+}
+
+.problem-filter-panel {
+    position: sticky;
+    top: 7rem;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem 1.25rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.1rem;
+    background: rgba(15, 15, 17, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.problem-filter-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.problem-filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.problem-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.035);
+    color: #b7bbc4;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
+    cursor: pointer;
+}
+
+.problem-filter-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 122, 89, 0.45);
+    color: #ededed;
+}
+
+.problem-filter-btn[aria-pressed="true"] {
+    border-color: #ff7a59;
+    background: #ff7a59;
+    color: #0c0c0d;
+    font-weight: 700;
+}
+
+.problem-filter-count {
+    display: inline-grid;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    place-items: center;
+    padding: 0 0.25rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.12);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.65rem;
+}
+
+.problem-category {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 460ms ease, transform 460ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    scroll-margin-top: 7rem;
+}
+
+.problem-category.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.problem-category-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.problem-category-title-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+
+.problem-category-number {
+    display: grid;
+    width: 2.15rem;
+    height: 2.15rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(255, 122, 89, 0.35);
+    border-radius: 0.7rem;
+    background: rgba(255, 122, 89, 0.1);
+    color: #ff7a59;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.problem-category-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: 0 0 auto;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.7rem;
+    color: #a1a7b5;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+}
+
+.problem-category-count strong {
+    color: #ededed;
+    font-weight: 600;
+}
+
+.problem-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border-color: rgba(255, 255, 255, 0.09);
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.problem-card::after {
+    position: absolute;
+    top: -5rem;
+    right: -5rem;
+    width: 10rem;
+    height: 10rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 122, 89, 0.11), transparent 70%);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 260ms ease;
+}
+
+.problem-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 122, 89, 0.42);
+    box-shadow: 0 18px 42px -24px rgba(255, 122, 89, 0.34);
+}
+
+.problem-card:hover::after {
+    opacity: 1;
+}
+
+.problem-card-featured {
+    border-color: rgba(255, 122, 89, 0.38);
+}
+
+.problem-card-content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.problem-category.is-visible .problem-card-content {
+    animation: problemCardEnter 480ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--card-delay, 0ms) both;
+}
+
+.problem-card-featured-badge {
+    padding: 0.25rem 0.55rem;
+    border: 1px solid rgba(255, 122, 89, 0.32);
+    border-radius: 999px;
+    background: rgba(255, 122, 89, 0.12);
+    color: #ff9a7f;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.63rem;
+    white-space: nowrap;
+}
+
+.problem-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.problem-card-meta-item,
+.problem-card-file,
+.problem-card-external {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 1.75rem;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 0.55rem;
+    background: rgba(255, 255, 255, 0.025);
+    color: #a1a7b5;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.65rem;
+    line-height: 1.35;
+}
+
+.problem-card-meta-item strong {
+    color: #ededed;
+}
+
+.problem-card-level {
+    color: #d3d5da;
+}
+
+.problem-card-file {
+    overflow-wrap: anywhere;
+}
+
+.problem-card-external {
+    color: #ff9a7f;
+    transition: border-color 180ms ease, background 180ms ease;
+}
+
+.problem-card-external:hover {
+    border-color: rgba(255, 122, 89, 0.4);
+    background: rgba(255, 122, 89, 0.08);
+}
+
+.problem-card-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 0.55rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.problem-card-preview,
+.problem-card-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 0;
+    min-height: 2.65rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease;
+    cursor: pointer;
+}
+
+.problem-card-preview {
+    flex: 1;
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.035);
+    color: #ededed;
+    font-family: "JetBrains Mono", monospace;
+}
+
+.problem-card-preview:hover {
+    border-color: rgba(255, 122, 89, 0.5);
+    color: #ff9a7f;
+}
+
+.problem-card-download {
+    flex: 1;
+    background: #ff7a59;
+    color: #0c0c0d;
+}
+
+.problem-card-download:hover {
+    transform: translateY(-1px);
+    background: #ff8d70;
+}
+
+@keyframes problemCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Knowledge map */
+.knowledge-map-page { --map-coral: #ff7a59; --map-math: #72a7ff; --map-physics: #ff9d72; }
+.knowledge-map-header { display:flex; align-items:flex-end; justify-content:space-between; gap:1.25rem; }
+.knowledge-legend { display:flex; flex-wrap:wrap; gap:.65rem 1rem; padding:.75rem 1rem; border-radius:1rem; color:#a1a7b5; font-size:.72rem; }
+.knowledge-legend span { display:flex; align-items:center; gap:.45rem; }
+.knowledge-legend i { width:.65rem; height:.65rem; border-radius:50%; background:#72a7ff; }.knowledge-legend i.physics{background:#ff9d72}.knowledge-legend i.cross{width:1.1rem;height:.12rem;border-radius:0;background:#ff7a59}
+.knowledge-toolbar { display:flex; align-items:center; gap:.75rem; padding:.75rem; border-radius:1.1rem; }
+.knowledge-search { display:flex; align-items:center; gap:.55rem; flex:1; min-width:170px; padding:.55rem .75rem; border:1px solid rgba(255,255,255,.09); border-radius:.75rem; background:rgba(255,255,255,.025); }
+.knowledge-search input { width:100%; border:0; outline:0!important; background:transparent; color:#ededed; font-size:.82rem; }.knowledge-search input::placeholder{color:#777d8a}
+.knowledge-filters { display:flex; gap:.35rem; }.knowledge-filters button,.knowledge-reset { min-height:2.25rem; padding:.45rem .75rem; border:1px solid rgba(255,255,255,.09); border-radius:.65rem; background:rgba(255,255,255,.025); color:#a1a7b5; font-family:"JetBrains Mono",monospace; font-size:.68rem; cursor:pointer }.knowledge-filters button.is-active{background:#ff7a59;border-color:#ff7a59;color:#0c0c0d;font-weight:700}.knowledge-reset:hover{border-color:rgba(255,122,89,.45);color:#ededed}
+.knowledge-layout { display:grid; grid-template-columns:minmax(0,1.62fr) minmax(300px,.78fr); gap:1rem; align-items:start; }.knowledge-graph-card { height:760px; overflow:hidden; border-radius:1.25rem; }.knowledge-detail { min-height:760px; border-radius:1.25rem; padding:1.25rem; }
+.knowledge-map-actions{display:flex;align-items:center;gap:.35rem}.knowledge-zoom{width:2.25rem;height:2.25rem;padding:0;border:1px solid rgba(255,255,255,.09);border-radius:.65rem;background:rgba(255,255,255,.035);color:#dfe1e7;font-size:1.05rem;line-height:1;cursor:pointer}.knowledge-zoom:hover,.knowledge-reset:hover{border-color:rgba(255,122,89,.48);color:#fff}
+#knowledge-svg { width:100%; height:760px; display:block; touch-action:none; user-select:none; cursor:grab; }.knowledge-bands rect{fill:rgba(114,167,255,.035);stroke:rgba(114,167,255,.08)}.knowledge-bands rect:nth-of-type(2){fill:rgba(255,157,114,.035);stroke:rgba(255,157,114,.08)}.knowledge-bands text{fill:#7f8492;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em}.knowledge-edge{stroke:#686c78;stroke-width:1.35;opacity:.38}.knowledge-edge.cross{stroke:#ff9d72;stroke-width:1.7;stroke-dasharray:7 6}.knowledge-edge.highlight{stroke:#ff9d72;stroke-width:3.2;opacity:.96}.knowledge-node{cursor:pointer}.knowledge-node>circle:first-of-type{fill:#17181d;stroke:#72a7ff;stroke-width:2.2;transition:.18s}.knowledge-node.physics>circle:first-of-type{stroke:#ff9d72}.knowledge-node-inner{fill:none!important;stroke:rgba(255,255,255,.055)!important;stroke-width:1}.knowledge-node text{fill:#ededed;font-size:10px;font-weight:800;pointer-events:none}.knowledge-node-title{fill:#ffb39e;font-size:11px;font-weight:900}.knowledge-node.selected>circle:first-of-type{fill:#2b1d19;stroke:#ff7a59;stroke-width:4.5;filter:drop-shadow(0 0 12px rgba(255,122,89,.48))}.knowledge-node.related>circle:first-of-type{stroke:#ffd0c1}.knowledge-node.completed>circle:first-of-type{stroke:#66d49a}.knowledge-node.filtered{opacity:.09;pointer-events:none}.knowledge-check{fill:#66d49a;font-size:16px;font-weight:900}
+.knowledge-detail-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem}.knowledge-subject-tag{padding:.25rem .55rem;border:1px solid rgba(114,167,255,.35);border-radius:999px;color:#72a7ff;font-family:"JetBrains Mono",monospace;font-size:.65rem}.knowledge-subject-tag.physics{border-color:rgba(255,157,114,.35);color:#ff9d72}.knowledge-progress{display:flex;align-items:center;gap:.45rem;color:#a1a7b5;font-size:.72rem}.knowledge-progress input{accent-color:#ff7a59}.knowledge-detail>p{margin:.55rem 0}.knowledge-formula{margin:.85rem 0;padding:.8rem;border:1px solid rgba(255,255,255,.08);border-radius:.75rem;background:rgba(255,255,255,.025);text-align:center;overflow-x:auto}.knowledge-topics{margin:.85rem 0;padding:.8rem;border:1px solid rgba(255,255,255,.08);border-radius:.75rem;background:rgba(255,255,255,.025)}.knowledge-topics summary{color:#ffb39e;font-size:.78rem;font-weight:800;cursor:pointer}.knowledge-topics summary span{color:#8d93a0;font-weight:500}.knowledge-topics ol{display:grid;gap:.65rem;margin:.75rem 0 0;padding-left:1.25rem}.knowledge-topics li{padding-left:.2rem;color:#c5c8d0;font-size:.7rem;line-height:1.5}.knowledge-detail-grid{display:grid;gap:.8rem}.knowledge-detail h3{color:#d5d7dc;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}.knowledge-detail-grid p{color:#777d8a;font-size:.78rem}.knowledge-chip-row{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem}.knowledge-chip{padding:.35rem .55rem;border:1px solid rgba(255,255,255,.09);border-radius:.55rem;background:rgba(255,255,255,.03);color:#d9dbe0;font-size:.68rem;cursor:pointer}.knowledge-chip:hover{border-color:rgba(255,122,89,.45);color:#ff9a7f}.knowledge-detail-links{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.08)}.knowledge-detail-links h3{width:100%}.knowledge-detail-links a,.knowledge-detail-links button{padding:.42rem .65rem;border:1px solid rgba(255,122,89,.28);border-radius:.65rem;background:rgba(255,122,89,.08);color:#ff9a7f;font-size:.68rem;cursor:pointer}
+.knowledge-roadmap-card,.knowledge-progress-card{border-radius:1.25rem;padding:1.15rem}.knowledge-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem}.knowledge-section-heading span{color:#ff7a59;font-family:"JetBrains Mono",monospace;font-size:.68rem;text-transform:uppercase}.knowledge-section-heading h2{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;color:#ededed;font-size:1.25rem}.knowledge-section-heading button{border:0;background:transparent;color:#777d8a;font-size:.68rem;cursor:pointer}.knowledge-roadmap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin-top:.85rem}.knowledge-roadmap-step{display:flex;align-items:flex-start;gap:.55rem;min-height:132px;padding:.75rem;border:1px solid rgba(255,255,255,.08);border-radius:.9rem;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.015));text-align:left;cursor:pointer;transition:.18s}.knowledge-roadmap-step:hover{transform:translateY(-2px);border-color:rgba(255,122,89,.35)}.knowledge-roadmap-step.is-current{border-color:rgba(255,122,89,.58);background:rgba(255,122,89,.09);box-shadow:0 10px 30px -18px rgba(255,122,89,.5)}.knowledge-roadmap-step.is-complete{border-color:rgba(102,212,154,.28)}.knowledge-step-number{display:grid;place-items:center;width:1.75rem;height:1.75rem;flex:0 0 auto;border-radius:50%;background:rgba(255,255,255,.07);color:#a1a7b5;font-family:"JetBrains Mono",monospace;font-size:.68rem}.knowledge-roadmap-step.is-current .knowledge-step-number{background:#ff7a59;color:#0c0c0d}.knowledge-roadmap-step div{min-width:0}.knowledge-step-category{display:block;margin-bottom:.28rem;color:#ff9a7f!important;font-family:"JetBrains Mono",monospace;font-size:.54rem!important;text-transform:uppercase}.knowledge-roadmap-step strong{display:block;color:#ededed;font-size:.72rem;line-height:1.25}.knowledge-roadmap-step em{display:block;margin-top:.45rem;color:#858b98;font-size:.58rem;font-style:normal;line-height:1.35}.knowledge-roadmap-step b{display:inline-block;margin-top:.45rem;padding:.18rem .38rem;border-radius:.35rem;background:rgba(255,255,255,.06);color:#aeb2bd;font-size:.52rem;text-transform:uppercase}.knowledge-roadmap-step.is-current b{background:rgba(255,122,89,.18);color:#ffad99}.knowledge-roadmap-step.is-complete b{color:#66d49a}
+.knowledge-progress-summary{display:flex;align-items:center;gap:.85rem;margin-top:.75rem}.knowledge-progress-summary svg{width:64px;height:64px;transform:rotate(-90deg)}.ring-track,.ring-value{fill:none;stroke-width:5}.ring-track{stroke:rgba(255,255,255,.07)}.ring-value{stroke:#ff7a59;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176}.knowledge-progress-summary strong{display:block;color:#ff7a59;font-family:"Plus Jakarta Sans",sans-serif;font-size:1.7rem}.knowledge-progress-summary span{display:block;color:#777d8a;font-size:.68rem}.knowledge-next{margin-top:.75rem;padding:.75rem;border:1px solid rgba(255,122,89,.18);border-radius:.75rem;background:rgba(255,122,89,.05)}.knowledge-next span{color:#ff9a7f;font-family:"JetBrains Mono",monospace;font-size:.62rem;text-transform:uppercase}.knowledge-next p{margin-top:.25rem;color:#cfd1d6;font-size:.78rem}.knowledge-continue{width:100%;margin-top:.65rem;padding:.65rem;border:1px solid rgba(255,122,89,.38);border-radius:.75rem;background:#ff7a59;color:#0c0c0d;font-size:.72rem;font-weight:800;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.knowledge-roadmap-step{transition:none}.knowledge-roadmap-step:hover{transform:none}}
+@media (max-width: 900px){.knowledge-map-header{align-items:flex-start;flex-direction:column}.knowledge-toolbar{align-items:stretch;flex-wrap:wrap}.knowledge-search{flex-basis:100%}.knowledge-layout{grid-template-columns:1fr}.knowledge-graph-card{height:500px}.knowledge-detail{min-height:auto}.knowledge-detail-grid{grid-template-columns:1fr 1fr}#knowledge-svg{height:500px}.knowledge-roadmap{grid-template-columns:1fr}.knowledge-roadmap-step{min-height:112px}.knowledge-map-actions{margin-left:auto}}
+@media (max-width: 700px){.knowledge-filters{width:100%}.knowledge-filters button{flex:1}.knowledge-map-actions{width:100%;margin-left:0}.knowledge-reset{flex:1}.knowledge-graph-card{height:430px}#knowledge-svg{height:430px}.knowledge-detail-grid{grid-template-columns:1fr}.knowledge-roadmap-card,.knowledge-progress-card{padding:1rem}}
+
+.knowledge-layout{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+.knowledge-graph-card{position:relative;height:clamp(700px,68vw,880px);overflow:hidden;border:1px solid rgba(150,170,198,.12);background-color:#0b1017;background-image:linear-gradient(rgba(144,164,192,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(144,164,192,.045) 1px,transparent 1px),radial-gradient(ellipse at 50% 0%,rgba(72,102,142,.09),transparent 64%);background-size:44px 44px,44px 44px,100% 100%;box-shadow:0 24px 70px -52px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.035)}
+#knowledge-svg{height:100%;aspect-ratio:1240/840}
+.knowledge-canvas-grid{opacity:0}
+.knowledge-bands rect{fill:rgba(95,150,230,.022);stroke:rgba(137,170,211,.13);stroke-width:1.2}
+.knowledge-bands rect:nth-of-type(2){fill:rgba(214,157,129,.018);stroke:rgba(214,157,129,.13)}
+.knowledge-bands text{fill:#95a3b8;font-size:12px;font-weight:600;letter-spacing:.2em}
+.knowledge-edge{stroke:#8293aa;stroke-width:1.8;opacity:.3}
+.knowledge-edge.cross{stroke:#d6a184;stroke-width:2.2;stroke-dasharray:7 8;opacity:.55}
+.knowledge-edge.highlight{stroke:#edb095;stroke-width:3.5;opacity:1;filter:drop-shadow(0 0 5px rgba(214,154,127,.4))}
+.knowledge-node{transition:opacity .2s ease}
+.knowledge-node>circle:first-of-type{fill:url(#knowledge-math-node);stroke-width:2;transition:filter .2s ease,stroke-width .2s ease}
+.knowledge-node.physics>circle:first-of-type{fill:url(#knowledge-physics-node)}
+.knowledge-node:hover>circle:first-of-type{filter:drop-shadow(0 0 14px rgba(137,170,211,.32));stroke-width:3}
+.knowledge-node.physics:hover>circle:first-of-type{filter:drop-shadow(0 0 14px rgba(221,164,133,.34))}
+.knowledge-node.related:not(.selected):not(.completed)>circle:first-of-type{stroke:#e1e8f2;stroke-width:2.8}
+.knowledge-node:focus-visible>circle:first-of-type{stroke:#f4c1a8;stroke-width:4;filter:drop-shadow(0 0 12px rgba(244,193,168,.36))}
+.knowledge-node-inner{stroke:rgba(255,255,255,.075)!important;stroke-width:1.2}
+.knowledge-node text{font-size:12px}
+.knowledge-node-index{fill:#aebbd0;font-size:10px;font-weight:700;letter-spacing:.12em}
+.knowledge-node-title{font-size:14px}
+.knowledge-node.selected>circle:first-of-type{fill:#292a2d;stroke:#e1a58d;stroke-width:3.5;filter:drop-shadow(0 0 18px rgba(204,147,123,.32))}
+.knowledge-node.selected .knowledge-node-index{fill:#f1c5b0}
+.knowledge-node.completed>circle:first-of-type{stroke-width:3}
+.knowledge-detail{min-height:0;padding:clamp(1.25rem,3vw,2rem);border:1px solid rgba(255,255,255,.09);background:linear-gradient(145deg,rgba(24,26,32,.98),rgba(15,16,20,.98));box-shadow:0 20px 60px -45px rgba(0,0,0,.9)}
+.knowledge-topics{margin:1.25rem 0;padding:1.15rem;border-color:rgba(255,122,89,.2);background:linear-gradient(140deg,rgba(255,122,89,.055),rgba(255,255,255,.018))}
+.knowledge-topics summary{font-size:1rem;letter-spacing:.01em}
+.knowledge-topics ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 2rem;margin-top:1rem}
+.knowledge-topics li{padding-left:.35rem;color:#d4d7df;font-size:.92rem;line-height:1.65}
+.knowledge-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.knowledge-roadmap-card,.knowledge-progress-card{padding:1.4rem;border:1px solid rgba(255,255,255,.07);background:linear-gradient(145deg,rgba(22,24,29,.96),rgba(13,14,18,.96))}
+.knowledge-roadmap{grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem;margin-top:1.15rem}
+.knowledge-roadmap-step{min-height:158px;padding:1rem;border-radius:1rem}
+.knowledge-step-number{width:2rem;height:2rem;font-size:.75rem}
+.knowledge-step-category{font-size:.62rem!important}
+.knowledge-roadmap-step strong{font-size:.82rem;line-height:1.35}
+.knowledge-roadmap-step em{font-size:.68rem;line-height:1.45}
+.knowledge-roadmap-step b{font-size:.6rem}
+
+@media (max-width: 1100px){
+    .knowledge-roadmap{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width: 900px){
+    .knowledge-graph-card{height:620px}
+    #knowledge-svg{height:620px}
+    .knowledge-roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .knowledge-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 700px){
+    .knowledge-graph-card{height:520px;overflow-x:auto;overflow-y:hidden}
+    #knowledge-svg{width:920px;min-width:920px;height:520px;touch-action:auto}
+    .knowledge-topics{padding:.9rem}
+    .knowledge-topics ol,.knowledge-detail-grid{grid-template-columns:1fr}
+    .knowledge-topics li{font-size:.88rem}
+    .knowledge-roadmap{grid-template-columns:1fr}
+    .knowledge-roadmap-step{min-height:132px}
+}
+
+.knowledge-graph-card{overscroll-behavior:contain;scrollbar-color:rgba(214,161,132,.35) rgba(255,255,255,.025);scrollbar-width:thin}
+.knowledge-bands rect{stroke-dasharray:3 7}
+.knowledge-bands text{font-size:13px;font-weight:700;letter-spacing:.18em}
+.knowledge-edge{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s ease,stroke-width .2s ease}
+.knowledge-edge.cross{stroke-dasharray:5 8}
+.knowledge-node>circle:first-of-type{filter:drop-shadow(0 10px 18px rgba(0,0,0,.24))}
+.knowledge-node.selected>circle:first-of-type{filter:drop-shadow(0 0 18px rgba(222,165,137,.42))}
+.knowledge-node.completed>circle:first-of-type{fill:url(#knowledge-math-node);stroke:#72d6a0;filter:drop-shadow(0 0 12px rgba(102,212,154,.25))}
+.knowledge-node.physics.completed>circle:first-of-type{fill:url(#knowledge-physics-node)}
+.knowledge-node:focus-visible{outline:none}
+.knowledge-zoom:focus-visible,.knowledge-reset:focus-visible{outline:2px solid #e1a58d;outline-offset:2px}
+
+@media (max-width: 700px){
+    .knowledge-graph-card{height:520px;overflow-x:hidden;overflow-y:auto}
+    #knowledge-svg{width:100%;min-width:0;height:1660px;touch-action:pan-y;cursor:default}
+}
+@media (max-width: 700px) {
+    .problem-filter-panel {
+        position: static;
+        align-items: flex-start;
+    }
+
+    .problem-filter-list {
+        width: 100%;
+    }
+
+    .problem-filter-btn {
+        flex: 1 1 auto;
+    }
+
+    .problem-category-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 380px) {
+    .site-header-row {
+        gap: 0.25rem;
+    }
+
+    .site-brand {
+        gap: 0.5rem;
+    }
+
+    .site-brand-subtitle {
+        display: none;
+    }
+
+    .site-header-controls {
+        gap: 0.25rem;
+    }
+
+    .site-header-controls #bg-intensity-btn,
+    .site-header-controls #mobile-menu-btn {
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .problem-sets-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .problem-sets-stat {
+        justify-content: space-between;
+    }
+
+    .problem-filter-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .problem-filter-btn {
+        justify-content: space-between;
+    }
+
+    .problem-card-actions {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .problem-category,
+    .problem-card,
+    .problem-card-content,
+    .problem-filter-btn {
+        opacity: 1;
+        transform: none;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+.knowledge-map-page {
+    --map-coral: #d6b66f;
+    --map-math: #a9bd7a;
+    --map-physics: #d7a16d;
+}
+
+.knowledge-graph-card {
+    border-color: rgba(192, 165, 104, .2);
+    background-color: #111a15;
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(108, 139, 86, .16), transparent 58%),
+        radial-gradient(circle at 50% 100%, rgba(150, 106, 57, .1), transparent 45%),
+        linear-gradient(135deg, rgba(174, 148, 97, .035) 25%, transparent 25%, transparent 75%, rgba(174, 148, 97, .035) 75%);
+    background-size: auto, auto, 36px 36px;
+}
+
+.knowledge-canvas-grid {
+    display: none;
+}
+
+.knowledge-bands rect {
+    fill: rgba(34, 52, 40, .52);
+    stroke: rgba(177, 154, 101, .26);
+    stroke-width: 1.5;
+    stroke-dasharray: none;
+}
+
+.knowledge-bands rect:nth-of-type(2) {
+    fill: rgba(54, 41, 31, .42);
+    stroke: rgba(194, 139, 85, .28);
+}
+
+.knowledge-bands text {
+    fill: #b7ad88;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .2em;
+}
+
+.knowledge-edge {
+    fill: none;
+    stroke: #71875b;
+    stroke-width: 3;
+    opacity: .68;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: opacity .2s ease, stroke-width .2s ease, filter .2s ease;
+}
+
+.knowledge-edge.cross {
+    stroke: #ba8754;
+    stroke-width: 2.5;
+    stroke-dasharray: 4 8;
+    opacity: .72;
+}
+
+.knowledge-edge.highlight {
+    stroke: #e6ca82;
+    stroke-width: 5;
+    opacity: 1;
+    filter: drop-shadow(0 0 5px rgba(230, 202, 130, .4));
+}
+
+#knowledge-arrow path {
+    fill: #71875b;
+}
+
+#knowledge-arrow-highlight path {
+    fill: #e6ca82;
+}
+
+.knowledge-node {
+    cursor: pointer;
+    transition: opacity .2s ease;
+}
+
+.knowledge-node-frame {
+    fill: #263a2d;
+    stroke: #a2b477;
+    stroke-width: 2.5;
+    filter: drop-shadow(0 5px 0 rgba(5, 10, 7, .62)) drop-shadow(0 9px 12px rgba(0, 0, 0, .28));
+    transition: fill .18s ease, stroke .18s ease, filter .18s ease;
+}
+
+.knowledge-node.physics .knowledge-node-frame {
+    fill: #3a2f25;
+    stroke: #c59a68;
+}
+
+.knowledge-node-inset {
+    fill: none;
+    stroke: rgba(236, 221, 175, .16);
+    stroke-width: 1.2;
+    pointer-events: none;
+}
+
+.knowledge-node-gem {
+    fill: #b6c886;
+    stroke: #d7dda9;
+    stroke-width: 1;
+}
+
+.knowledge-node.physics .knowledge-node-gem {
+    fill: #d7a16d;
+    stroke: #efd0a0;
+}
+
+.knowledge-node text {
+    fill: #e7e2cf;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.knowledge-node-index {
+    fill: #b8c693 !important;
+    font-family: "JetBrains Mono", monospace !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: .08em;
+}
+
+.knowledge-node.physics .knowledge-node-index {
+    fill: #e4b17b !important;
+}
+
+.knowledge-node-title {
+    fill: #fff3d4 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+}
+
+.knowledge-node.related:not(.selected):not(.completed) .knowledge-node-frame {
+    stroke: #e5d39a;
+}
+
+.knowledge-node:hover .knowledge-node-frame {
+    fill: #354c38;
+    stroke: #d6c17f;
+    filter: drop-shadow(0 5px 0 rgba(5, 10, 7, .62)) drop-shadow(0 0 14px rgba(188, 192, 126, .3));
+}
+
+.knowledge-node.physics:hover .knowledge-node-frame {
+    fill: #50402f;
+}
+
+.knowledge-node.selected .knowledge-node-frame {
+    fill: #3b5036;
+    stroke: #e8cc80;
+    stroke-width: 3.5;
+    filter: drop-shadow(0 5px 0 rgba(5, 10, 7, .62)) drop-shadow(0 0 17px rgba(224, 194, 119, .42));
+}
+
+.knowledge-node.physics.selected .knowledge-node-frame {
+    fill: #52402d;
+}
+
+.knowledge-node.completed .knowledge-node-frame {
+    stroke: #85c89a;
+}
+
+.knowledge-node.completed .knowledge-node-gem {
+    opacity: 0;
+}
+
+.knowledge-check {
+    fill: #a6e0ae;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.knowledge-node.filtered {
+    opacity: .12;
+    pointer-events: none;
+}
+
+.knowledge-legend i {
+    background: var(--map-math);
+}
+
+.knowledge-legend i.physics {
+    background: var(--map-physics);
+}
+
+.knowledge-legend i.cross {
+    background: #ba8754;
+}
+
+@media (max-width: 700px) {
+    .knowledge-node text {
+        font-size: 10px;
+    }
+
+    .knowledge-node-title {
+        font-size: 11px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .knowledge-node,
+    .knowledge-node-frame,
+    .knowledge-edge {
+        transition: none;
+    }
+}
+
+.knowledge-map-page {
+    --map-coral: #f28a3c;
+    --map-math: #79aef8;
+    --map-physics: #f4b24f;
+}
+
+.knowledge-graph-card {
+    height: auto;
+    aspect-ratio: 1320 / 880;
+    border-color: rgba(255, 255, 255, .1);
+    background-color: #0b0c0e;
+    background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .035), transparent 55%),
+        linear-gradient(rgba(220, 224, 229, .018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(220, 224, 229, .018) 1px, transparent 1px);
+    background-size: auto, 38px 38px, 38px 38px;
+}
+
+#knowledge-svg {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1320 / 880;
+}
+
+.knowledge-bands rect {
+    fill: rgba(23, 24, 27, .7);
+    stroke: rgba(130, 135, 143, .12);
+    stroke-width: 1;
+    stroke-dasharray: 3 8;
+}
+
+.knowledge-map-page .knowledge-bands rect {
+    fill: rgba(23, 24, 27, .7);
+    stroke: rgba(130, 135, 143, .12);
+}
+
+.knowledge-bands text {
+    fill: #9298a1;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+}
+
+.knowledge-edge {
+    fill: none;
+    stroke: #43464b;
+    stroke-width: 2.4;
+    opacity: .56;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.knowledge-edge.cross {
+    stroke: #55595f;
+    stroke-width: 2;
+    stroke-dasharray: 5 7;
+    opacity: .62;
+}
+
+.knowledge-edge.highlight {
+    stroke: #c4c8ce;
+    stroke-width: 3.5;
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(220, 224, 230, .2));
+}
+
+#knowledge-arrow path {
+    fill: #55595f;
+}
+
+#knowledge-arrow-highlight path {
+    fill: #c4c8ce;
+}
+
+.knowledge-node-frame {
+    fill: #090a0c;
+    stroke: #79aef8;
+    stroke-width: 2.3;
+    transition: fill .18s ease, stroke .18s ease, filter .18s ease;
+}
+
+.knowledge-node.physics .knowledge-node-frame {
+    stroke: #f4b24f;
+}
+
+.knowledge-node-inset {
+    fill: none;
+    stroke: rgba(230, 233, 237, .07);
+    stroke-width: 1;
+    pointer-events: none;
+}
+
+.knowledge-node text {
+    fill: #e8eaed;
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.knowledge-node-index {
+    fill: #9da3ac !important;
+    font-family: "JetBrains Mono", monospace !important;
+    font-size: 9px !important;
+    letter-spacing: .08em;
+}
+
+.knowledge-node-title {
+    fill: #f3f4f6 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+.knowledge-node:focus-visible .knowledge-node-frame {
+    stroke-width: 3.5;
+    filter: drop-shadow(0 0 8px rgba(121, 174, 248, .35));
+}
+
+.knowledge-node.related:not(.selected):not(.completed) .knowledge-node-frame {
+    stroke-width: 3;
+}
+
+.knowledge-node:hover .knowledge-node-frame {
+    fill: #11151b;
+    filter: drop-shadow(0 0 10px rgba(121, 174, 248, .18));
+}
+
+.knowledge-node.physics:hover .knowledge-node-frame {
+    filter: drop-shadow(0 0 10px rgba(244, 178, 79, .18));
+}
+
+.knowledge-node.selected .knowledge-node-frame,
+.knowledge-node.physics.selected .knowledge-node-frame {
+    fill: #14171c;
+    stroke-width: 3.5;
+    filter: drop-shadow(0 0 12px rgba(121, 174, 248, .28));
+}
+
+.knowledge-node.physics.selected .knowledge-node-frame {
+    filter: drop-shadow(0 0 12px rgba(244, 178, 79, .28));
+}
+
+.knowledge-node.completed .knowledge-node-frame {
+    stroke-width: 3;
+}
+
+.knowledge-check {
+    fill: #f3f4f6;
+}
+
+.knowledge-legend i {
+    background: var(--map-math);
+}
+
+.knowledge-legend i.physics {
+    background: var(--map-physics);
+}
+
+.knowledge-legend i.cross {
+    background: #747a82;
+}
+
+@media (max-width: 900px) {
+    .knowledge-graph-card {
+        height: 520px;
+        aspect-ratio: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    #knowledge-svg {
+        width: 100%;
+        min-width: 0;
+        touch-action: pan-y;
+        cursor: default;
+    }
+
+    .knowledge-node-title {
+        font-size: 12px !important;
     }
 }

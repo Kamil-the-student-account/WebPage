@@ -68,39 +68,42 @@ const Components = {
 
     ProblemSetCard(set, idx) {
         return `
-      <article data-category="${set.category}" class="problem-card stagger-item card-surface rounded-2xl p-6 flex flex-col justify-between gap-6 ${set.featured ? 'border-coral/40' : ''}" style="animation-delay: ${110 + idx * 50}ms;">
-        <div class="space-y-3">
+      <article data-category="${set.category}" class="problem-card card-surface rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5 ${set.featured ? 'problem-card-featured' : ''}" style="--card-delay: ${idx * 70}ms;">
+        <div class="problem-card-content space-y-4">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-xs text-coral">
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral">
               ${set.categoryLabel}
             </span>
-            <span class="text-xs font-mono text-muted"><span>${set.pages}</span> • ${set.tasksCount} <span>zadań</span></span>
+            ${set.featured ? '<span class="problem-card-featured-badge">Polecany</span>' : ''}
           </div>
 
-          <h2 class="font-display font-bold text-xl text-ink">${set.title}</h2>
-          <p class="text-sm text-muted leading-relaxed">${set.subtitle}</p>
+          <div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-ink leading-snug">${set.title}</h3>
+            <p class="text-sm text-muted leading-relaxed mt-2">${set.subtitle}</p>
+          </div>
 
-          <div class="flex flex-wrap items-center gap-2 pt-0.5">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg glass-inset text-xs font-mono text-ink/85">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral"></span>
-              <span>${set.level}</span>
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg glass-inset text-[11px] font-mono text-muted">
-              📄 ${set.fileName}
-            </span>
+          <div class="problem-card-meta">
+            <span class="problem-card-meta-item"><span>${set.pages}</span></span>
+            <span class="problem-card-meta-item"><strong>${set.tasksCount}</strong><span>zadań</span></span>
+            <span class="problem-card-meta-item problem-card-level"><span>${set.level}</span></span>
+            <span class="problem-card-file">📄 ${set.fileName}</span>
             ${set.externalUrl ? `
-              <a href="${set.externalUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg glass-inset hover:border-coral/50 text-[11px] font-mono text-coral transition-colors">
+              <a href="${set.externalUrl}" target="_blank" rel="noopener noreferrer" class="problem-card-external">
                 <span>${set.externalLabel || 'Arkusze CKE'} ↗</span>
               </a>
             ` : ''}
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2 border-t border-white/[0.07]">
-          <button type="button" data-preview-latex="${set.id}" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl glass-inset hover:border-coral/50 text-xs sm:text-sm font-mono text-ink transition-all cursor-pointer">
+        <div class="problem-card-actions">
+          <button type="button" data-preview-latex="${set.id}" class="problem-card-preview">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.5-6.75 9.75-6.75S21.75 12 21.75 12 18.25 18.75 12 18.75 2.25 12 2.25 12Z" />
+              <circle cx="12" cy="12" r="2.75" />
+            </svg>
             <span>Podgląd zadania LaTeX</span>
           </button>
-          <button type="button" data-download-pdf="${set.id}" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+          <button type="button" data-download-pdf="${set.id}" class="problem-card-download">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
             </svg>
