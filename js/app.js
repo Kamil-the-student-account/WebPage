@@ -6,13 +6,24 @@ function showToast(title, message) {
 
     const toast = document.createElement('div');
     toast.className = 'pointer-events-auto card-surface rounded-2xl p-4 border-coral/45 shadow-card-elevated flex items-start gap-3 animate-[pageReveal_0.28s_ease_forwards]';
-    toast.innerHTML = `
-    <span class="w-2.5 h-2.5 rounded-full bg-coral mt-1.5 shrink-0"></span>
-    <div class="space-y-0.5 min-w-0 flex-1">
-      <div class="font-display font-bold text-sm text-ink">${title}</div>
-      <p class="text-xs text-muted leading-relaxed">${message}</p>
-    </div>
-  `;
+
+    const dot = document.createElement('span');
+    dot.className = 'w-2.5 h-2.5 rounded-full bg-coral mt-1.5 shrink-0';
+
+    const body = document.createElement('div');
+    body.className = 'space-y-0.5 min-w-0 flex-1';
+
+    const heading = document.createElement('div');
+    heading.className = 'font-display font-bold text-sm text-ink';
+    heading.textContent = title;
+
+    const text = document.createElement('p');
+    text.className = 'text-xs text-muted leading-relaxed';
+    text.textContent = message;
+
+    body.append(heading, text);
+    toast.append(dot, body);
+
     I18n.apply(toast);
     container.appendChild(toast);
 
@@ -73,19 +84,36 @@ function renderMathIn(container) {
 }
 
 function openPhotoLightbox(photoId) {
-    const photo = DataStore.galleryPhotos.find((p) => p.id === photoId);
-    if (!photo) return;
+    const photos = Array.isArray(DataStore?.galleryPhotos) ? DataStore.galleryPhotos : [];
+    const photo = photos.find((p) => p.id === photoId);
     const box = document.getElementById('photo-lightbox');
-    document.getElementById('lightbox-tag').innerHTML = `<span>${photo.tag}</span> • <span>POWIĘKSZENIE</span>`;
+    if (!photo || !box) return;
+
+    const tagEl = document.getElementById('lightbox-tag');
+    if (tagEl) {
+        tagEl.textContent = '';
+        const tagSpan = document.createElement('span');
+        tagSpan.textContent = photo.tag;
+        const zoomSpan = document.createElement('span');
+        zoomSpan.textContent = 'POWIĘKSZENIE';
+        tagEl.append(tagSpan, ' • ', zoomSpan);
+    }
+
     const img = document.getElementById('lightbox-img');
-    img.onerror = () => {
-        img.onerror = null;
-        img.src = `https://placehold.co/800x600/151516/FF7A59?text=${encodeURIComponent(I18n.t(photo.tag))}`;
-    };
-    img.src = photo.src;
-    img.alt = photo.title;
-    document.getElementById('lightbox-title').textContent = photo.title;
-    document.getElementById('lightbox-desc').textContent = photo.description;
+    if (img) {
+        img.onerror = () => {
+            img.onerror = null;
+            img.src = `https://placehold.co/800x600/151516/FF7A59?text=${encodeURIComponent(I18n.t(photo.tag))}`;
+        };
+        img.src = photo.src;
+        img.alt = photo.title;
+    }
+
+    const titleEl = document.getElementById('lightbox-title');
+    const descEl = document.getElementById('lightbox-desc');
+    if (titleEl) titleEl.textContent = photo.title;
+    if (descEl) descEl.textContent = photo.description;
+
     box.classList.remove('hidden');
     box.classList.add('flex');
     I18n.apply(box);
@@ -136,41 +164,111 @@ function initScrollAnimations(root) {
     });
 }
 
-const VALID_ROUTES = ['/', '/zbiory-zadan/', '/matematyka/', '/fizyka/', '/animacje-fizyka/', '/mapa-wiedzy/', '/o-mnie/', '/kontakt/'];
+const VALID_ROUTES = [
+    '/',
+    '/zbiory-zadan/',
+    '/matematyka/',
+    '/fizyka/',
+    '/animacje-fizyka/',
+    '/mapa-wiedzy/',
+    '/opinie/',
+    '/o-mnie/',
+    '/kontakt/'
+];
+
 const ROUTE_METADATA = {
     '/': {
-        pl: { title: 'Korepetycje online z matematyki i fizyki | Kamil Kowalewski', description: 'Indywidualne korepetycje online z matematyki i fizyki. Przygotowanie do matury rozszerzonej, olimpiad i studiów. Kamil Kowalewski, AGH Kraków.' },
-        en: { title: 'Online Maths & Physics Tutoring | Kamil Kowalewski', description: 'One-to-one online maths and physics tutoring for school exams, Olympiads and university study. Learn with Kamil Kowalewski, AGH Krakow.' }
+        pl: {
+            title: 'Korepetycje online z matematyki i fizyki | Kamil Kowalewski',
+            description: 'Indywidualne korepetycje online z matematyki i fizyki. Przygotowanie do matury rozszerzonej, olimpiad i studiów. Kamil Kowalewski, AGH Kraków.'
+        },
+        en: {
+            title: 'Online Maths & Physics Tutoring | Kamil Kowalewski',
+            description: 'One-to-one online maths and physics tutoring for school exams, Olympiads and university study. Learn with Kamil Kowalewski, AGH Krakow.'
+        }
     },
     '/zbiory-zadan/': {
-        pl: { title: 'Zbiory zadań maturalnych z matematyki i fizyki | Kamil Kowalewski', description: 'Autorskie zbiory zadań PDF z matematyki i fizyki rozszerzonej. Ćwicz zagadnienia maturalne, analizę i rozwiązywanie zadań krok po kroku.' },
-        en: { title: 'Maths & Physics Exam Problem Sets | Kamil Kowalewski', description: 'Download original PDF problem sets for advanced mathematics and physics. Practise exam topics, calculus and step-by-step problem solving.' }
+        pl: {
+            title: 'Zbiory zadań maturalnych z matematyki i fizyki | Kamil Kowalewski',
+            description: 'Autorskie zbiory zadań PDF z matematyki i fizyki rozszerzonej. Ćwicz zagadnienia maturalne, analizę i rozwiązywanie zadań krok po kroku.'
+        },
+        en: {
+            title: 'Maths & Physics Exam Problem Sets | Kamil Kowalewski',
+            description: 'Download original PDF problem sets for advanced mathematics and physics. Practise exam topics, calculus and step-by-step problem solving.'
+        }
     },
     '/matematyka/': {
-        pl: { title: 'Matematyka rozszerzona – materiały i wzory | Kamil Kowalewski', description: 'Materiały do matematyki rozszerzonej: teoria, wzory i przykłady z analizy, algebry, funkcji, geometrii oraz rachunku prawdopodobieństwa.' },
-        en: { title: 'Advanced Mathematics Resources | Kamil Kowalewski', description: 'Study advanced mathematics with concise theory, formulas and examples in calculus, algebra, functions, geometry and probability.' }
+        pl: {
+            title: 'Matematyka rozszerzona – materiały i wzory | Kamil Kowalewski',
+            description: 'Materiały do matematyki rozszerzonej: teoria, wzory i przykłady z analizy, algebry, funkcji, geometrii oraz rachunku prawdopodobieństwa.'
+        },
+        en: {
+            title: 'Advanced Mathematics Resources | Kamil Kowalewski',
+            description: 'Study advanced mathematics with concise theory, formulas and examples in calculus, algebra, functions, geometry and probability.'
+        }
     },
     '/fizyka/': {
-        pl: { title: 'Fizyka rozszerzona – materiały i wzory | Kamil Kowalewski', description: 'Materiały do fizyki rozszerzonej z mechaniki, termodynamiki, elektryczności, magnetyzmu i fizyki atomowej. Teoria, wzory i przykłady.' },
-        en: { title: 'Advanced Physics Resources | Kamil Kowalewski', description: 'Explore advanced physics resources in mechanics, thermodynamics, electricity, magnetism and atomic physics, with theory and worked examples.' }
+        pl: {
+            title: 'Fizyka rozszerzona – materiały i wzory | Kamil Kowalewski',
+            description: 'Materiały do fizyki rozszerzonej z mechaniki, termodynamiki, elektryczności, magnetyzmu i fizyki atomowej. Teoria, wzory i przykłady.'
+        },
+        en: {
+            title: 'Advanced Physics Resources | Kamil Kowalewski',
+            description: 'Explore advanced physics resources in mechanics, thermodynamics, electricity, magnetism and atomic physics, with theory and worked examples.'
+        }
     },
     '/animacje-fizyka/': {
-        pl: { title: 'Interaktywne animacje i symulacje fizyki | Kamil Kowalewski', description: 'Poznaj fizykę przez interaktywne symulacje. Zmieniaj parametry i obserwuj ruch, drgania, fale, obwody oraz zjawiska elektromagnetyczne.' },
-        en: { title: 'Interactive Physics Simulations | Kamil Kowalewski', description: 'Explore physics with interactive simulations. Change parameters and observe motion, oscillations, waves, circuits and electromagnetic effects.' }
+        pl: {
+            title: 'Interaktywne animacje i symulacje fizyki | Kamil Kowalewski',
+            description: 'Poznaj fizykę przez interaktywne symulacje. Zmieniaj parametry i obserwuj ruch, drgania, fale, obwody oraz zjawiska elektromagnetyczne.'
+        },
+        en: {
+            title: 'Interactive Physics Simulations | Kamil Kowalewski',
+            description: 'Explore physics with interactive simulations. Change parameters and observe motion, oscillations, waves, circuits and electromagnetic effects.'
+        }
     },
     '/mapa-wiedzy/': {
-        pl: { title: 'Mapa zagadnień z matematyki i fizyki | Kamil Kowalewski', description: 'Interaktywna mapa działów i zagadnień z matematyki oraz fizyki rozszerzonej. Odkrywaj powiązania i planuj naukę.' },
-        en: { title: 'Mathematics & Physics Topic Map | Kamil Kowalewski', description: 'An interactive map of advanced mathematics and physics sections. Explore topic relationships and plan your learning path.' }
+        pl: {
+            title: 'Mapa zagadnień z matematyki i fizyki | Kamil Kowalewski',
+            description: 'Interaktywna mapa działów i zagadnień z matematyki oraz fizyki rozszerzonej. Odkrywaj powiązania i planuj naukę.'
+        },
+        en: {
+            title: 'Mathematics & Physics Topic Map | Kamil Kowalewski',
+            description: 'An interactive map of advanced mathematics and physics sections. Explore topic relationships and plan your learning path.'
+        }
+    },
+    '/opinie/': {
+        pl: {
+            title: 'Opinie uczniów i rodziców | Kamil Kowalewski',
+            description: 'Sprawdź zweryfikowane opinie uczniów, maturzystów, studentów oraz rodziców po korepetycjach online z matematyki i fizyki.'
+        },
+        en: {
+            title: 'Student & Parent Reviews | Kamil Kowalewski',
+            description: 'Read verified reviews from high school students, university learners and parents after online mathematics and physics lessons.'
+        }
     },
     '/o-mnie/': {
-        pl: { title: 'O mnie – korepetycje z matematyki i fizyki | Kamil Kowalewski', description: 'Poznaj doświadczenie Kamila Kowalewskiego, studenta AGH i korepetytora matematyki oraz fizyki. Sprawdź opinie, galerię i podejście do nauki.' },
-        en: { title: 'About Kamil – Maths & Physics Tutor | Kamil Kowalewski', description: 'Meet Kamil Kowalewski, an AGH student and mathematics and physics tutor. Read student reviews and learn about his teaching approach.' }
+        pl: {
+            title: 'O mnie – korepetycje z matematyki i fizyki | Kamil Kowalewski',
+            description: 'Poznaj doświadczenie Kamila Kowalewskiego, studenta AGH i korepetytora matematyki oraz fizyki. Sprawdź opinie, galerię i podejście do nauki.'
+        },
+        en: {
+            title: 'About Kamil – Maths & Physics Tutor | Kamil Kowalewski',
+            description: 'Meet Kamil Kowalewski, an AGH student and mathematics and physics tutor. Read student reviews and learn about his teaching approach.'
+        }
     },
     '/kontakt/': {
-        pl: { title: 'Kontakt i terminy korepetycji online | Kamil Kowalewski', description: 'Skontaktuj się w sprawie korepetycji online z matematyki lub fizyki. Zapytaj o dostępne terminy, poziom zajęć i przygotowanie do matury.' },
-        en: { title: 'Contact & Online Tutoring Availability | Kamil Kowalewski', description: 'Get in touch about online mathematics or physics tutoring. Ask about availability, lesson levels and exam preparation.' }
+        pl: {
+            title: 'Kontakt i terminy korepetycji online | Kamil Kowalewski',
+            description: 'Skontaktuj się w sprawie korepetycji online z matematyki lub fizyki. Zapytaj o dostępne terminy, poziom zajęć i przygotowanie do matury.'
+        },
+        en: {
+            title: 'Contact & Online Tutoring Availability | Kamil Kowalewski',
+            description: 'Get in touch about online mathematics or physics tutoring. Ask about availability, lesson levels and exam preparation.'
+        }
     }
 };
+
 let currentRoute = '/';
 let activeCanvasCleanup = null;
 let routeTransitionTimer = null;
@@ -231,31 +329,43 @@ function updateActiveNavLinks(route) {
 
     desktopLinks.forEach((link) => {
         const linkRoute = normalizeRoute(link.getAttribute('data-route'));
-        if (linkRoute === route) {
+        const isActive = linkRoute === route;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) {
             link.classList.add('text-coral', 'font-semibold');
             link.classList.remove('text-muted', 'hover:text-ink');
+            link.setAttribute('aria-current', 'page');
             activeDesktopLink = link;
         } else {
             link.classList.remove('text-coral', 'font-semibold');
             link.classList.add('text-muted', 'hover:text-ink');
+            link.removeAttribute('aria-current');
         }
     });
 
-    if (pill && activeDesktopLink && activeDesktopLink.offsetWidth > 0) {
-        pill.style.width = `${activeDesktopLink.offsetWidth}px`;
-        pill.style.height = `${activeDesktopLink.offsetHeight}px`;
-        pill.style.transform = `translate(${activeDesktopLink.offsetLeft}px, ${activeDesktopLink.offsetTop}px)`;
-        pill.style.opacity = '1';
+    if (pill) {
+        if (activeDesktopLink && activeDesktopLink.offsetWidth > 0) {
+            pill.style.width = `${activeDesktopLink.offsetWidth}px`;
+            pill.style.height = `${activeDesktopLink.offsetHeight}px`;
+            pill.style.transform = `translate(${activeDesktopLink.offsetLeft}px, ${activeDesktopLink.offsetTop}px)`;
+            pill.style.opacity = '1';
+        } else {
+            pill.style.opacity = '0';
+        }
     }
 
     document.querySelectorAll('.mobile-nav-link').forEach((link) => {
         const linkRoute = normalizeRoute(link.getAttribute('data-route'));
-        if (linkRoute === route) {
+        const isActive = linkRoute === route;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) {
             link.classList.add('bg-coral/15', 'text-coral', 'border', 'border-coral/35');
             link.classList.remove('text-ink/85', 'hover:bg-white/5');
+            link.setAttribute('aria-current', 'page');
         } else {
             link.classList.remove('bg-coral/15', 'text-coral', 'border', 'border-coral/35');
             link.classList.add('text-ink/85', 'hover:bg-white/5');
+            link.removeAttribute('aria-current');
         }
     });
 
@@ -536,6 +646,9 @@ function renderCurrentRoute() {
             root.innerHTML = Pages.KnowledgeMapPage();
             activeCanvasCleanup = initKnowledgeMap(root);
             break;
+        case '/opinie/':
+            root.innerHTML = Pages.ReviewsPage();
+            break;
         case '/o-mnie/':
             root.innerHTML = Pages.AboutPage();
             break;
@@ -583,10 +696,13 @@ function navigateTo(targetRoute, updateHash = true) {
     updateActiveNavLinks(normalized);
 
     if (updateHash) {
-        try {
-            window.history.replaceState(null, '', '#' + normalized);
-        } catch (_) {
-            window.location.hash = '#' + normalized;
+        const nextHash = '#' + normalized;
+        if (window.location.hash !== nextHash) {
+            try {
+                window.history.pushState(null, '', nextHash);
+            } catch (_) {
+                window.location.hash = nextHash;
+            }
         }
     }
 
@@ -647,8 +763,8 @@ function toggleMobileMenu() {
     const isHidden = menu.classList.contains('hidden');
     if (isHidden) {
         menu.classList.remove('hidden');
-        iconOpen.classList.add('hidden');
-        iconClose.classList.remove('hidden');
+        if (iconOpen) iconOpen.classList.add('hidden');
+        if (iconClose) iconClose.classList.remove('hidden');
         if (mobileBtn) {
             mobileBtn.setAttribute('aria-expanded', 'true');
             mobileBtn.setAttribute('aria-label', I18n.t('Zamknij menu'));
@@ -691,6 +807,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('website-languagechange', () => {
         updateRouteMetadata(currentRoute);
+        updateActiveNavLinks(currentRoute);
         const bgLabel = document.getElementById('bg-intensity-label');
         if (bgLabel) bgLabel.textContent = I18n.t(Labs.bgIntensityMultiplier > 1.1 ? 'Intensywne' : 'Subtelne');
         const menuButton = document.getElementById('mobile-menu-btn');
@@ -709,6 +826,10 @@ window.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', () => {
         updateActiveNavLinks(currentRoute);
     });
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => updateActiveNavLinks(currentRoute));
+    }
 
     const mobileBtn = document.getElementById('mobile-menu-btn');
     if (mobileBtn) mobileBtn.addEventListener('click', toggleMobileMenu);
@@ -743,36 +864,23 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    window.addEventListener('hashchange', () => {
-        const hashRoute = normalizeRoute(window.location.hash || '/');
-        if (hashRoute !== currentRoute) {
-            navigateTo(hashRoute, false);
+    const syncFromLocation = () => {
+        const nextRoute = window.location.hash
+            ? normalizeRoute(window.location.hash)
+            : normalizeRoute(window.location.pathname);
+        if (nextRoute !== currentRoute) {
+            navigateTo(nextRoute, false);
         }
-    });
+    };
+
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             PdfEngine.closePreview();
             closePhotoLightbox();
             closeMobileMenu();
-            return;
-        }
-
-        const tag = document.activeElement?.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-
-        const routeMap = {
-            '1': '/',
-            '2': '/zbiory-zadan/',
-            '3': '/matematyka/',
-            '4': '/fizyka/',
-            '5': '/animacje-fizyka/',
-            '6': '/mapa-wiedzy/',
-            '7': '/o-mnie/',
-            '8': '/kontakt/'
-        };
-        if (routeMap[e.key]) {
-            navigateTo(routeMap[e.key], true);
         }
     });
 
