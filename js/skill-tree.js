@@ -1,8 +1,5 @@
 'use strict';
 
-/* ==========================================================================
-   SILNIK DRZEWKA ROZWOJU — MAPA WIEDZY (4 stany węzłów, checklista, roadmapa)
-   ========================================================================== */
 const SkillTreeEngine = (() => {
     const STORAGE_KEY = 'kowalewski_skill_tree_v2';
     const LEGACY_KEY = 'knowledge-map-progress';

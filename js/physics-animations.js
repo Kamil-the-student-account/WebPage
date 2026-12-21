@@ -239,6 +239,42 @@ const PhysicsAnimations = {
       ctx.globalAlpha = 1;
     };
 
+    const wavePacket = (ctx, x1, y1, x2, y2, color, amp = 4, waves = 3.5) => {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 4) return;
+      const ux = dx / dist;
+      const uy = dy / dist;
+      const nx = -uy;
+      const ny = ux;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      const steps = 28;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const env = Math.sin(Math.PI * t);
+        const offset = Math.sin(t * Math.PI * 2 * waves) * amp * env;
+        const px = x1 + dx * t + nx * offset;
+        const py = y1 + dy * t + ny * offset;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      arrow(ctx, x2 - ux * 6, y2 - uy * 6, x2, y2, color, 1.8);
+    };
+
+    const wavelengthToColor = (nm) => {
+      if (nm < 380) return '#a78bfa';
+      if (nm < 450) return '#818cf8';
+      if (nm < 495) return '#38bdf8';
+      if (nm < 570) return '#34d399';
+      if (nm < 620) return '#fbbf24';
+      if (nm <= 750) return '#ff5a5f';
+      return '#ff7a59';
+    };
+
     function drawAnimated(ctx, w, h, time, article, type) {
       grid(ctx, w, h);
       const coral = '#ff7a59';
@@ -276,8 +312,8 @@ const PhysicsAnimations = {
         const vlen = Math.max(18, Math.min(58, Math.sqrt(vx * vx + vv * vv) * 2));
         arrow(ctx, x, y, x + (vx / v) * Math.min(vlen, 55), y - (vv / v) * Math.min(vlen, 55), blue, 2);
         arrow(ctx, x, y, x, y + 34, '#a78bfa', 2);
-        label(ctx, 'v scaled', x + 10, y - 5, blue);
-        label(ctx, 'a', x + 5, y + 48, '#a78bfa');
+        label(ctx, 'v', x + 10, y - 5, blue);
+        label(ctx, 'g', x + 6, y + 46, '#a78bfa');
 
         set(article, 'sim-projectile-range', format(range, 1) + ' m');
         set(article, 'sim-projectile-height', format(height, 1) + ' m');
@@ -292,28 +328,84 @@ const PhysicsAnimations = {
         const acc = Math.max(0, 9.81 * (Math.sin(a) - mu * Math.cos(a)));
         const N = m * 9.81 * Math.cos(a);
         const fr = acc > 0 ? mu * N : m * 9.81 * Math.sin(a);
-        const bx = 35;
-        const by = h - 30;
-        const len = Math.min(w * 0.65, h * 0.9);
-        const ex = bx + len * Math.cos(a);
-        const ey = by - len * Math.sin(a);
-        const travelTime = acc > 0 ? Math.sqrt((2 * len) / acc) : Infinity;
-        const cycle = Number.isFinite(travelTime) ? travelTime + 0.6 : 1;
-        const elapsed = time % cycle;
-        const distance = acc > 0 ? Math.min(len, 0.5 * acc * elapsed * elapsed) : 0;
-        const p = distance / len;
-        const x = bx + (ex - bx) * p;
-        const y = by + (ey - by) * p;
 
-        line(ctx, bx, by, ex, ey, coral, 3);
-        dot(ctx, x, y, 12, coral);
-        arrow(ctx, x, y, x - m * Math.sin(a) * 1.5, y + m * Math.cos(a) * 1.5, blue, 2);
-        arrow(ctx, x, y, x - Math.cos(a) * 18, y + Math.sin(a) * 18, green, 2);
-        arrow(ctx, x, y, x + Math.cos(a) * 18, y - Math.sin(a) * 18, coral, 2);
-        arrow(ctx, x, y, x + (acc > 0 ? 18 : -12) * Math.cos(a), y - (acc > 0 ? 18 : -12) * Math.sin(a), '#a78bfa', 2);
-        label(ctx, 'N', x - m * Math.sin(a) * 1.5 + 5, y + m * Math.cos(a) * 1.5, blue);
-        label(ctx, 'f', x - Math.cos(a) * 18 - 10, y + Math.sin(a) * 18, green);
-        label(ctx, 'mg', x + 5, y + 28, '#a78bfa');
+        // Podstawa (lewy dół) -> Szczyt (prawa góra), klocek zsuwa się ZE SZCZYTU W DÓŁ
+        const bx = 42;
+        const by = h - 26;
+        const lenPx = Math.min((w - 90) / Math.max(Math.cos(a), 0.35), (h - 56) / Math.max(Math.sin(a), 0.25));
+        const tx = bx + lenPx * Math.cos(a);
+        const ty = by - lenPx * Math.sin(a);
+
+        ctx.fillStyle = 'rgba(255,122,89,.08)';
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.lineTo(tx, ty);
+        ctx.lineTo(tx, by);
+        ctx.closePath();
+        ctx.fill();
+
+        line(ctx, bx, by, tx, by, 'rgba(237,237,237,.35)', 2);
+        line(ctx, tx, by, tx, ty, 'rgba(237,237,237,.35)', 2);
+        line(ctx, bx, by, tx, ty, coral, 3);
+
+        ctx.strokeStyle = 'rgba(237,237,237,.45)';
+        ctx.beginPath();
+        ctx.arc(bx, by, 26, -a, 0);
+        ctx.stroke();
+        label(ctx, 'α', bx + 30, by - 6, ink);
+
+        // Kinematyka zsuwania w dół równi (od p = 0 na szczycie do p = 1 u podstawy)
+        const rampMeters = 4.0;
+        const travelTime = acc > 0 ? Math.sqrt((2 * rampMeters) / acc) : Infinity;
+        const cycle = Number.isFinite(travelTime) ? travelTime + 0.65 : 1;
+        const elapsed = time % cycle;
+        const sMeters = acc > 0 ? Math.min(rampMeters, 0.5 * acc * elapsed * elapsed) : 0;
+        const p = acc > 0 ? sMeters / rampMeters : 0.32;
+
+        const sx = tx + (bx - tx) * p;
+        const sy = ty + (by - ty) * p;
+
+        // Klocka nie zatapiamy w linii równi: środek masy przesunięty wzdłuż normalnej (-sin a, -cos a)
+        const blockW = 24;
+        const blockH = 16;
+        const cmX = sx - (blockH * 0.5) * Math.sin(a);
+        const cmY = sy - (blockH * 0.5) * Math.cos(a);
+
+        ctx.save();
+        ctx.translate(sx, sy);
+        ctx.rotate(-a);
+        ctx.fillStyle = 'rgba(255,122,89,.25)';
+        ctx.strokeStyle = coral;
+        ctx.lineWidth = 2;
+        ctx.fillRect(-blockW / 2, -blockH, blockW, blockH);
+        ctx.strokeRect(-blockW / 2, -blockH, blockW, blockH);
+        ctx.restore();
+
+        const forceScale = 16 + Math.min(18, m * 1.6);
+        const nLen = forceScale * Math.cos(a);
+        const fLen = Math.min(nLen * 1.15, forceScale * (acc > 0 ? mu * Math.cos(a) : Math.sin(a)));
+
+        // mg: pionowo w dół
+        arrow(ctx, cmX, cmY, cmX, cmY + forceScale, '#a78bfa', 2.2);
+        label(ctx, 'mg', cmX + 6, cmY + forceScale + 4, '#a78bfa');
+
+        // N: prostopadle w górę od równi
+        const nx = cmX - nLen * Math.sin(a);
+        const ny = cmY - nLen * Math.cos(a);
+        arrow(ctx, cmX, cmY, nx, ny, blue, 2.2);
+        label(ctx, 'N', nx - 12, ny - 4, blue);
+
+        // T: siła tarcia skierowana w górę równi (przeciwnie do zsuwania)
+        if (fLen > 2) {
+          const fx = cmX + fLen * Math.cos(a);
+          const fy = cmY - fLen * Math.sin(a);
+          arrow(ctx, cmX, cmY, fx, fy, green, 2.2);
+          label(ctx, 'T', fx + 5, fy - 4, green);
+        }
+
+        if (acc <= 0) {
+          label(ctx, 'spoczynek (μ ≥ tg α)', w * 0.5, 22, green, 'center');
+        }
 
         set(article, 'sim-incline-acceleration', format(acc, 2) + ' m/s²');
         set(article, 'sim-incline-normal', format(N, 1) + ' N');
@@ -361,8 +453,8 @@ const PhysicsAnimations = {
         dot(ctx, arm, 0, 6, coral);
         arrow(ctx, arm, 0, arm - Math.sin(a) * Math.min(35, F), -Math.cos(a) * Math.min(35, F), blue, 3);
         ctx.restore();
-        label(ctx, 'r scaled', w * 0.5 + 38, h * 0.5 - 20, coral);
-        label(ctx, 'F scaled', w * 0.5 + 75, h * 0.5 - 55, blue);
+        label(ctx, 'r', w * 0.5 + 38, h * 0.5 - 20, coral);
+        label(ctx, 'F', w * 0.5 + 75, h * 0.5 - 55, blue);
 
         set(article, 'sim-torque-value', format(M, 2) + ' N·m');
         set(article, 'sim-torque-force-out', format(F, 1) + ' N');
@@ -413,9 +505,9 @@ const PhysicsAnimations = {
         line(ctx, originX, originY, px, py, ink, 2);
         dot(ctx, px, py, 10, coral);
         arrow(ctx, px, py, px, py + 42, '#a78bfa', 2);
-        arrow(ctx, px, py, originX + (px - originX) * -0.2, originY + (py - originY) * -0.2, blue, 2);
+        arrow(ctx, px, py, originX + (px - originX) * 0.72, originY + (py - originY) * 0.72, blue, 2);
         label(ctx, 'mg', px + 8, py + 38, '#a78bfa');
-        label(ctx, 'T', px - 10, py - 35, blue);
+        label(ctx, 'N', px - 14, py - 24, blue);
 
         set(article, 'sim-pendulum-period', format(T, 2) + ' s');
         set(article, 'sim-pendulum-frequency', format(1 / T, 3) + ' Hz');
@@ -551,7 +643,7 @@ const PhysicsAnimations = {
         dot(ctx, cx, cy, rr, coral);
         dot(ctx, x, y, 5, green);
         arrow(ctx, x, y, x + 36, y - 18, blue, 2);
-        label(ctx, 'v_escape ' + format(ve, 1) + ' km/s', x + 18, y - 30, blue);
+        label(ctx, 'v_II ' + format(ve, 1) + ' km/s', x + 18, y - 30, blue);
 
         set(article, 'sim-escape-speed', format(ve, 2) + ' km/s');
         set(article, 'sim-escape-energy', format((0.5 * ve * ve) / 1000, 2) + ' kJ/kg');
@@ -674,7 +766,7 @@ const PhysicsAnimations = {
           pulse(ctx, cx + ((i % 3) - 1) * 18, cy + (i < 3 ? -25 : 25), 10 + (i % 2) * 5, coral, time * speed * 2 + i);
         }
         arrow(ctx, cx - (w * size) / 2, cy, cx - (w * size) / 2, cy - 55, coral, 2);
-        label(ctx, 'Φ direction', cx - (w * size) / 2 - 20, cy - 64, coral);
+        label(ctx, 'Φ', cx - (w * size) / 2 - 14, cy - 60, coral);
 
         set(article, 'sim-induction-emf', format(emf, 2) + ' V');
         set(article, 'sim-induction-flux', format(A * db, 3) + ' Wb/s');
@@ -700,7 +792,7 @@ const PhysicsAnimations = {
         const same = q1 * q2 >= 0;
         arrow(ctx, x1, y, x1 + (same ? -forceLength : forceLength), y, coral, 3);
         arrow(ctx, x2, y, x2 + (same ? forceLength : -forceLength), y, blue, 3);
-        label(ctx, 'F₁ +', x1 - 25, y - 18, coral);
+        label(ctx, 'F₁', x1 - 15, y - 18, coral);
         label(ctx, 'F₂', x2 - 10, y + 22, blue);
 
         set(article, 'sim-coulomb-force', format(F, 4) + ' N');
@@ -839,7 +931,7 @@ const PhysicsAnimations = {
           const y = mode ? (i % 2 ? h * 0.7 : h * 0.3) : h * 0.5;
           dot(ctx, x, y, 3, blue);
         }
-        label(ctx, 'R selected ' + format(selected, 1) + ' Ω', w * 0.5, h * 0.9, coral, 'center');
+        label(ctx, 'R_z = ' + format(selected, 1) + ' Ω', w * 0.5, h * 0.9, coral, 'center');
 
         set(article, 'sim-series-rs', format(rs, 1) + ' Ω');
         set(article, 'sim-series-rp', format(rp, 1) + ' Ω');
@@ -873,97 +965,270 @@ const PhysicsAnimations = {
         set(article, 'sim-rc-one', format(U * (1 - Math.exp(-1)), 2) + ' V');
         set(article, 'sim-rc-five', format(U * (1 - Math.exp(-5)), 2) + ' V');
       } else if (type === 'bohr') {
-        const n1 = read(article, 'sim-bohr-n1');
-        const n2 = Math.max(n1 + 1, read(article, 'sim-bohr-n2'));
-        const dE = 13.6 * (1 / (n1 * n1) - 1 / (n2 * n2));
-        const lam = 1239.84 / Math.abs(dE);
-        const cx = w * 0.5;
-        const cy = h * 0.5;
+        // Model Bohra: pojedynczy elektron przeskakujący n2 -> n1 z emisją fotonu hf = ΔE
+        const rawN1 = read(article, 'sim-bohr-n1');
+        const rawN2 = read(article, 'sim-bohr-n2');
+        const low = Math.min(rawN1, rawN2);
+        const high = Math.max(low + 1, rawN2);
+        const dE = 13.6 * (1 / (low * low) - 1 / (high * high));
+        const lam = 1239.84 / dE;
+        const photonColor = wavelengthToColor(lam);
+        const cx = w * 0.48;
+        const cy = h * 0.52;
+        const maxR = Math.min(w * 0.38, h * 0.42);
+        const radiusFor = (n) => 14 + ((Math.pow(n, 1.35) - 1) / (Math.pow(5, 1.35) - 1)) * (maxR - 14);
 
-        dot(ctx, cx, cy, 7, coral);
-        for (let i = 1; i <= 5; i++) {
-          ctx.strokeStyle = 'rgba(56,189,248,.4)';
+        // Jądro atomowe (proton)
+        pulse(ctx, cx, cy, 11, coral, time * 2.5);
+        dot(ctx, cx, cy, 6.5, coral);
+        label(ctx, 'p⁺', cx - 18, cy + 4, coral);
+
+        // Powłoki elektronowe n = 1..5
+        for (let n = 1; n <= 5; n++) {
+          const r = radiusFor(n);
+          const isLow = n === low;
+          const isHigh = n === high;
+          ctx.strokeStyle = isLow
+              ? 'rgba(52,211,153,.75)'
+              : isHigh
+                  ? 'rgba(255,122,89,.75)'
+                  : 'rgba(56,189,248,.22)';
+          ctx.lineWidth = isLow || isHigh ? 1.6 : 1;
           ctx.beginPath();
-          ctx.arc(cx, cy, i * 18, 0, Math.PI * 2);
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
           ctx.stroke();
-          if (i === n1 || i === n2) {
-            const ph = time * (0.5 + i * 0.08);
-            const x = cx + Math.cos(ph) * i * 18;
-            const y = cy + Math.sin(ph) * i * 18;
-            dot(ctx, x, y, 4, green);
-          }
+          label(ctx, 'n=' + n, cx - r * 0.72 - 18, cy - r * 0.72, isLow ? green : isHigh ? coral : 'rgba(237,237,237,.45)');
         }
-        for (let i = 0; i < 3; i++) {
-          const x = (time * 35 + i * 55) % w;
-          const y = h * 0.18 + i * 35;
-          dot(ctx, x, y, 2, blue);
+
+        // Cykl przeskoku kwantowego: orbita n2 -> przeskok + emisja fotonu -> orbita n1 -> wzbudzenie
+        const cycle = 4.4;
+        const ph = time % cycle;
+        const jumpAngle = -Math.PI * 0.22;
+        const rLow = radiusFor(low);
+        const rHigh = radiusFor(high);
+        let curR = rHigh;
+        let angle = jumpAngle;
+
+        if (ph < 1.8) {
+          const omegaHigh = 3.4 / Math.pow(high, 1.4);
+          curR = rHigh;
+          angle = jumpAngle - (1.8 - ph) * omegaHigh;
+        } else if (ph < 2.15) {
+          const u = (ph - 1.8) / 0.35;
+          curR = rHigh + (rLow - rHigh) * u;
+          angle = jumpAngle;
+        } else if (ph < 4.05) {
+          const omegaLow = 3.4 / Math.pow(low, 1.4);
+          curR = rLow;
+          angle = jumpAngle + (ph - 2.15) * omegaLow;
+        } else {
+          const u = (ph - 4.05) / 0.35;
+          curR = rLow + (rHigh - rLow) * u;
+          angle = jumpAngle + 1.9 * (3.4 / Math.pow(low, 1.4)) * (1 - u);
         }
+
+        // Strzałka przejścia energetycznego n2 -> n1
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        arrow(
+            ctx,
+            cx + Math.cos(jumpAngle) * rHigh,
+            cy + Math.sin(jumpAngle) * rHigh,
+            cx + Math.cos(jumpAngle) * (rLow + 3),
+            cy + Math.sin(jumpAngle) * (rLow + 3),
+            photonColor,
+            1.5
+        );
+        ctx.restore();
+
+        // Wyemitowany foton (pakiet falowy biegnący na zewnątrz po przeskoku)
+        if (ph >= 1.95 && ph < 4.05) {
+          const emitU = (ph - 1.95) / 2.1;
+          const startDist = rLow + 6;
+          const endDist = startDist + emitU * (w * 0.46);
+          const tailDist = Math.max(startDist, endDist - 36);
+          const x1 = cx + Math.cos(jumpAngle) * tailDist;
+          const y1 = cy + Math.sin(jumpAngle) * tailDist;
+          const x2 = cx + Math.cos(jumpAngle) * endDist;
+          const y2 = cy + Math.sin(jumpAngle) * endDist;
+          wavePacket(ctx, x1, y1, x2, y2, photonColor, 4.5, 3);
+          label(ctx, 'γ (hf)', x2 + 6, y2 - 4, photonColor);
+        }
+
+        // Pojedynczy elektron e⁻
+        const ex = cx + Math.cos(angle) * curR;
+        const ey = cy + Math.sin(angle) * curR;
+        dot(ctx, ex, ey, 4.8, green);
+        label(ctx, 'e⁻', ex + 7, ey - 5, green);
 
         set(article, 'sim-bohr-energy', format(Math.abs(dE), 3) + ' eV');
         set(article, 'sim-bohr-wavelength', format(lam, 1) + ' nm');
-        set(article, 'sim-bohr-series', n1 === 1 ? 'Lyman' : n1 === 2 ? 'Balmer' : 'Paschen');
+        set(article, 'sim-bohr-series', low === 1 ? 'Lyman (UV)' : low === 2 ? 'Balmer (widz.)' : 'Paschen (IR)');
       } else if (type === 'photoelectric') {
+        // Zjawisko fotoelektryczne: padające fotony hf na katodę i wybijane fotoelektrony e⁻ (dla hf > W)
         const f = read(article, 'sim-photo-frequency');
         const W = read(article, 'sim-photo-work');
         const photon = 4.1357e-15 * f * 1e14;
         const K = Math.max(0, photon - W);
-        const electronSpeed = 0.08 + Math.min(0.65, Math.sqrt(K) * 0.28);
+        const lamNm = 1239.84 / Math.max(photon, 0.1);
+        const photonColor = wavelengthToColor(lamNm);
 
-        ctx.strokeStyle = 'rgba(237,237,237,.25)';
-        ctx.fillRect(w * 0.18, h * 0.25, w * 0.64, h * 0.5);
-        for (let i = 0; i < 8; i++) {
-          const x = (20 + i * 25 + time * 45) % (w * 0.7);
-          const y = h * 0.25 + (i % 3) * 25;
-          arrow(ctx, x, y, x + 15, y, blue, 1);
-        }
-        for (let i = 0; i < 5; i++) {
+        const cathodeX = w * 0.34;
+        const anodeX = w * 0.86;
+        const plateTop = h * 0.16;
+        const plateBot = h * 0.82;
+
+        // Katoda (metal o pracy wyjścia W) i Anoda (kolektor)
+        ctx.fillStyle = 'rgba(56,189,248,.18)';
+        ctx.strokeStyle = blue;
+        ctx.lineWidth = 2;
+        ctx.fillRect(cathodeX - 10, plateTop, 10, plateBot - plateTop);
+        ctx.strokeRect(cathodeX - 10, plateTop, 10, plateBot - plateTop);
+        label(ctx, 'Katoda (W)', cathodeX - 5, plateBot + 15, blue, 'center');
+
+        ctx.fillStyle = 'rgba(237,237,237,.16)';
+        ctx.strokeStyle = 'rgba(237,237,237,.55)';
+        ctx.fillRect(anodeX, plateTop + 8, 6, plateBot - plateTop - 16);
+        ctx.strokeRect(anodeX, plateTop + 8, 6, plateBot - plateTop - 16);
+        label(ctx, 'Anoda', anodeX + 3, plateBot + 15, ink, 'center');
+
+        // Wiązka padających fotonów z lewej góry pod kątem na katodę
+        const rows = 4;
+        const electronSpeed = 0.28 + Math.min(0.85, Math.sqrt(K) * 0.34);
+        for (let i = 0; i < rows; i++) {
+          const hitY = plateTop + 24 + ((plateBot - plateTop - 48) * i) / (rows - 1);
+          const ph = (time * 0.75 + i * 0.25) % 1;
+          const distTotal = 95;
+          const headDist = ph * distTotal;
+          const tailDist = Math.max(0, headDist - 34);
+          const cosA = Math.cos(0.45);
+          const sinA = Math.sin(0.45);
+
+          const x1 = cathodeX - 10 - (distTotal - tailDist) * cosA;
+          const y1 = hitY - (distTotal - tailDist) * sinA;
+          const x2 = cathodeX - 10 - (distTotal - headDist) * cosA;
+          const y2 = hitY - (distTotal - headDist) * sinA;
+          wavePacket(ctx, x1, y1, x2, y2, photonColor, 3.5, 2.5);
+
           if (K > 0) {
-            const ph = (time * electronSpeed + i * 0.2) % 1;
-            const px = w * 0.55 + ph * w * 0.25;
-            const py = h * 0.5 + (i % 2 ? 12 : -12);
-            dot(ctx, px, py, 3, coral);
-            arrow(ctx, px, py, px + 12 + K * 2, py, coral, 2);
+            const ePh = (time * electronSpeed + i * 0.25) % 1;
+            const ex = cathodeX + 4 + ePh * (anodeX - cathodeX - 10);
+            const ey = hitY + Math.sin(i * 1.7) * 5 * ePh;
+            dot(ctx, ex, ey, 3.8, coral);
+            const vVec = 12 + Math.min(26, Math.sqrt(K) * 11);
+            arrow(ctx, ex, ey, Math.min(anodeX - 2, ex + vVec), ey, coral, 1.8);
+          } else if (ph > 0.85) {
+            pulse(ctx, cathodeX - 10, hitY, 7, photonColor, time * 8);
           }
+        }
+
+        if (K > 0) {
+          label(ctx, 'hf > W → emisja e⁻ (Ek = ' + format(K, 2) + ' eV)', (cathodeX + anodeX) * 0.5, 18, green, 'center');
+        } else {
+          label(ctx, 'hf ≤ W → brak fotoemisji (f < f₀)', (cathodeX + anodeX) * 0.5, 18, coral, 'center');
         }
 
         set(article, 'sim-photo-photon', format(photon, 2) + ' eV');
         set(article, 'sim-photo-k', format(K, 2) + ' eV');
         set(article, 'sim-photo-threshold', format(W / 4.1357e-15 / 1e14, 2) + ' ×10¹⁴ Hz');
       } else if (type === 'rutherford') {
+        // Rozpraszanie cząstek α na jądrze złota: dokładna hiperbola Coulomba
         const b = read(article, 'sim-rutherford-impact');
-        const E = read(article, 'sim-rutherford-energy');
-        const angle = Math.min(180, Math.max(1, (100 * b) / (b * b + E)));
-        const cx = w * 0.5;
-        const cy = h * 0.5;
-        const ph = (time * 0.18) % 1;
+        const E = Math.max(0.5, read(article, 'sim-rutherford-energy'));
+        const kCou = 6.0;
+        const thetaRad = b <= 0.001 ? Math.PI : 2 * Math.atan(kCou / (E * b));
+        const angle = (thetaRad * 180) / Math.PI;
+        const cx = w * 0.54;
+        const cy = h * 0.56;
 
-        ctx.strokeStyle = coral;
+        // Oś zderzenia czołowego i parametr zderzenia b
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        line(ctx, 18, cy, w - 18, cy, 'rgba(237,237,237,.2)', 1);
+        ctx.restore();
+
+        const bPx = b * 16;
+        const aHyp = (kCou * 16) / E;
+        const cHyp = Math.hypot(aHyp, bPx);
+        const psi = Math.atan2(aHyp, bPx);
+        const bisAngle = Math.PI * 0.5 + psi;
+        const cosB = Math.cos(bisAngle);
+        const sinB = Math.sin(bisAngle);
+
+        const pointAt = (tau) => {
+          const u = cHyp * Math.cosh(tau) - aHyp;
+          const v = -bPx * Math.sinh(tau);
+          const X = u * cosB - v * sinB;
+          const Y = u * sinB + v * cosB;
+          return { x: cx + X, y: cy - Y };
+        };
+
+        // Rysowanie hiperbolicznego toru cząstki α
+        const tauMax = 2.6;
+        const steps = 90;
+        ctx.strokeStyle = 'rgba(255,122,89,.65)';
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(20, cy - b * 18);
-        ctx.quadraticCurveTo(cx, cy - b * 18, ph * w, cy - b * 18 - angle * Math.sin(ph * Math.PI));
+        let started = false;
+        for (let i = 0; i <= steps; i++) {
+          const tau = -tauMax + (2 * tauMax * i) / steps;
+          const pt = pointAt(tau);
+          if (pt.x >= 10 && pt.x <= w - 10 && pt.y >= 10 && pt.y <= h - 10) {
+            if (!started) {
+              ctx.moveTo(pt.x, pt.y);
+              started = true;
+            } else {
+              ctx.lineTo(pt.x, pt.y);
+            }
+          }
+        }
         ctx.stroke();
-        dot(ctx, cx, cy, 12, coral);
-        arrow(ctx, ph * w, cy - b * 18 - angle * 0.2, ph * w + 30, cy - b * 18 - angle * 0.2, coral, 2);
-        pulse(ctx, cx, cy, 30, blue, time * 2);
+
+        // Jądro atomowe (+Ze)
+        pulse(ctx, cx, cy, 18, coral, time * 2.2);
+        dot(ctx, cx, cy, 9, coral);
+        label(ctx, '+Ze', cx + 12, cy + 14, coral);
+
+        if (bPx > 4) {
+          line(ctx, 26, cy, 26, cy - bPx, blue, 1.5);
+          label(ctx, 'b', 16, cy - bPx * 0.5 + 4, blue);
+        }
+
+        // Ruch cząstki α wzdłuż hiperboli z wektorem prędkości stycznym do toru
+        const ph = (time * 0.34) % 1;
+        const curTau = -2.1 + 4.2 * ph;
+        const cur = pointAt(curTau);
+        const ahead = pointAt(curTau + 0.04);
+        const vAng = Math.atan2(ahead.y - cur.y, ahead.x - cur.x);
+
+        dot(ctx, cur.x, cur.y, 5, green);
+        arrow(ctx, cur.x, cur.y, cur.x + Math.cos(vAng) * 28, cur.y + Math.sin(vAng) * 28, green, 2);
+        label(ctx, 'α', cur.x - 10, cur.y - 8, green);
+        label(ctx, 'θ = ' + format(angle, 1) + '°', w - 18, 22, ink, 'right');
 
         set(article, 'sim-rutherford-angle', format(angle, 1) + '°');
-        set(article, 'sim-rutherford-hit', b < 0.5 ? 'większe odchylenie' : 'mniejsze odchylenie');
-        set(article, 'sim-rutherford-model', 'model jakościowy');
+        set(article, 'sim-rutherford-hit', angle > 90 ? 'rozpraszanie wsteczne' : angle > 25 ? 'silne odchylenie' : 'małe odchylenie');
+        set(article, 'sim-rutherford-model', 'hiperbola Coulomba');
       } else if (type === 'decay') {
         const half = read(article, 'sim-decay-half');
         const t = read(article, 'sim-decay-time');
         const n0 = read(article, 'sim-decay-n0');
-        const n = n0 * Math.pow(0.5, t / half);
-        const rate = ((n0 * Math.LN2) / half) * Math.pow(0.5, t / half);
-        const markerX = 25 + (Math.min(100, t) / 100) * (w - 40);
-        const markerY = h - 20 - Math.pow(0.5, t / half) * (h * 0.7);
+        const ratio = Math.pow(0.5, t / half);
+        const n = n0 * ratio;
+        const rate = ((n0 * Math.LN2) / half) * ratio;
+        const plotW = w - 45;
+        const plotH = h * 0.72;
+        const markerX = 25 + (Math.min(100, t) / 100) * plotW;
+        const markerY = h - 20 - ratio * plotH;
 
+        // Krzywa wykładnicza N(t)
         ctx.strokeStyle = coral;
+        ctx.lineWidth = 2.2;
         ctx.beginPath();
         for (let i = 0; i <= 70; i++) {
           const tt = (i / 70) * 100;
-          const x = 25 + (i * (w - 40)) / 70;
-          const y = h - 20 - ((n0 * Math.pow(0.5, tt / half)) / n0) * (h * 0.7);
+          const x = 25 + (i * plotW) / 70;
+          const y = h - 20 - Math.pow(0.5, tt / half) * plotH;
           if (!i) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
@@ -971,17 +1236,26 @@ const PhysicsAnimations = {
 
         ctx.setLineDash([4, 4]);
         line(ctx, markerX, h - 20, markerX, markerY, 'rgba(237,237,237,.45)', 1);
+        line(ctx, 25, markerY, markerX, markerY, 'rgba(237,237,237,.25)', 1);
         ctx.setLineDash([]);
-        dot(ctx, markerX, markerY, 5 + Math.min(5, Math.log10(n0)), blue);
-        label(ctx, 't=' + format(t, 0) + ' s', markerX, markerY - 12, blue, 'center');
+        dot(ctx, markerX, markerY, 5.5, blue);
+        label(ctx, 't=' + format(t, 0) + ' s', Math.min(w - 32, Math.max(42, markerX)), markerY - 10, blue, 'center');
 
-        const remaining = Math.min(18, Math.max(2, Math.round(2 + (16 * n) / n0)));
-        const phase = (time * 0.15) % 1;
-        for (let i = 0; i < remaining; i++) {
-          const x = 25 + phase * (w - 50) + ((i * 17) % 40);
-          const y = h * 0.5 + Math.sin(time * 2 + i) * 30;
-          dot(ctx, x, y, 2, blue);
+        // Siatka 50 jąder w prawym górnym rogu (aktywne = koralowe, rozpadłe = przygaszone)
+        const cols = 10;
+        const rows = 5;
+        const totalCells = cols * rows;
+        const activeTarget = Math.round(totalCells * ratio);
+        const gx0 = w - 142;
+        const gy0 = 20;
+        for (let idx = 0; idx < totalCells; idx++) {
+          const r = Math.floor(idx / cols);
+          const c = idx % cols;
+          const rank = (idx * 19 + 7) % totalCells;
+          const alive = rank < activeTarget;
+          dot(ctx, gx0 + c * 12, gy0 + r * 11, 3.3, alive ? coral : 'rgba(56,189,248,.22)');
         }
+        label(ctx, 'N(t)/N₀ = ' + format(ratio * 100, 0) + '%', gx0 + 54, gy0 + rows * 11 + 10, ink, 'center');
 
         set(article, 'sim-decay-n', format(n, 0));
         set(article, 'sim-decay-rate', format(rate, 1) + ' jądra/s');
@@ -1008,9 +1282,20 @@ const PhysicsAnimations = {
             pair;
         const per = BE / A;
 
+        // Pełne skalowanie osi pionowej B/A dla zakresu 0..10 MeV
+        const plotH = h - 46;
+        const yScale = plotH / 10;
+        const feY = h - 22 - 8.79 * yScale;
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        line(ctx, 25, feY, w - 25, feY, 'rgba(52,211,153,.28)', 1);
+        ctx.restore();
+        label(ctx, 'maks. stabilność (⁵⁶Fe ≈ 8,8 MeV)', 28, feY - 5, green);
+
         ctx.strokeStyle = blue;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        for (let i = 2; i <= 240; i += 5) {
+        for (let i = 2; i <= 240; i += 4) {
           const zz = Math.round(i * 0.46);
           const b =
               15.8 * i -
@@ -1018,41 +1303,81 @@ const PhysicsAnimations = {
               (0.714 * zz * (zz - 1)) / Math.pow(i, 1 / 3) -
               (23.2 * Math.pow(i - 2 * zz, 2)) / i;
           const x = 25 + (i / 240) * (w - 50);
-          const y = h - 25 - Math.max(0, b / i) * 5;
+          const y = h - 22 - Math.max(0, b / i) * yScale;
           if (i === 2) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
 
         const bx = 25 + (A / 240) * (w - 50);
-        const by = h - 25 - Math.max(0, per) * 5;
-        dot(ctx, bx, by, 7, coral);
-        pulse(ctx, bx, by, 12, coral, time * 2);
-        for (let i = 0; i < 14; i++) {
-          const ang = i * 2.399 + time * 0.12;
-          const r = 12 + (i % 4) * 8;
-          dot(ctx, bx + Math.cos(ang) * r, by + Math.sin(ang) * r, 3, i % 2 ? blue : coral);
+        const by = h - 22 - Math.max(0, per) * yScale;
+        pulse(ctx, bx, by, 11, coral, time * 2.5);
+        dot(ctx, bx, by, 5.5, coral);
+        label(ctx, 'A=' + A + ', Z=' + Z, Math.min(w - 42, Math.max(45, bx)), Math.max(16, by - 12), coral, 'center');
+
+        // Wizualizacja jądra (protony Z + neutrony N) w prawym dolnym rogu
+        const nucX = w - 62;
+        const nucY = h - 54;
+        const shown = Math.min(28, A);
+        const zShown = Math.round((Z / A) * shown);
+        for (let i = 0; i < shown; i++) {
+          const ang = i * 2.39996 + time * 0.25;
+          const r = 3.2 * Math.sqrt(i);
+          const isProton = (i * 7) % shown < zShown;
+          dot(ctx, nucX + Math.cos(ang) * r, nucY + Math.sin(ang) * r, 3.1, isProton ? coral : blue);
         }
+        label(ctx, 'p⁺:' + Z + ' n⁰:' + N, nucX, h - 10, ink, 'center');
 
         set(article, 'sim-binding-energy', format(BE, 1) + ' MeV');
         set(article, 'sim-binding-per', format(per, 2) + ' MeV/nukleon');
-        set(article, 'sim-binding-defect', 'model półempiryczny');
+        set(article, 'sim-binding-defect', 'wzór Weizsäckera');
       } else if (type === 'detector') {
+        // Licznik Geigera-Müllera: próbka promieniotwórcza -> kwanty/cząstki -> detektor
         const half = read(article, 'sim-detector-half');
         const n0 = read(article, 'sim-detector-sample');
         const lam = Math.LN2 / half;
-        const count = n0 * lam * Math.exp(-lam * time);
-        const particleCount = Math.min(16, Math.max(3, Math.round(3 + Math.log10(Math.max(count, 1)) * 2)));
-        const speed = 0.2 + Math.min(1.2, lam * 2);
+        const tCycle = time % (5 * half);
+        const count = n0 * lam * Math.exp(-lam * tCycle);
 
-        dot(ctx, w * 0.5, h * 0.5, 25, 'rgba(255,122,89,.18)');
+        const srcX = w * 0.2;
+        const srcY = h * 0.52;
+        const tubeX = w * 0.58;
+        const tubeY = h * 0.34;
+        const tubeW = w * 0.28;
+        const tubeH = h * 0.36;
+
+        // Próbka promieniotwórcza po lewej
+        pulse(ctx, srcX, srcY, 24, coral, time * 3);
+        dot(ctx, srcX, srcY, 13, 'rgba(255,122,89,.25)');
+        dot(ctx, srcX, srcY, 7, coral);
+        label(ctx, 'Próbka', srcX, srcY + 32, coral, 'center');
+
+        // Rura Geigera-Müllera po prawej
+        ctx.fillStyle = 'rgba(56,189,248,.12)';
+        ctx.strokeStyle = blue;
+        ctx.lineWidth = 2;
+        ctx.fillRect(tubeX, tubeY, tubeW, tubeH);
+        ctx.strokeRect(tubeX, tubeY, tubeW, tubeH);
+        line(ctx, tubeX, tubeY + 4, tubeX, tubeY + tubeH - 4, green, 3);
+        line(ctx, tubeX + 8, tubeY + tubeH * 0.5, tubeX + tubeW - 6, tubeY + tubeH * 0.5, coral, 1.5);
+        label(ctx, 'Licznik G-M', tubeX + tubeW * 0.5, tubeY + tubeH + 16, blue, 'center');
+
+        // Cząstki promieniowania lecące z próbki do okienka detektora
+        const particleCount = Math.min(14, Math.max(2, Math.round(2 + Math.log10(Math.max(count, 1)) * 3)));
+        const speed = 0.45 + Math.min(1.4, lam * 2.5);
+        let hitFlash = false;
         for (let i = 0; i < particleCount; i++) {
-          const ph = (time * (speed + i * 0.02) + i * 0.07) % 1;
-          const ang = (i * Math.PI * 2) / particleCount;
-          const x = w * 0.5 + Math.cos(ang) * ph * w * 0.38;
-          const y = h * 0.5 + Math.sin(ang) * ph * h * 0.34;
-          dot(ctx, x, y, 2, blue);
-          if (i % 3 === 0) pulse(ctx, x, y, 5, coral, time * 2 + i);
+          const ph = (time * (speed + (i % 3) * 0.08) + i / particleCount) % 1;
+          const spread = ((i % 5) - 2) * 11;
+          const x = srcX + 12 + ph * (tubeX - srcX - 10);
+          const y = srcY + ph * (tubeY + tubeH * 0.5 + spread - srcY);
+          dot(ctx, x, y, 2.5, green);
+          if (ph > 0.9) hitFlash = true;
+        }
+
+        if (hitFlash) {
+          ctx.fillStyle = 'rgba(52,211,153,.22)';
+          ctx.fillRect(tubeX + 2, tubeY + 2, tubeW - 4, tubeH - 4);
         }
 
         set(article, 'sim-detector-count', format(count, 1));
@@ -1131,7 +1456,7 @@ const PhysicsAnimations = {
         for (let i = 0; i <= n; i++) {
           const x = 20 + (i * (w - 40)) / n;
           dot(ctx, x, h * 0.5, 4, blue);
-          label(ctx, 'node', x, h * 0.5 + 18, blue, 'center');
+          label(ctx, 'węzeł', x, h * 0.5 + 18, blue, 'center');
         }
         for (let i = 0; i < n; i++) {
           const x = 20 + ((i + 0.5) * (w - 40)) / n;
