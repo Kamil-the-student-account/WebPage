@@ -2,10 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://korepetycje-kowalewski.pl/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://korepetycje-kowalewski.pl/zbiory-zadan/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://korepetycje-kowalewski.pl/matematyka/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://korepetycje-kowalewski.pl/fizyka/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://korepetycje-kowalewski.pl/animacje-fizyka/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://korepetycje-kowalewski.pl/mapa-wiedzy/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://korepetycje-kowalewski.pl/opinie/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://korepetycje-kowalewski.pl/o-mnie/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://korepetycje-kowalewski.pl/kontakt/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://korepetycje-kowalewski.pl/polityka-prywatnosci.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

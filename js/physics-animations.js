@@ -94,7 +94,7 @@ function attachMaturaBridge(article, type) {
       <p>${item.prompt}</p>
       <div class="sim-exam-actions">
         <button type="button" class="sim-exam-btn" data-toggle-sol>Pokaż szkic rozwiązania CKE</button>
-        <a class="sim-exam-btn" href="#/zbiory-zadan/">Więcej zadań w zbiorach →</a>
+        <a class="sim-exam-btn" href="${siteHref('/zbiory-zadan/')}" data-route="/zbiory-zadan/">Więcej zadań w zbiorach →</a>
       </div>
       <div class="sim-exam-solution" hidden>${item.solution}</div>
     </div>
@@ -1637,6 +1637,7 @@ const PhysicsAnimations = {
                 ins.visible = e.isIntersecting && !ins.canvas.closest('[hidden]') && rect.width > 0 && rect.height > 0;
               }
             });
+            if (reducedMotion.matches) drawVisible();
             schedule();
           },
           { rootMargin: '100px' }

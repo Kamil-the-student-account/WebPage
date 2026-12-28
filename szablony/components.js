@@ -167,6 +167,7 @@ const Components = {
           <img
             src="${photo.src}"
             alt="${photo.title}"
+            loading="lazy"
             onerror="this.onerror=null;this.src='https://placehold.co/600x450/151516/FF7A59?text=${encodeURIComponent(photo.tag)}';"
             class="w-full h-full object-cover ${photo.objectPos} photo-card-img"
           />
@@ -193,7 +194,7 @@ const Components = {
 
     ShortcutCard({ route, label, title, description, footer, spanClass = '', highlight = false }) {
         return `
-      <a href="#${route}" data-route="${route}" class="card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between gap-5 group ${spanClass} ${highlight ? 'border-coral/35' : ''}">
+      <a href="${route}" data-route="${route}" class="card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between gap-5 group ${spanClass} ${highlight ? 'border-coral/35' : ''}">
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-1 rounded-lg ${highlight ? 'bg-coral/15 border border-coral/35' : 'glass-inset'} font-mono text-xs text-coral">${label}</span>

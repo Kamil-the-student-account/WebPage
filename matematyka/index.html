@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Matematyka rozszerzona: wzory i zadania PDF | Kamil Kowalewski</title>
+    <meta name="description" content="Materiały do matury rozszerzonej i na studia: wzory z analizy, algebry, trygonometrii, geometrii i prawdopodobieństwa, zadania PDF i symulacja całki." />
+    <link rel="canonical" href="https://korepetycje-kowalewski.pl/matematyka/" />
+    <meta name="author" content="Kamil Karol Kowalewski" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#0C0C0D" />
+    <link rel="icon" type="image/png" sizes="48x48" href="../img/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:site_name" content="Kamil Kowalewski - Korepetycje" />
+    <meta property="og:title" content="Matematyka rozszerzona: wzory i zadania PDF | Kamil Kowalewski" />
+    <meta property="og:description" content="Materiały do matury rozszerzonej i na studia: wzory z analizy, algebry, trygonometrii, geometrii i prawdopodobieństwa, zadania PDF i symulacja całki." />
+    <meta property="og:url" content="https://korepetycje-kowalewski.pl/matematyka/" />
+    <meta property="og:image" content="https://korepetycje-kowalewski.pl/img/logo-kamil-kowalewski-korepetycje.jpg" />
+    <meta property="og:image:alt" content="Logo Kamila Kowalewskiego" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Matematyka rozszerzona: wzory i zadania PDF | Kamil Kowalewski" />
+    <meta name="twitter:description" content="Materiały do matury rozszerzonej i na studia: wzory z analizy, algebry, trygonometrii, geometrii i prawdopodobieństwa, zadania PDF i symulacja całki." />
+    <meta name="twitter:image" content="https://korepetycje-kowalewski.pl/img/logo-kamil-kowalewski-korepetycje.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://korepetycje-kowalewski.pl/#website","url":"https://korepetycje-kowalewski.pl/","name":"Korepetycje z matematyki i fizyki - Kamil Kowalewski","inLanguage":"pl-PL","publisher":{"@id":"https://korepetycje-kowalewski.pl/#person"}},{"@type":"Person","@id":"https://korepetycje-kowalewski.pl/#person","name":"Kamil Karol Kowalewski","alternateName":"Kamil Kowalewski","url":"https://korepetycje-kowalewski.pl/o-mnie/","image":"https://korepetycje-kowalewski.pl/img/kamil-kowalewski-korepetytor.jpg","jobTitle":"Korepetytor matematyki i fizyki","affiliation":{"@type":"CollegeOrUniversity","name":"Akademia Górniczo-Hutnicza w Krakowie"},"knowsAbout":["Matematyka rozszerzona","Fizyka rozszerzona","Analiza matematyczna","Mechanika"]},{"@type":"CollectionPage","@id":"https://korepetycje-kowalewski.pl/matematyka/#webpage","url":"https://korepetycje-kowalewski.pl/matematyka/","name":"Matematyka rozszerzona: wzory i zadania PDF | Kamil Kowalewski","description":"Materiały do matury rozszerzonej i na studia: wzory z analizy, algebry, trygonometrii, geometrii i prawdopodobieństwa, zadania PDF i symulacja całki.","inLanguage":"pl-PL","isPartOf":{"@id":"https://korepetycje-kowalewski.pl/#website"},"breadcrumb":{"@id":"https://korepetycje-kowalewski.pl/matematyka/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://korepetycje-kowalewski.pl/matematyka/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://korepetycje-kowalewski.pl/"},{"@type":"ListItem","position":2,"name":"Matematyka","item":"https://korepetycje-kowalewski.pl/matematyka/"}]}]}</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <link rel="stylesheet" href="../css/styles.css?v=d7b39724" />
+    <link rel="stylesheet" href="../css/tailwind.css?v=241e52eb" />
+    <noscript><style>.reveal-item, .stagger-item, .view-enter { opacity: 1 !important; transform: none !important; }</style></noscript>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <script defer src="../js/paths.js?v=4febf26c"></script>
+    <script defer src="../js/data.js?v=bc669594"></script>
+    <script defer src="../js/i18n.js?v=a28a5ef0"></script>
+    <script defer src="../js/routes.js?v=6dbccd91"></script>
+    <script defer src="../js/pdf-engine.js?v=54513176"></script>
+    <script defer src="../js/labs.js?v=a031a90a"></script>
+    <script defer src="../js/physics-animations.js?v=452c5e6f"></script>
+    <script defer src="../js/knowledge-map-data.js?v=60a9882a"></script>
+    <script defer src="../js/skill-tree.js?v=5c8bce5a"></script>
+    <script defer src="../js/app.js?v=d0928a10"></script>
+</head>
+<body class="bg-obsidian text-ink min-h-screen flex flex-col selection:bg-coral selection:text-obsidian relative">
+
+<div id="route-progress-bar"></div>
+
+<canvas id="global-science-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+<div id="global-science-formulas" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+<div class="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(12,12,13,0.06)_0%,rgba(12,12,13,0.52)_100%)]"></div>
+
+<header class="sticky top-0 z-50 bg-[#0C0C0D]/75 backdrop-blur-xl border-b border-white/[0.08]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="site-header-row flex items-center justify-between h-16 sm:h-[72px] gap-3">
+
+            <a href="../" data-route="/" class="site-brand group flex items-center gap-3 focus:outline-none shrink-0 whitespace-nowrap">
+                <div class="w-9 h-9 rounded-xl bg-surface/60 backdrop-blur-md border border-white/10 group-hover:border-coral/60 flex items-center justify-center transition-all duration-300 shadow-sm shrink-0">
+                    <img src="../img/logo.jpg" alt="" class="w-full h-full rounded-xl object-cover" />
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-sm sm:text-base tracking-tight text-ink group-hover:text-white transition-colors">
+                        Kamil Kowalewski
+                    </span>
+                    <span class="site-brand-subtitle text-[11px] font-mono uppercase tracking-wider text-muted">
+                        Matematyka & Fizyka
+                    </span>
+                </div>
+            </a>
+
+            <nav id="desktop-nav" class="relative hidden xl:flex items-center gap-0.5 2xl:gap-1 min-w-0" aria-label="Główna nawigacja">
+                <div id="nav-active-pill" class="opacity-0"></div>
+                <a href="../" data-route="/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Start
+                </a>
+                <a href="../zbiory-zadan/" data-route="/zbiory-zadan/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Zbiory zadań
+                </a>
+                <a href="../matematyka/" data-route="/matematyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Matematyka
+                </a>
+                <a href="../fizyka/" data-route="/fizyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Fizyka
+                </a>
+                <a href="../animacje-fizyka/" data-route="/animacje-fizyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Animacje fizyki
+                </a>
+                <a href="../mapa-wiedzy/" data-route="/mapa-wiedzy/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Mapa wiedzy
+                </a>
+                <a href="../opinie/" data-route="/opinie/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Opinie
+                </a>
+                <a href="../o-mnie/" data-route="/o-mnie/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    O mnie
+                </a>
+                <a href="../kontakt/" data-route="/kontakt/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Kontakt
+                </a>
+            </nav>
+
+            <div class="site-header-controls flex items-center gap-2 shrink-0">
+                <button id="bg-intensity-btn" type="button" aria-label="Przełącz intensywność obliczeń i rysunków w tle" title="Przełącz intensywność obliczeń i rysunków w tle" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl glass-inset hover:border-coral/45 text-[11px] font-mono text-muted hover:text-ink whitespace-nowrap shrink-0 transition-all cursor-pointer">
+                    <span id="bg-intensity-dot" class="w-2 h-2 rounded-full bg-coral animate-pulse shrink-0"></span>
+                    <span class="hidden 2xl:inline">Tło:</span>
+                    <span id="bg-intensity-label" class="hidden sm:inline text-coral font-semibold">Intensywne</span>
+                </button>
+
+                <div class="inline-flex items-center gap-0.5 p-0.5 sm:p-1 rounded-xl glass-inset text-[11px] font-mono shrink-0" role="group" aria-label="Wybierz język">
+                    <button type="button" data-language="pl" aria-label="Ustaw język polski" title="Polski" class="px-1.5 sm:px-2 py-1 rounded-lg text-muted whitespace-nowrap transition-colors cursor-pointer">PL</button>
+                    <button type="button" data-language="en" aria-label="Ustaw język angielski" title="English" class="px-1.5 sm:px-2 py-1 rounded-lg text-muted whitespace-nowrap transition-colors cursor-pointer">ENG</button>
+                </div>
+
+                <a href="../kontakt/" data-route="/kontakt/" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all duration-200 shadow-coral-glow active:scale-[0.98]">
+                    <span>Umów lekcję</span>
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                </a>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Otwórz menu" aria-expanded="false" class="xl:hidden p-2.5 rounded-xl glass-inset text-ink hover:border-coral/50 shrink-0 transition-colors cursor-pointer">
+                    <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                    <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-white/[0.08] bg-[#0C0C0D]/95 backdrop-blur-xl">
+        <div class="px-4 pt-3 pb-5 space-y-1.5">
+            <a href="../" data-route="/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Strona główna</a>
+            <a href="../zbiory-zadan/" data-route="/zbiory-zadan/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Zbiory zadań (PDF)</a>
+            <a href="../matematyka/" data-route="/matematyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Materiały z matematyki</a>
+            <a href="../fizyka/" data-route="/fizyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Materiały z fizyki</a>
+            <a href="../animacje-fizyka/" data-route="/animacje-fizyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Animacje fizyki</a>
+            <a href="../mapa-wiedzy/" data-route="/mapa-wiedzy/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Mapa wiedzy</a>
+            <a href="../opinie/" data-route="/opinie/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Opinie</a>
+            <a href="../o-mnie/" data-route="/o-mnie/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">O mnie</a>
+            <div class="pt-2">
+                <a href="../kontakt/" data-route="/kontakt/" class="block w-full text-center px-4 py-3.5 rounded-xl bg-coral text-obsidian font-semibold text-base">
+                    Kontakt i terminy →
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="app-root" class="relative z-10 flex-grow">
+      <div class="view-enter max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14">
+        <div class="space-y-4 max-w-3xl stagger-item" style="animation-delay: 40ms;">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-inset font-mono text-xs text-coral">
+            <span>/matematyka/ • ANALIZA & KOMPENDIUM</span>
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight">
+            Materiały z <span class="text-coral">matematyki</span>
+          </h1>
+          <p class="text-base sm:text-lg text-muted leading-relaxed">
+            Zrozumienie matematyki zaczyna się tam, gdzie wzór przestaje być ciągiem znaczków, a staje się obrazem geometrycznym. Przetestuj poniższe laboratorium całki oznaczonej i sprawdź kluczowe twierdzenia.
+          </p>
+        </div>
+
+
+      <section class="reveal-item space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-coral">Zbiory PDF z matematyki</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Pobierz arkusze PDF z katalogu /zadania/</h2>
+          </div>
+          <span class="text-xs font-mono text-muted">Katalog /zadania/ (11 plików PDF)</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+              <a
+                href="../zadania/Ci%C4%85gi_szeregi__zbi%C3%B3r_zada%C5%84.pdf"
+                download="Ciągi_szeregi__zbiór_zadań.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Ciągi i szeregi - zbiór zadań
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Ciągi_szeregi__zbiór_zadań.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Funkcja_kwadratowa___zbi%C3%B3r_zada%C5%84.pdf"
+                download="Funkcja_kwadratowa___zbiór_zadań.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Funkcja kwadratowa - zbiór zadań
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Funkcja_kwadratowa___zbiór_zadań.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Geometria_analityczna___zbi%C3%B3r_zada%C5%84.pdf"
+                download="Geometria_analityczna___zbiór_zadań.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Geometria analityczna - zbiór zadań
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Geometria_analityczna___zbiór_zadań.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Kombinatoryka_i_statystyka___zbi%C3%B3r_zada%C5%84.pdf"
+                download="Kombinatoryka_i_statystyka___zbiór_zadań.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Kombinatoryka i statystyka - zbiór zadań
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Kombinatoryka_i_statystyka___zbiór_zadań.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Planimetria___zbi%C3%B3r_zada%C5%84.pdf"
+                download="Planimetria___zbiór_zadań.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Planimetria - zbiór zadań
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Planimetria___zbiór_zadań.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/R%C3%B3wnania_trygonometryczne___zbi%C3%B3r_zada%C5%84.pdf"
+                download="Równania_trygonometryczne___zbiór_zadań.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Równania trygonometryczne - zbiór zadań
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Równania_trygonometryczne___zbiór_zadań.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Wielomiany___zbi%C3%B3r_zada%C5%84.pdf"
+                download="Wielomiany___zbiór_zadań.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Wielomiany - zbiór zadań
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Wielomiany___zbiór_zadań.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Zbi%C3%B3r_ca%C5%82ek_granice.pdf"
+                download="Zbiór_całek_granice.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Zbiór całek: granice
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Zbiór_całek_granice.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Zbi%C3%B3r_ca%C5%82ek_krzywa.pdf"
+                download="Zbiór_całek_krzywa.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Zbiór całek: krzywa
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Zbiór_całek_krzywa.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Zbi%C3%B3r_ca%C5%82ek_podstawienie.pdf"
+                download="Zbiór_całek_podstawienie.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Zbiór całek: podstawienie
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Zbiór_całek_podstawienie.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Zbi%C3%B3r_ca%C5%82ek_powierzchniowe.pdf"
+                download="Zbiór_całek_powierzchniowe.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Zbiór całek: powierzchniowe
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Zbiór_całek_powierzchniowe.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+        </div>
+      </section>
+
+
+        <section class="stagger-item card-surface rounded-3xl p-5 sm:p-8 space-y-6" style="animation-delay: 110ms;">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-wider text-coral">Interaktywne laboratorium • Analiza I</span>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink mt-1">
+                Całka oznaczona $\int_{a}^{b} f(x)\,dx$ i sumy całkowe Riemanna
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+              <div class="px-3.5 py-2 rounded-xl glass-inset">
+                <span class="text-muted">Całka dokładna: </span>
+                <span id="integral-result-display" class="text-coral font-bold">3.000</span>
+              </div>
+              <div class="px-3.5 py-2 rounded-xl glass-inset">
+                <span class="text-muted">Suma Riemanna ($n$): </span>
+                <span id="riemann-result-display" class="text-ink font-bold">2.992</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-4 space-y-5">
+              <div class="space-y-2">
+                <label class="block text-xs font-mono uppercase tracking-wider text-muted">1. Wybierz funkcję podcałkową $f(x)$</label>
+                <div class="flex flex-col gap-2">
+                  <button type="button" data-fn="quad" class="fn-btn text-left px-4 py-2.5 rounded-xl bg-coral text-obsidian font-mono text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+                    f(x) = 0.5x² + 0.5
+                  </button>
+                  <button type="button" data-fn="sin" class="fn-btn text-left px-4 py-2.5 rounded-xl glass-inset text-ink hover:border-coral/40 font-mono text-xs sm:text-sm transition-all cursor-pointer">
+                    f(x) = sin(x) + 1.5
+                  </button>
+                  <button type="button" data-fn="gauss" class="fn-btn text-left px-4 py-2.5 rounded-xl glass-inset text-ink hover:border-coral/40 font-mono text-xs sm:text-sm transition-all cursor-pointer">
+                    f(x) = 2.5·exp(-x²/2)
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-3 p-4 rounded-2xl glass-inset">
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="text-muted">Dolna granica $a$:</span>
+                    <span id="integral-a-val" class="text-coral font-semibold">-1.0</span>
+                  </div>
+                  <input id="integral-a-slider" type="range" min="-3.5" max="3.5" step="0.1" value="-1.0" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="text-muted">Górna granica $b$:</span>
+                    <span id="integral-b-val" class="text-coral font-semibold">2.0</span>
+                  </div>
+                  <input id="integral-b-slider" type="range" min="-3.5" max="3.5" step="0.1" value="2.0" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="text-muted">Liczba prostokątów $n$:</span>
+                    <span id="integral-n-val" class="text-ink font-semibold">14</span>
+                  </div>
+                  <input id="integral-n-slider" type="range" min="2" max="60" step="1" value="14" />
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-8">
+              <div class="relative w-full h-72 sm:h-80 rounded-2xl glass-inset overflow-hidden border border-white/10">
+                <canvas id="integral-canvas" class="w-full h-full block"></canvas>
+              </div>
+              <p class="text-xs text-muted mt-2.5 font-mono">
+                Zwiększaj $n \to \infty$, aby zaobserwować zbieżność sumy pól prostokątów do wartości całki oznaczonej.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="reveal-item space-y-6">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-coral">Karta wzorów i pojęć</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Kluczowe działy matematyki</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <article class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-xl text-ink">Analiza Matematyczna (I–III)</h3>
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral shrink-0">Studia AGH & Matura PR</span>
+          </div>
+          <p class="text-sm text-muted leading-relaxed">Granice funkcji i ciągów, rachunek różniczkowy wielu zmiennych, szeregi funkcyjne i Fouriera, całki oznaczone, niewłaściwe, krzywoliniowe oraz powierzchniowe.</p>
+          <div class="space-y-2.5 pt-1">
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Wzór Newtona-Leibniza</div>
+                <div class="text-sm">$$\int_{a}^{b} f(x)\,dx = F(b) - F(a), \quad F'(x) = f(x)$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Całkowanie przez części</div>
+                <div class="text-sm">$$\int u(x)v'(x)\,dx = u(x)v(x) - \int u'(x)v(x)\,dx$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Twierdzenie Stokesa (Analiza wektorowa)</div>
+                <div class="text-sm">$$\oint_{\partial \Sigma} \vec{F} \cdot d\vec{r} = \iint_{\Sigma} (\nabla \times \vec{F}) \cdot d\vec{S}$$</div>
+              </div>
+
+          </div>
+        </div>
+
+          <div class="pt-3 border-t border-white/[0.07]">
+            <a href="https://arkusze.pl/matematyka-matura-poziom-rozszerzony/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-coral hover:text-coralHover transition-colors">
+              <span>Arkusze maturalne PR (arkusze.pl)</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+      </article>
+
+      <article class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-xl text-ink">Trygonometria, Wielomiany i Algebra</h3>
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral shrink-0">Matura PR & Konkursy</span>
+          </div>
+          <p class="text-sm text-muted leading-relaxed">Tożsamości trygonometryczne, równania z parametrem, wzory Viète’a, wielomiany oraz nierówności algebraiczne (AM-GM, Cauchy’ego-Schwarza).</p>
+          <div class="space-y-2.5 pt-1">
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Wzory na sinus i cosinus sumy</div>
+                <div class="text-sm">$$\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Wzory Viète’a (równanie kwadratowe)</div>
+                <div class="text-sm">$$x_1 + x_2 = -\frac{b}{a}, \qquad x_1 x_2 = \frac{c}{a}$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Nierówność między średnimi (AM-GM)</div>
+                <div class="text-sm">$$\frac{a_1 + a_2 + \dots + a_n}{n} \ge \sqrt[n]{a_1 a_2 \cdots a_n}$$</div>
+              </div>
+
+          </div>
+        </div>
+
+          <div class="pt-3 border-t border-white/[0.07]">
+            <a href="https://om.mimuw.edu.pl/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-coral hover:text-coralHover transition-colors">
+              <span>Zadania Olimpiady Matematycznej (om.mimuw.edu.pl)</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+      </article>
+
+      <article class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-xl text-ink">Geometria Analityczna i Planimetria</h3>
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral shrink-0">E8, Matura & OMJ</span>
+          </div>
+          <p class="text-sm text-muted leading-relaxed">Twierdzenie sinusów i cosinusów, wektory na płaszczyźnie i w przestrzeni, odległość punktu od prostej, okręgi, potęga punktu i stereometria.</p>
+          <div class="space-y-2.5 pt-1">
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Twierdzenie cosinusów</div>
+                <div class="text-sm">$$c^2 = a^2 + b^2 - 2ab\cos\gamma$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Odległość punktu od prostej</div>
+                <div class="text-sm">$$d(P, l) = \frac{|Ax_0 + By_0 + C|}{\sqrt{A^2 + B^2}}$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Twierdzenie sinusów</div>
+                <div class="text-sm">$$\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma} = 2R$$</div>
+              </div>
+
+          </div>
+        </div>
+
+          <div class="pt-3 border-t border-white/[0.07]">
+            <a href="https://omj.edu.pl/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-coral hover:text-coralHover transition-colors">
+              <span>Olimpiada Matematyczna Juniorów (omj.edu.pl)</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+      </article>
+
+      <article class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-xl text-ink">Kombinatoryka i Rachunek Prawdopodobieństwa</h3>
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral shrink-0">Matura PR & Olimpiada Statystyczna</span>
+          </div>
+          <p class="text-sm text-muted leading-relaxed">Permutacje, wariacje, kombinacje, zasada włączeń i wyłączeń, dwumian Newtona, prawdopodobieństwo warunkowe oraz schemat Bernoulliego.</p>
+          <div class="space-y-2.5 pt-1">
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Schemat Bernoulliego</div>
+                <div class="text-sm">$$P_n(k) = \binom{n}{k} p^k (1 - p)^{n - k}$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Prawdopodobieństwo całkowite</div>
+                <div class="text-sm">$$P(A) = \sum_{i=1}^{n} P(A \mid B_i) P(B_i)$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Dwumian Newtona</div>
+                <div class="text-sm">$$(a + b)^n = \sum_{k=0}^{n} \binom{n}{k} a^{n-k} b^k$$</div>
+              </div>
+
+          </div>
+        </div>
+
+          <div class="pt-3 border-t border-white/[0.07]">
+            <a href="https://arkusze.pl/matematyka-matura-poziom-podstawowy/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-coral hover:text-coralHover transition-colors">
+              <span>Arkusze CKE Matematyka (arkusze.pl)</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+      </article>
+
+          </div>
+        </section>
+
+        <section class="reveal-item space-y-6">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-coral">Arkusze i zadania zewnętrzne</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Arkusze CKE i Olimpiada Matematyczna</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+      <a href="https://arkusze.pl/matematyka-matura-poziom-rozszerzony/" target="_blank" rel="noopener noreferrer" class="card-surface card-interactive rounded-2xl p-5 flex flex-col justify-between gap-4 group">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral">arkusze.pl • Matura PR</span>
+            <span class="text-xs font-mono text-muted group-hover:text-coral transition-colors">↗</span>
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-coral transition-colors">Arkusze CKE: Matematyka Poziom Rozszerzony</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">Kompletne archiwum oficjalnych arkuszy maturalnych CKE, kluczy odpowiedzi oraz zadań próbnych z matematyki rozszerzonej.</p>
+        </div>
+        <span class="text-xs font-mono text-coral">Otwórz arkusze CKE (arkusze.pl) ↗</span>
+      </a>
+
+      <a href="https://arkusze.pl/matematyka-matura-poziom-podstawowy/" target="_blank" rel="noopener noreferrer" class="card-surface card-interactive rounded-2xl p-5 flex flex-col justify-between gap-4 group">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral">arkusze.pl • Matura PP</span>
+            <span class="text-xs font-mono text-muted group-hover:text-coral transition-colors">↗</span>
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-coral transition-colors">Arkusze CKE: Matematyka Poziom Podstawowy</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">Zestawienie arkuszy CKE z matematyki podstawowej wraz z oficjalnymi zasadami oceniania rozwiązań zadań otwartych.</p>
+        </div>
+        <span class="text-xs font-mono text-coral">Przeglądaj arkusze PP (arkusze.pl) ↗</span>
+      </a>
+
+      <a href="https://arkusze.pl/egzamin-osmoklasisty-matematyka/" target="_blank" rel="noopener noreferrer" class="card-surface card-interactive rounded-2xl p-5 flex flex-col justify-between gap-4 group">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral">arkusze.pl • Egzamin E8</span>
+            <span class="text-xs font-mono text-muted group-hover:text-coral transition-colors">↗</span>
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-coral transition-colors">Arkusze CKE: Egzamin Ósmoklasisty (Matematyka)</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">Oficjalne arkusze egzaminu ósmoklasisty CKE z matematyki do systematycznego powtarzania przed egzaminem.</p>
+        </div>
+        <span class="text-xs font-mono text-coral">Przejdź do arkuszy E8 (arkusze.pl) ↗</span>
+      </a>
+
+      <a href="https://om.mimuw.edu.pl/" target="_blank" rel="noopener noreferrer" class="card-surface card-interactive rounded-2xl p-5 flex flex-col justify-between gap-4 group">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral">om.mimuw.edu.pl • Olimpiada</span>
+            <span class="text-xs font-mono text-muted group-hover:text-coral transition-colors">↗</span>
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-coral transition-colors">Olimpiada Matematyczna (OM) - Zadania i rozwiązania</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">Oficjalna strona Olimpiady Matematycznej z archiwum zadań wszystkich etapów oraz wzorcowymi rozwiązaniami.</p>
+        </div>
+        <span class="text-xs font-mono text-coral">Przejdź do om.mimuw.edu.pl ↗</span>
+      </a>
+
+          </div>
+        </section>
+      </div>
+    </main>
+
+<div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
+
+<div id="latex-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div class="card-surface w-full max-w-2xl rounded-2xl overflow-hidden shadow-card-elevated border border-white/15 animate-[pageReveal_0.25s_ease_forwards]">
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/[0.08] bg-[#111112]/85">
+            <span id="modal-badge" class="font-mono text-xs uppercase tracking-wider text-coral">ARKUSZ LATEX</span>
+            <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-white/5 transition-colors cursor-pointer" aria-label="Zamknij podgląd">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+            <div>
+                <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-ink"></h3>
+                <p id="modal-meta" class="text-xs font-mono text-muted mt-1"></p>
+            </div>
+
+            <div id="modal-problem-content" class="p-4 sm:p-5 rounded-xl glass-inset text-sm sm:text-base text-ink/95 leading-relaxed space-y-2 overflow-x-auto"></div>
+
+            <div id="modal-hint-box" class="hidden p-4 rounded-xl bg-coral/10 border border-coral/35 text-xs sm:text-sm text-ink/90 leading-relaxed">
+                <div class="font-mono text-xs uppercase tracking-wider text-coral mb-1">Wskazówka do rozwiązania:</div>
+                <div id="modal-hint-content"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-white/[0.08]">
+                <button id="modal-hint-btn" type="button" class="px-4 py-2.5 rounded-xl glass-inset hover:border-coral/45 font-mono text-xs text-coral transition-all cursor-pointer">
+                    Pokaż / ukryj wskazówkę
+                </button>
+                <button id="modal-download-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+                    <span>Pobierz pełny zbiór (.pdf)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md">
+    <div class="card-surface w-full max-w-3xl rounded-2xl overflow-hidden shadow-card-elevated border border-white/15 animate-[pageReveal_0.25s_ease_forwards]">
+        <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.08] bg-[#111112]/80">
+            <span id="lightbox-tag" class="font-mono text-xs uppercase tracking-wider text-coral">GALERIA • PODGLĄD ZDJĘCIA</span>
+            <button id="lightbox-close-btn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-white/5 transition-colors cursor-pointer" aria-label="Zamknij zdjęcie">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="bg-[#09090A] flex items-center justify-center max-h-[70vh] overflow-hidden">
+            <img id="lightbox-img" alt="" class="max-h-[70vh] w-auto object-contain" />
+        </div>
+        <div class="px-5 py-4 bg-[#111112]/85 border-t border-white/[0.08]">
+            <h3 id="lightbox-title" class="font-display font-bold text-base sm:text-lg text-ink"></h3>
+            <p id="lightbox-desc" class="text-xs sm:text-sm text-muted mt-1"></p>
+        </div>
+    </div>
+</div>
+
+<footer class="relative z-10 border-t border-white/[0.08] bg-[#0A0A0B]/60 backdrop-blur-xl mt-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/[0.08]">
+
+            <div class="md:col-span-5 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg glass-inset flex items-center justify-center overflow-hidden">
+                        <img src="../img/logo.jpg" alt="" class="w-full h-full object-cover" />
+                    </div>
+                    <span class="font-display font-bold text-lg text-ink">Kamil Karol Kowalewski</span>
+                </div>
+                <p class="text-sm text-muted leading-relaxed max-w-sm">
+                    Korepetycje online z matematyki i fizyki bez stresu. Od egzaminu ósmoklasisty i matury rozszerzonej, po analizę matematyczną na studiach oraz olimpiady przedmiotowe.
+                </p>
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg glass-inset text-xs font-mono text-muted">
+                    <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+                    <span>AGH Kraków • Informatyka Stosowana (WFiIS)</span>
+                </div>
+            </div>
+
+            <div class="md:col-span-4 space-y-3">
+                <h4 class="text-xs font-mono uppercase tracking-wider text-muted">Mapa strony</h4>
+                <ul class="grid grid-cols-2 gap-2.5 text-sm">
+                    <li><a href="../" data-route="/" class="text-ink/80 hover:text-coral transition-colors">/ Strona główna</a></li>
+                    <li><a href="../zbiory-zadan/" data-route="/zbiory-zadan/" class="text-ink/80 hover:text-coral transition-colors">/ Zbiory zadań</a></li>
+                    <li><a href="../matematyka/" data-route="/matematyka/" class="text-ink/80 hover:text-coral transition-colors">/ Matematyka</a></li>
+                    <li><a href="../fizyka/" data-route="/fizyka/" class="text-ink/80 hover:text-coral transition-colors">/ Fizyka</a></li>
+                    <li><a href="../animacje-fizyka/" data-route="/animacje-fizyka/" class="text-ink/80 hover:text-coral transition-colors">/ Animacje fizyki</a></li>
+                    <li><a href="../mapa-wiedzy/" data-route="/mapa-wiedzy/" class="text-ink/80 hover:text-coral transition-colors">/ Mapa wiedzy</a></li>
+                    <li><a href="../opinie/" data-route="/opinie/" class="text-ink/80 hover:text-coral transition-colors">/ Opinie</a></li>
+                    <li><a href="../o-mnie/" data-route="/o-mnie/" class="text-ink/80 hover:text-coral transition-colors">/ O mnie</a></li>
+                    <li><a href="../kontakt/" data-route="/kontakt/" class="text-ink/80 hover:text-coral transition-colors">/ Kontakt</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3 space-y-3">
+                <h4 class="text-xs font-mono uppercase tracking-wider text-muted">Szybki kontakt</h4>
+                <p class="text-xs font-mono text-ink break-all">kowalewski.kamil.korepetycje@gmail.com</p>
+                <p class="text-sm text-ink font-mono">
+                    <a href="tel:+48517330464" class="hover:text-coral transition-colors">+48 517 330 464</a>
+                    <span aria-hidden="true"> · </span>
+                    <a href="sms:+48517330464" class="hover:text-coral transition-colors">Napisz SMS</a>
+                </p>
+                <p class="text-xs text-muted">Zajęcia 100% online • IDroo, Miro, GoodNotes, Obsidian</p>
+                <div class="pt-1">
+                    <a href="../kontakt/" data-route="/kontakt/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-coral hover:text-coralHover transition-colors">
+                        <span>Napisz wiadomość lub sprawdź terminy</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+            <p>© <span id="current-year">2026</span> Kamil Karol Kowalewski. Wszelkie prawa zastrzeżone.</p>
+            <a href="../polityka-prywatnosci.html" class="hover:text-coral transition-colors">Polityka prywatności</a>
+            <div class="flex items-center gap-4 font-mono">
+                <span class="text-coral">∀ε > 0 ∃δ > 0</span>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

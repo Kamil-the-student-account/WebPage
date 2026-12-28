@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Fizyka rozszerzona: wzory i zadania PDF | Kamil Kowalewski</title>
+    <meta name="description" content="Materiały do matury z fizyki: wzory z mechaniki, grawitacji, termodynamiki i elektromagnetyzmu, zadania PDF oraz symulator rzutu ukośnego." />
+    <link rel="canonical" href="https://korepetycje-kowalewski.pl/fizyka/" />
+    <meta name="author" content="Kamil Karol Kowalewski" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#0C0C0D" />
+    <link rel="icon" type="image/png" sizes="48x48" href="../img/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:site_name" content="Kamil Kowalewski - Korepetycje" />
+    <meta property="og:title" content="Fizyka rozszerzona: wzory i zadania PDF | Kamil Kowalewski" />
+    <meta property="og:description" content="Materiały do matury z fizyki: wzory z mechaniki, grawitacji, termodynamiki i elektromagnetyzmu, zadania PDF oraz symulator rzutu ukośnego." />
+    <meta property="og:url" content="https://korepetycje-kowalewski.pl/fizyka/" />
+    <meta property="og:image" content="https://korepetycje-kowalewski.pl/img/logo-kamil-kowalewski-korepetycje.jpg" />
+    <meta property="og:image:alt" content="Logo Kamila Kowalewskiego" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Fizyka rozszerzona: wzory i zadania PDF | Kamil Kowalewski" />
+    <meta name="twitter:description" content="Materiały do matury z fizyki: wzory z mechaniki, grawitacji, termodynamiki i elektromagnetyzmu, zadania PDF oraz symulator rzutu ukośnego." />
+    <meta name="twitter:image" content="https://korepetycje-kowalewski.pl/img/logo-kamil-kowalewski-korepetycje.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://korepetycje-kowalewski.pl/#website","url":"https://korepetycje-kowalewski.pl/","name":"Korepetycje z matematyki i fizyki - Kamil Kowalewski","inLanguage":"pl-PL","publisher":{"@id":"https://korepetycje-kowalewski.pl/#person"}},{"@type":"Person","@id":"https://korepetycje-kowalewski.pl/#person","name":"Kamil Karol Kowalewski","alternateName":"Kamil Kowalewski","url":"https://korepetycje-kowalewski.pl/o-mnie/","image":"https://korepetycje-kowalewski.pl/img/kamil-kowalewski-korepetytor.jpg","jobTitle":"Korepetytor matematyki i fizyki","affiliation":{"@type":"CollegeOrUniversity","name":"Akademia Górniczo-Hutnicza w Krakowie"},"knowsAbout":["Matematyka rozszerzona","Fizyka rozszerzona","Analiza matematyczna","Mechanika"]},{"@type":"CollectionPage","@id":"https://korepetycje-kowalewski.pl/fizyka/#webpage","url":"https://korepetycje-kowalewski.pl/fizyka/","name":"Fizyka rozszerzona: wzory i zadania PDF | Kamil Kowalewski","description":"Materiały do matury z fizyki: wzory z mechaniki, grawitacji, termodynamiki i elektromagnetyzmu, zadania PDF oraz symulator rzutu ukośnego.","inLanguage":"pl-PL","isPartOf":{"@id":"https://korepetycje-kowalewski.pl/#website"},"breadcrumb":{"@id":"https://korepetycje-kowalewski.pl/fizyka/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://korepetycje-kowalewski.pl/fizyka/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://korepetycje-kowalewski.pl/"},{"@type":"ListItem","position":2,"name":"Fizyka","item":"https://korepetycje-kowalewski.pl/fizyka/"}]}]}</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <link rel="stylesheet" href="../css/styles.css?v=d7b39724" />
+    <link rel="stylesheet" href="../css/tailwind.css?v=241e52eb" />
+    <noscript><style>.reveal-item, .stagger-item, .view-enter { opacity: 1 !important; transform: none !important; }</style></noscript>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <script defer src="../js/paths.js?v=4febf26c"></script>
+    <script defer src="../js/data.js?v=bc669594"></script>
+    <script defer src="../js/i18n.js?v=a28a5ef0"></script>
+    <script defer src="../js/routes.js?v=6dbccd91"></script>
+    <script defer src="../js/pdf-engine.js?v=54513176"></script>
+    <script defer src="../js/labs.js?v=a031a90a"></script>
+    <script defer src="../js/physics-animations.js?v=452c5e6f"></script>
+    <script defer src="../js/knowledge-map-data.js?v=60a9882a"></script>
+    <script defer src="../js/skill-tree.js?v=5c8bce5a"></script>
+    <script defer src="../js/app.js?v=d0928a10"></script>
+</head>
+<body class="bg-obsidian text-ink min-h-screen flex flex-col selection:bg-coral selection:text-obsidian relative">
+
+<div id="route-progress-bar"></div>
+
+<canvas id="global-science-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+<div id="global-science-formulas" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+<div class="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(12,12,13,0.06)_0%,rgba(12,12,13,0.52)_100%)]"></div>
+
+<header class="sticky top-0 z-50 bg-[#0C0C0D]/75 backdrop-blur-xl border-b border-white/[0.08]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="site-header-row flex items-center justify-between h-16 sm:h-[72px] gap-3">
+
+            <a href="../" data-route="/" class="site-brand group flex items-center gap-3 focus:outline-none shrink-0 whitespace-nowrap">
+                <div class="w-9 h-9 rounded-xl bg-surface/60 backdrop-blur-md border border-white/10 group-hover:border-coral/60 flex items-center justify-center transition-all duration-300 shadow-sm shrink-0">
+                    <img src="../img/logo.jpg" alt="" class="w-full h-full rounded-xl object-cover" />
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-sm sm:text-base tracking-tight text-ink group-hover:text-white transition-colors">
+                        Kamil Kowalewski
+                    </span>
+                    <span class="site-brand-subtitle text-[11px] font-mono uppercase tracking-wider text-muted">
+                        Matematyka & Fizyka
+                    </span>
+                </div>
+            </a>
+
+            <nav id="desktop-nav" class="relative hidden xl:flex items-center gap-0.5 2xl:gap-1 min-w-0" aria-label="Główna nawigacja">
+                <div id="nav-active-pill" class="opacity-0"></div>
+                <a href="../" data-route="/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Start
+                </a>
+                <a href="../zbiory-zadan/" data-route="/zbiory-zadan/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Zbiory zadań
+                </a>
+                <a href="../matematyka/" data-route="/matematyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Matematyka
+                </a>
+                <a href="../fizyka/" data-route="/fizyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Fizyka
+                </a>
+                <a href="../animacje-fizyka/" data-route="/animacje-fizyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Animacje fizyki
+                </a>
+                <a href="../mapa-wiedzy/" data-route="/mapa-wiedzy/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Mapa wiedzy
+                </a>
+                <a href="../opinie/" data-route="/opinie/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Opinie
+                </a>
+                <a href="../o-mnie/" data-route="/o-mnie/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    O mnie
+                </a>
+                <a href="../kontakt/" data-route="/kontakt/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Kontakt
+                </a>
+            </nav>
+
+            <div class="site-header-controls flex items-center gap-2 shrink-0">
+                <button id="bg-intensity-btn" type="button" aria-label="Przełącz intensywność obliczeń i rysunków w tle" title="Przełącz intensywność obliczeń i rysunków w tle" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl glass-inset hover:border-coral/45 text-[11px] font-mono text-muted hover:text-ink whitespace-nowrap shrink-0 transition-all cursor-pointer">
+                    <span id="bg-intensity-dot" class="w-2 h-2 rounded-full bg-coral animate-pulse shrink-0"></span>
+                    <span class="hidden 2xl:inline">Tło:</span>
+                    <span id="bg-intensity-label" class="hidden sm:inline text-coral font-semibold">Intensywne</span>
+                </button>
+
+                <div class="inline-flex items-center gap-0.5 p-0.5 sm:p-1 rounded-xl glass-inset text-[11px] font-mono shrink-0" role="group" aria-label="Wybierz język">
+                    <button type="button" data-language="pl" aria-label="Ustaw język polski" title="Polski" class="px-1.5 sm:px-2 py-1 rounded-lg text-muted whitespace-nowrap transition-colors cursor-pointer">PL</button>
+                    <button type="button" data-language="en" aria-label="Ustaw język angielski" title="English" class="px-1.5 sm:px-2 py-1 rounded-lg text-muted whitespace-nowrap transition-colors cursor-pointer">ENG</button>
+                </div>
+
+                <a href="../kontakt/" data-route="/kontakt/" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all duration-200 shadow-coral-glow active:scale-[0.98]">
+                    <span>Umów lekcję</span>
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                </a>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Otwórz menu" aria-expanded="false" class="xl:hidden p-2.5 rounded-xl glass-inset text-ink hover:border-coral/50 shrink-0 transition-colors cursor-pointer">
+                    <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                    <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-white/[0.08] bg-[#0C0C0D]/95 backdrop-blur-xl">
+        <div class="px-4 pt-3 pb-5 space-y-1.5">
+            <a href="../" data-route="/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Strona główna</a>
+            <a href="../zbiory-zadan/" data-route="/zbiory-zadan/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Zbiory zadań (PDF)</a>
+            <a href="../matematyka/" data-route="/matematyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Materiały z matematyki</a>
+            <a href="../fizyka/" data-route="/fizyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Materiały z fizyki</a>
+            <a href="../animacje-fizyka/" data-route="/animacje-fizyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Animacje fizyki</a>
+            <a href="../mapa-wiedzy/" data-route="/mapa-wiedzy/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Mapa wiedzy</a>
+            <a href="../opinie/" data-route="/opinie/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Opinie</a>
+            <a href="../o-mnie/" data-route="/o-mnie/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">O mnie</a>
+            <div class="pt-2">
+                <a href="../kontakt/" data-route="/kontakt/" class="block w-full text-center px-4 py-3.5 rounded-xl bg-coral text-obsidian font-semibold text-base">
+                    Kontakt i terminy →
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="app-root" class="relative z-10 flex-grow">
+      <div class="view-enter max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14">
+        <div class="space-y-4 max-w-3xl stagger-item" style="animation-delay: 40ms;">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-inset font-mono text-xs text-coral">
+            <span>/fizyka/ • MECHANIKA & POLA FIZYCZNE</span>
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight">
+            Materiały z <span class="text-coral">fizyki</span>
+          </h1>
+          <p class="text-base sm:text-lg text-muted leading-relaxed">
+            Fizyka nie polega na wkuwaniu dziesiątek wzorów, lecz na umiejętności rozpisania sił, zasad zachowania i symetrii układu. Sprawdź symulator rzutu ukośnego z rozkładem wektorów prędkości.
+          </p>
+        </div>
+
+
+      <section class="reveal-item space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-coral">Zbiory PDF z fizyki</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Pobierz arkusze PDF z katalogu /zadania/</h2>
+          </div>
+          <span class="text-xs font-mono text-muted">Katalog /zadania/ (7 plików PDF)</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+              <a
+                href="../zadania/Bry%C5%82a_sztywna.pdf"
+                download="Bryła_sztywna.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Bryła sztywna
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Bryła_sztywna.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Dynamika.pdf"
+                download="Dynamika.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Dynamika
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Dynamika.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Grawitacja.pdf"
+                download="Grawitacja.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Grawitacja
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Grawitacja.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Hydrostatyka.pdf"
+                download="Hydrostatyka.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Hydrostatyka
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Hydrostatyka.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Kinetyka.pdf"
+                download="Kinetyka.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Kinetyka
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Kinetyka.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Ruch_Harmoniczny.pdf"
+                download="Ruch_Harmoniczny.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Ruch harmoniczny
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Ruch_Harmoniczny.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+              <a
+                href="../zadania/Rzuty.pdf"
+                download="Rzuty.pdf"
+                class="card-surface card-interactive rounded-2xl p-4 flex items-center justify-between gap-3 group"
+              >
+                <div class="min-w-0 space-y-1">
+                  <div class="font-display font-bold text-sm text-ink group-hover:text-coral transition-colors truncate">
+                    Rzuty
+                  </div>
+                  <div class="text-[11px] font-mono text-muted truncate">
+                    Rzuty.pdf
+                  </div>
+                </div>
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral/15 border border-coral/35 text-xs font-mono text-coral group-hover:bg-coral group-hover:text-obsidian transition-colors">
+                  <span>PDF</span>
+                  <span>↓</span>
+                </span>
+              </a>
+
+        </div>
+      </section>
+
+
+        <section class="stagger-item card-surface rounded-3xl p-5 sm:p-8 space-y-6" style="animation-delay: 110ms;">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-wider text-coral">Symulator kinematyki 2D • Rozkład wektorów</span>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-ink mt-1">
+                Rzut ukośny w jednorodnym polu grawitacyjnym
+              </h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+              <div class="px-3 py-2 rounded-xl glass-inset">
+                <span class="text-muted">Zasięg $Z$: </span>
+                <span id="proj-range" class="text-coral font-bold">79.9 m</span>
+              </div>
+              <div class="px-3 py-2 rounded-xl glass-inset">
+                <span class="text-muted">Wysokość $H_{\max}$: </span>
+                <span id="proj-height" class="text-ink font-bold">20.0 m</span>
+              </div>
+              <div class="px-3 py-2 rounded-xl glass-inset">
+                <span class="text-muted">Czas lotu $t_c$: </span>
+                <span id="proj-time" class="text-ink font-bold">4.04 s</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-4 space-y-4">
+              <div class="p-4 rounded-2xl glass-inset space-y-4">
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="text-muted">Kąt wyrzutu $\alpha$:</span>
+                    <span id="proj-angle-val" class="text-coral font-semibold">45°</span>
+                  </div>
+                  <input id="proj-angle-slider" type="range" min="10" max="85" step="1" value="45" />
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1.5">
+                    <span class="text-muted">Prędkość początkowa $v_0$:</span>
+                    <span id="proj-v0-val" class="text-coral font-semibold">28 m/s</span>
+                  </div>
+                  <input id="proj-v0-slider" type="range" min="10" max="50" step="1" value="28" />
+                </div>
+
+                <div class="space-y-1.5">
+                  <span class="block text-xs font-mono text-muted">Przyspieszenie grawitacyjne $g$:</span>
+                  <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-g="9.81" class="grav-btn px-2.5 py-2 rounded-xl bg-coral text-obsidian font-mono text-xs font-semibold cursor-pointer">
+                      Ziemia 9.81
+                    </button>
+                    <button type="button" data-g="1.62" class="grav-btn px-2.5 py-2 rounded-xl glass-inset text-ink hover:border-coral/40 font-mono text-xs cursor-pointer">
+                      Księżyc 1.62
+                    </button>
+                    <button type="button" data-g="3.72" class="grav-btn px-2.5 py-2 rounded-xl glass-inset text-ink hover:border-coral/40 font-mono text-xs cursor-pointer">
+                      Mars 3.72
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 text-[11px] font-mono text-muted">
+                  <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-[#38BDF8] inline-block"></i>$v_x$</span>
+                  <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-[#34D399] inline-block"></i>$v_y$</span>
+                  <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-coral inline-block"></i>$\vec{v}$</span>
+                </div>
+                <button id="proj-replay-btn" type="button" class="px-3.5 py-2 rounded-xl glass-inset hover:border-coral/50 text-xs font-mono text-coral transition-all cursor-pointer">
+                  ↻ Powtórz rzut
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-8">
+              <div class="relative w-full h-72 sm:h-80 rounded-2xl glass-inset overflow-hidden border border-white/10">
+                <canvas id="projectile-canvas" class="w-full h-full block"></canvas>
+              </div>
+              <p class="text-xs text-muted mt-2.5 font-mono">
+                Składowa pozioma $v_x = v_0\cos\alpha$ pozostaje stała, natomiast $v_y(t) = v_0\sin\alpha - gt$ zmienia się liniowo.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="reveal-item space-y-6">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-coral">Kompendium maturalne i akademickie</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Główne działy fizyki</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <article class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-xl text-ink">Mechanika Klasyczna i Bryła Sztywna</h3>
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral shrink-0">Matura PR & Studia</span>
+          </div>
+          <p class="text-sm text-muted leading-relaxed">Kinematyka ruchów krzywoliniowych, zasady dynamiki Newtona, pęd, moment pędu, energia mechaniczna oraz ruch obrotowy bryły.</p>
+          <div class="space-y-2.5 pt-1">
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">II zasada dynamiki dla ruchu obrotowego</div>
+                <div class="text-sm">$$\vec{M}_{\text{wyp}} = I \vec{\varepsilon}, \qquad L = I\omega$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Twierdzenie Steinera</div>
+                <div class="text-sm">$$I = I_0 + md^2$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Zasada zachowania energii mechanicznej</div>
+                <div class="text-sm">$$\Delta E_k + \Delta E_p = W_{\text{niezach}}$$</div>
+              </div>
+
+          </div>
+        </div>
+
+          <div class="pt-3 border-t border-white/[0.07]">
+            <a href="https://arkusze.pl/fizyka-matura-poziom-rozszerzony/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-coral hover:text-coralHover transition-colors">
+              <span>Arkusze CKE Fizyka PR (arkusze.pl)</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+      </article>
+
+      <article class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-xl text-ink">Pole Grawitacyjne i Astrofizyka</h3>
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral shrink-0">Matura PR & Indeks AGH</span>
+          </div>
+          <p class="text-sm text-muted leading-relaxed">Prawo powszechnego ciążenia, prawa Keplera, potencjał pola grawitacyjnego oraz I i II prędkość kosmiczna.</p>
+          <div class="space-y-2.5 pt-1">
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Pierwsza i druga prędkość kosmiczna</div>
+                <div class="text-sm">$$v_I = \sqrt{\frac{GM}{R}}, \qquad v_{II} = \sqrt{\frac{2GM}{R}} = \sqrt{2}\,v_I$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Trzecie prawo Keplera</div>
+                <div class="text-sm">$$\frac{T_1^2}{a_1^3} = \frac{T_2^2}{a_2^3} = \frac{4\pi^2}{GM}$$</div>
+              </div>
+
+          </div>
+        </div>
+
+          <div class="pt-3 border-t border-white/[0.07]">
+            <a href="https://www.diament.agh.edu.pl/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-coral hover:text-coralHover transition-colors">
+              <span>Olimpiada o Diamentowy Indeks AGH</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+      </article>
+
+      <article class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-xl text-ink">Termodynamika i Fizyka Cząsteczkowa</h3>
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral shrink-0">Matura PR & IMAT</span>
+          </div>
+          <p class="text-sm text-muted leading-relaxed">Równanie Clapeyrona, I i II zasada termodynamiki, przemiany gazowe, ciepło właściwe oraz sprawność cyklu Carnota.</p>
+          <div class="space-y-2.5 pt-1">
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Równanie stanu gazu doskonałego</div>
+                <div class="text-sm">$$pV = nRT = N k_B T$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Pierwsza zasada termodynamiki</div>
+                <div class="text-sm">$$\Delta U = Q + W, \qquad U = \frac{i}{2}nRT$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Sprawność silnika Carnota</div>
+                <div class="text-sm">$$\eta_{\max} = 1 - \frac{T_{\text{chł}}}{T_{\text{grz}}}$$</div>
+              </div>
+
+          </div>
+        </div>
+
+          <div class="pt-3 border-t border-white/[0.07]">
+            <a href="https://arkusze.pl/fizyka-matura-poziom-rozszerzony/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-coral hover:text-coralHover transition-colors">
+              <span>Zadania CKE z termodynamiki (arkusze.pl)</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+      </article>
+
+      <article class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-xl text-ink">Elektromagnetyzm, Optyka i Fizyka Współczesna</h3>
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral shrink-0">Matura PR & Lwiątko</span>
+          </div>
+          <p class="text-sm text-muted leading-relaxed">Prawo Coulomba, równania Maxwella w postaci całkowej, obwody prądu stałego i przemiennego, efekt fotoelektryczny oraz fizyka jądrowa.</p>
+          <div class="space-y-2.5 pt-1">
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Siła Lorentza</div>
+                <div class="text-sm">$$\vec{F} = q(\vec{E} + \vec{v} \times \vec{B})$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Prawo indukcji Faradaya</div>
+                <div class="text-sm">$$\mathcal{E}_{\text{ind}} = -\frac{d\Phi_B}{dt}$$</div>
+              </div>
+
+              <div class="p-3.5 rounded-xl glass-inset space-y-1 overflow-x-auto">
+                <div class="text-[11px] font-mono text-muted">Równanie Einsteina dla efektu fotoelektrycznego</div>
+                <div class="text-sm">$$h\nu = W + E_{k,\max}$$</div>
+              </div>
+
+          </div>
+        </div>
+
+          <div class="pt-3 border-t border-white/[0.07]">
+            <a href="https://arkusze.pl/fizyka-matura-poziom-rozszerzony/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-coral hover:text-coralHover transition-colors">
+              <span>Arkusze maturalne z fizyki (arkusze.pl)</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+      </article>
+
+          </div>
+        </section>
+
+        <section class="reveal-item space-y-6">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-coral">Arkusze i olimpiady z fizyki</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Oficjalne arkusze CKE i Diamentowy Indeks AGH</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+      <a href="https://arkusze.pl/fizyka-matura-poziom-rozszerzony/" target="_blank" rel="noopener noreferrer" class="card-surface card-interactive rounded-2xl p-5 flex flex-col justify-between gap-4 group">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral">arkusze.pl • Fizyka PR</span>
+            <span class="text-xs font-mono text-muted group-hover:text-coral transition-colors">↗</span>
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-coral transition-colors">Arkusze CKE: Fizyka Poziom Rozszerzony</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">Wszystkie oficjalne arkusze maturalne CKE z fizyki wraz z kartami odpowiedzi i kryteriami punktowania.</p>
+        </div>
+        <span class="text-xs font-mono text-coral">Otwórz arkusze z fizyki (arkusze.pl) ↗</span>
+      </a>
+
+      <a href="https://www.diament.agh.edu.pl/" target="_blank" rel="noopener noreferrer" class="card-surface card-interactive rounded-2xl p-5 flex flex-col justify-between gap-4 group">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-[11px] text-coral">diament.agh.edu.pl • AGH</span>
+            <span class="text-xs font-mono text-muted group-hover:text-coral transition-colors">↗</span>
+          </div>
+          <h3 class="font-display font-bold text-base sm:text-lg text-ink group-hover:text-coral transition-colors">Olimpiada o Diamentowy Indeks AGH</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">Informacje, regulamin oraz archiwalne zadania z matematyki i fizyki z ogólnopolskiej olimpiady AGH.</p>
+        </div>
+        <span class="text-xs font-mono text-coral">Przejdź do diament.agh.edu.pl ↗</span>
+      </a>
+
+          </div>
+        </section>
+      </div>
+    </main>
+
+<div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
+
+<div id="latex-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div class="card-surface w-full max-w-2xl rounded-2xl overflow-hidden shadow-card-elevated border border-white/15 animate-[pageReveal_0.25s_ease_forwards]">
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/[0.08] bg-[#111112]/85">
+            <span id="modal-badge" class="font-mono text-xs uppercase tracking-wider text-coral">ARKUSZ LATEX</span>
+            <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-white/5 transition-colors cursor-pointer" aria-label="Zamknij podgląd">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+            <div>
+                <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-ink"></h3>
+                <p id="modal-meta" class="text-xs font-mono text-muted mt-1"></p>
+            </div>
+
+            <div id="modal-problem-content" class="p-4 sm:p-5 rounded-xl glass-inset text-sm sm:text-base text-ink/95 leading-relaxed space-y-2 overflow-x-auto"></div>
+
+            <div id="modal-hint-box" class="hidden p-4 rounded-xl bg-coral/10 border border-coral/35 text-xs sm:text-sm text-ink/90 leading-relaxed">
+                <div class="font-mono text-xs uppercase tracking-wider text-coral mb-1">Wskazówka do rozwiązania:</div>
+                <div id="modal-hint-content"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-white/[0.08]">
+                <button id="modal-hint-btn" type="button" class="px-4 py-2.5 rounded-xl glass-inset hover:border-coral/45 font-mono text-xs text-coral transition-all cursor-pointer">
+                    Pokaż / ukryj wskazówkę
+                </button>
+                <button id="modal-download-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+                    <span>Pobierz pełny zbiór (.pdf)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md">
+    <div class="card-surface w-full max-w-3xl rounded-2xl overflow-hidden shadow-card-elevated border border-white/15 animate-[pageReveal_0.25s_ease_forwards]">
+        <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.08] bg-[#111112]/80">
+            <span id="lightbox-tag" class="font-mono text-xs uppercase tracking-wider text-coral">GALERIA • PODGLĄD ZDJĘCIA</span>
+            <button id="lightbox-close-btn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-white/5 transition-colors cursor-pointer" aria-label="Zamknij zdjęcie">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="bg-[#09090A] flex items-center justify-center max-h-[70vh] overflow-hidden">
+            <img id="lightbox-img" alt="" class="max-h-[70vh] w-auto object-contain" />
+        </div>
+        <div class="px-5 py-4 bg-[#111112]/85 border-t border-white/[0.08]">
+            <h3 id="lightbox-title" class="font-display font-bold text-base sm:text-lg text-ink"></h3>
+            <p id="lightbox-desc" class="text-xs sm:text-sm text-muted mt-1"></p>
+        </div>
+    </div>
+</div>
+
+<footer class="relative z-10 border-t border-white/[0.08] bg-[#0A0A0B]/60 backdrop-blur-xl mt-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/[0.08]">
+
+            <div class="md:col-span-5 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg glass-inset flex items-center justify-center overflow-hidden">
+                        <img src="../img/logo.jpg" alt="" class="w-full h-full object-cover" />
+                    </div>
+                    <span class="font-display font-bold text-lg text-ink">Kamil Karol Kowalewski</span>
+                </div>
+                <p class="text-sm text-muted leading-relaxed max-w-sm">
+                    Korepetycje online z matematyki i fizyki bez stresu. Od egzaminu ósmoklasisty i matury rozszerzonej, po analizę matematyczną na studiach oraz olimpiady przedmiotowe.
+                </p>
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg glass-inset text-xs font-mono text-muted">
+                    <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+                    <span>AGH Kraków • Informatyka Stosowana (WFiIS)</span>
+                </div>
+            </div>
+
+            <div class="md:col-span-4 space-y-3">
+                <h4 class="text-xs font-mono uppercase tracking-wider text-muted">Mapa strony</h4>
+                <ul class="grid grid-cols-2 gap-2.5 text-sm">
+                    <li><a href="../" data-route="/" class="text-ink/80 hover:text-coral transition-colors">/ Strona główna</a></li>
+                    <li><a href="../zbiory-zadan/" data-route="/zbiory-zadan/" class="text-ink/80 hover:text-coral transition-colors">/ Zbiory zadań</a></li>
+                    <li><a href="../matematyka/" data-route="/matematyka/" class="text-ink/80 hover:text-coral transition-colors">/ Matematyka</a></li>
+                    <li><a href="../fizyka/" data-route="/fizyka/" class="text-ink/80 hover:text-coral transition-colors">/ Fizyka</a></li>
+                    <li><a href="../animacje-fizyka/" data-route="/animacje-fizyka/" class="text-ink/80 hover:text-coral transition-colors">/ Animacje fizyki</a></li>
+                    <li><a href="../mapa-wiedzy/" data-route="/mapa-wiedzy/" class="text-ink/80 hover:text-coral transition-colors">/ Mapa wiedzy</a></li>
+                    <li><a href="../opinie/" data-route="/opinie/" class="text-ink/80 hover:text-coral transition-colors">/ Opinie</a></li>
+                    <li><a href="../o-mnie/" data-route="/o-mnie/" class="text-ink/80 hover:text-coral transition-colors">/ O mnie</a></li>
+                    <li><a href="../kontakt/" data-route="/kontakt/" class="text-ink/80 hover:text-coral transition-colors">/ Kontakt</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3 space-y-3">
+                <h4 class="text-xs font-mono uppercase tracking-wider text-muted">Szybki kontakt</h4>
+                <p class="text-xs font-mono text-ink break-all">kowalewski.kamil.korepetycje@gmail.com</p>
+                <p class="text-sm text-ink font-mono">
+                    <a href="tel:+48517330464" class="hover:text-coral transition-colors">+48 517 330 464</a>
+                    <span aria-hidden="true"> · </span>
+                    <a href="sms:+48517330464" class="hover:text-coral transition-colors">Napisz SMS</a>
+                </p>
+                <p class="text-xs text-muted">Zajęcia 100% online • IDroo, Miro, GoodNotes, Obsidian</p>
+                <div class="pt-1">
+                    <a href="../kontakt/" data-route="/kontakt/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-coral hover:text-coralHover transition-colors">
+                        <span>Napisz wiadomość lub sprawdź terminy</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+            <p>© <span id="current-year">2026</span> Kamil Karol Kowalewski. Wszelkie prawa zastrzeżone.</p>
+            <a href="../polityka-prywatnosci.html" class="hover:text-coral transition-colors">Polityka prywatności</a>
+            <div class="flex items-center gap-4 font-mono">
+                <span class="text-coral">∀ε > 0 ∃δ > 0</span>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

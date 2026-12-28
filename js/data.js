@@ -659,7 +659,7 @@ const DataStore = {
         {
             id: 'photo-me',
             showInAbout: true,
-            src: '52ae78ee-622f-4dac-8ff9-59b042701d9f.jpg',
+            src: '/img/kamil-kowalewski-korepetytor.jpg',
             tag: '01 / JA',
             title: 'Kamil Karol Kowalewski - korepetytor matematyki i fizyki',
             description: 'Od 4 lat pomagam uczniom i studentom zrozumieć nauki ścisłe bez stresu - od podstaw po poziom olimpijski.',
@@ -668,7 +668,7 @@ const DataStore = {
         {
             id: 'photo-school',
             showInAbout: true,
-            src: 'Szkola.jpg',
+            src: '/img/viii-liceum-katowice.jpg',
             tag: '02 / SZKOŁA ŚREDNIA',
             title: 'VIII Liceum Ogólnokształcące w Katowicach („Pik”)',
             description: 'Klasa olimpijska oraz koła olimpijskie z matematyki, fizyki i chemii - miejsce, w którym zdobyłem 2 tytuły laureata i 4 finały.',
@@ -677,7 +677,7 @@ const DataStore = {
         {
             id: 'photo-agh',
             showInAbout: true,
-            src: 'AGH01.jpg',
+            src: '/img/agh-krakow-gmach-glowny.jpg',
             tag: '03 / STUDIA',
             title: 'Akademia Górniczo-Hutnicza w Krakowie (WFiIS)',
             description: 'Gmach Główny AGH - tutaj studiuję Informatykę Stosowaną na Wydziale Fizyki i Informatyki Stosowanej oraz działam w sekcji olimpijskiej SKM.',

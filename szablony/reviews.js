@@ -196,7 +196,7 @@ const ReviewsModule = {
             <span class="text-xs font-mono uppercase tracking-wider text-coral">Zweryfikowane wrażenia • Średnia ${avg} / 5</span>
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Opinie uczniów i rodziców</h2>
           </div>
-          <a href="#/opinie/" data-route="/opinie/" class="inline-flex items-center gap-2 text-xs font-mono text-coral hover:text-coralHover transition-colors">
+          <a href="/opinie/" data-route="/opinie/" class="inline-flex items-center gap-2 text-xs font-mono text-coral hover:text-coralHover transition-colors">
             <span>Zobacz wszystkie opinie (${this.items.length})</span>
             <span>→</span>
           </a>
@@ -255,7 +255,7 @@ const ReviewsModule = {
             <h2 class="font-display font-bold text-xl sm:text-2xl text-ink">Umów pierwsze zajęcia online</h2>
             <p class="text-sm text-muted">Sprawdź wolne terminy i opisz krótko, nad czym chcesz popracować.</p>
           </div>
-          <a href="#/kontakt/" data-route="/kontakt/" class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-sm transition-all">
+          <a href="/kontakt/" data-route="/kontakt/" class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-sm transition-all">
             <span>Przejdź do kontaktu</span>
             <span>→</span>
           </a>
@@ -264,25 +264,3 @@ const ReviewsModule = {
     `;
     }
 };
-
-if (!window.__reviewsFilterBound) {
-    window.__reviewsFilterBound = true;
-    document.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-review-filter]');
-        if (!btn) return;
-        const filter = btn.getAttribute('data-review-filter');
-
-        document.querySelectorAll('[data-review-filter]').forEach((b) => {
-            const active = b === btn;
-            b.setAttribute('aria-pressed', String(active));
-            b.className = active
-                ? 'review-filter-btn px-4 py-2 rounded-xl text-xs font-mono transition-all cursor-pointer bg-coral text-obsidian font-semibold'
-                : 'review-filter-btn px-4 py-2 rounded-xl text-xs font-mono transition-all cursor-pointer glass-inset text-muted hover:text-ink hover:border-coral/40';
-        });
-
-        document.querySelectorAll('[data-review-card]').forEach((card) => {
-            const match = filter === 'all' || card.getAttribute('data-review-category') === filter;
-            card.classList.toggle('hidden', !match);
-        });
-    });
-}

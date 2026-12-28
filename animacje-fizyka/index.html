@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Animacje i symulacje z fizyki online | Kamil Kowalewski</title>
+    <meta name="description" content="Poznaj fizykę przez interaktywne symulacje. Zmieniaj parametry i obserwuj ruch, drgania, fale, obwody oraz zjawiska elektromagnetyczne." />
+    <link rel="canonical" href="https://korepetycje-kowalewski.pl/animacje-fizyka/" />
+    <meta name="author" content="Kamil Karol Kowalewski" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#0C0C0D" />
+    <link rel="icon" type="image/png" sizes="48x48" href="../img/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:site_name" content="Kamil Kowalewski - Korepetycje" />
+    <meta property="og:title" content="Animacje i symulacje z fizyki online | Kamil Kowalewski" />
+    <meta property="og:description" content="Poznaj fizykę przez interaktywne symulacje. Zmieniaj parametry i obserwuj ruch, drgania, fale, obwody oraz zjawiska elektromagnetyczne." />
+    <meta property="og:url" content="https://korepetycje-kowalewski.pl/animacje-fizyka/" />
+    <meta property="og:image" content="https://korepetycje-kowalewski.pl/img/logo-kamil-kowalewski-korepetycje.jpg" />
+    <meta property="og:image:alt" content="Logo Kamila Kowalewskiego" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Animacje i symulacje z fizyki online | Kamil Kowalewski" />
+    <meta name="twitter:description" content="Poznaj fizykę przez interaktywne symulacje. Zmieniaj parametry i obserwuj ruch, drgania, fale, obwody oraz zjawiska elektromagnetyczne." />
+    <meta name="twitter:image" content="https://korepetycje-kowalewski.pl/img/logo-kamil-kowalewski-korepetycje.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://korepetycje-kowalewski.pl/#website","url":"https://korepetycje-kowalewski.pl/","name":"Korepetycje z matematyki i fizyki - Kamil Kowalewski","inLanguage":"pl-PL","publisher":{"@id":"https://korepetycje-kowalewski.pl/#person"}},{"@type":"Person","@id":"https://korepetycje-kowalewski.pl/#person","name":"Kamil Karol Kowalewski","alternateName":"Kamil Kowalewski","url":"https://korepetycje-kowalewski.pl/o-mnie/","image":"https://korepetycje-kowalewski.pl/img/kamil-kowalewski-korepetytor.jpg","jobTitle":"Korepetytor matematyki i fizyki","affiliation":{"@type":"CollegeOrUniversity","name":"Akademia Górniczo-Hutnicza w Krakowie"},"knowsAbout":["Matematyka rozszerzona","Fizyka rozszerzona","Analiza matematyczna","Mechanika"]},{"@type":"WebPage","@id":"https://korepetycje-kowalewski.pl/animacje-fizyka/#webpage","url":"https://korepetycje-kowalewski.pl/animacje-fizyka/","name":"Animacje i symulacje z fizyki online | Kamil Kowalewski","description":"Poznaj fizykę przez interaktywne symulacje. Zmieniaj parametry i obserwuj ruch, drgania, fale, obwody oraz zjawiska elektromagnetyczne.","inLanguage":"pl-PL","isPartOf":{"@id":"https://korepetycje-kowalewski.pl/#website"},"breadcrumb":{"@id":"https://korepetycje-kowalewski.pl/animacje-fizyka/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://korepetycje-kowalewski.pl/animacje-fizyka/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://korepetycje-kowalewski.pl/"},{"@type":"ListItem","position":2,"name":"Animacje fizyki","item":"https://korepetycje-kowalewski.pl/animacje-fizyka/"}]}]}</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <link rel="stylesheet" href="../css/styles.css?v=d7b39724" />
+    <link rel="stylesheet" href="../css/tailwind.css?v=241e52eb" />
+    <noscript><style>.reveal-item, .stagger-item, .view-enter { opacity: 1 !important; transform: none !important; }</style></noscript>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <script defer src="../js/paths.js?v=4febf26c"></script>
+    <script defer src="../js/data.js?v=bc669594"></script>
+    <script defer src="../js/i18n.js?v=a28a5ef0"></script>
+    <script defer src="../js/routes.js?v=6dbccd91"></script>
+    <script defer src="../js/pdf-engine.js?v=54513176"></script>
+    <script defer src="../js/labs.js?v=a031a90a"></script>
+    <script defer src="../js/physics-animations.js?v=452c5e6f"></script>
+    <script defer src="../js/knowledge-map-data.js?v=60a9882a"></script>
+    <script defer src="../js/skill-tree.js?v=5c8bce5a"></script>
+    <script defer src="../js/app.js?v=d0928a10"></script>
+</head>
+<body class="bg-obsidian text-ink min-h-screen flex flex-col selection:bg-coral selection:text-obsidian relative">
+
+<div id="route-progress-bar"></div>
+
+<canvas id="global-science-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+<div id="global-science-formulas" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+<div class="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(12,12,13,0.06)_0%,rgba(12,12,13,0.52)_100%)]"></div>
+
+<header class="sticky top-0 z-50 bg-[#0C0C0D]/75 backdrop-blur-xl border-b border-white/[0.08]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="site-header-row flex items-center justify-between h-16 sm:h-[72px] gap-3">
+
+            <a href="../" data-route="/" class="site-brand group flex items-center gap-3 focus:outline-none shrink-0 whitespace-nowrap">
+                <div class="w-9 h-9 rounded-xl bg-surface/60 backdrop-blur-md border border-white/10 group-hover:border-coral/60 flex items-center justify-center transition-all duration-300 shadow-sm shrink-0">
+                    <img src="../img/logo.jpg" alt="" class="w-full h-full rounded-xl object-cover" />
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-sm sm:text-base tracking-tight text-ink group-hover:text-white transition-colors">
+                        Kamil Kowalewski
+                    </span>
+                    <span class="site-brand-subtitle text-[11px] font-mono uppercase tracking-wider text-muted">
+                        Matematyka & Fizyka
+                    </span>
+                </div>
+            </a>
+
+            <nav id="desktop-nav" class="relative hidden xl:flex items-center gap-0.5 2xl:gap-1 min-w-0" aria-label="Główna nawigacja">
+                <div id="nav-active-pill" class="opacity-0"></div>
+                <a href="../" data-route="/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Start
+                </a>
+                <a href="../zbiory-zadan/" data-route="/zbiory-zadan/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Zbiory zadań
+                </a>
+                <a href="../matematyka/" data-route="/matematyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Matematyka
+                </a>
+                <a href="../fizyka/" data-route="/fizyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Fizyka
+                </a>
+                <a href="../animacje-fizyka/" data-route="/animacje-fizyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Animacje fizyki
+                </a>
+                <a href="../mapa-wiedzy/" data-route="/mapa-wiedzy/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Mapa wiedzy
+                </a>
+                <a href="../opinie/" data-route="/opinie/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Opinie
+                </a>
+                <a href="../o-mnie/" data-route="/o-mnie/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    O mnie
+                </a>
+                <a href="../kontakt/" data-route="/kontakt/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                    Kontakt
+                </a>
+            </nav>
+
+            <div class="site-header-controls flex items-center gap-2 shrink-0">
+                <button id="bg-intensity-btn" type="button" aria-label="Przełącz intensywność obliczeń i rysunków w tle" title="Przełącz intensywność obliczeń i rysunków w tle" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl glass-inset hover:border-coral/45 text-[11px] font-mono text-muted hover:text-ink whitespace-nowrap shrink-0 transition-all cursor-pointer">
+                    <span id="bg-intensity-dot" class="w-2 h-2 rounded-full bg-coral animate-pulse shrink-0"></span>
+                    <span class="hidden 2xl:inline">Tło:</span>
+                    <span id="bg-intensity-label" class="hidden sm:inline text-coral font-semibold">Intensywne</span>
+                </button>
+
+                <div class="inline-flex items-center gap-0.5 p-0.5 sm:p-1 rounded-xl glass-inset text-[11px] font-mono shrink-0" role="group" aria-label="Wybierz język">
+                    <button type="button" data-language="pl" aria-label="Ustaw język polski" title="Polski" class="px-1.5 sm:px-2 py-1 rounded-lg text-muted whitespace-nowrap transition-colors cursor-pointer">PL</button>
+                    <button type="button" data-language="en" aria-label="Ustaw język angielski" title="English" class="px-1.5 sm:px-2 py-1 rounded-lg text-muted whitespace-nowrap transition-colors cursor-pointer">ENG</button>
+                </div>
+
+                <a href="../kontakt/" data-route="/kontakt/" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all duration-200 shadow-coral-glow active:scale-[0.98]">
+                    <span>Umów lekcję</span>
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                </a>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Otwórz menu" aria-expanded="false" class="xl:hidden p-2.5 rounded-xl glass-inset text-ink hover:border-coral/50 shrink-0 transition-colors cursor-pointer">
+                    <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                    <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-white/[0.08] bg-[#0C0C0D]/95 backdrop-blur-xl">
+        <div class="px-4 pt-3 pb-5 space-y-1.5">
+            <a href="../" data-route="/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Strona główna</a>
+            <a href="../zbiory-zadan/" data-route="/zbiory-zadan/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Zbiory zadań (PDF)</a>
+            <a href="../matematyka/" data-route="/matematyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Materiały z matematyki</a>
+            <a href="../fizyka/" data-route="/fizyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Materiały z fizyki</a>
+            <a href="../animacje-fizyka/" data-route="/animacje-fizyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Animacje fizyki</a>
+            <a href="../mapa-wiedzy/" data-route="/mapa-wiedzy/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Mapa wiedzy</a>
+            <a href="../opinie/" data-route="/opinie/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Opinie</a>
+            <a href="../o-mnie/" data-route="/o-mnie/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">O mnie</a>
+            <div class="pt-2">
+                <a href="../kontakt/" data-route="/kontakt/" class="block w-full text-center px-4 py-3.5 rounded-xl bg-coral text-obsidian font-semibold text-base">
+                    Kontakt i terminy →
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="app-root" class="relative z-10 flex-grow">
+      <div class="view-enter physics-lab-page max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
+        <header class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-inset font-mono text-xs text-coral">
+            <span>/animacje-fizyka/ • FIZYKA INTERAKTYWNA</span>
+          </div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-ink tracking-tight">
+            Fizyka w <span class="text-coral">ruchu</span>
+          </h1>
+          <p class="text-base sm:text-lg text-muted leading-relaxed">
+            Zmieniaj parametry i obserwuj, jak zmienia się model. Każda symulacja pokazuje wielkości obliczone z podanych zależności; to dydaktyczne modele, a nie pomiary rzeczywistych układów.
+          </p>
+          <p class="text-xs font-mono text-muted">
+            Animacje zatrzymują się poza ekranem. Przy włączonej opcji ograniczenia ruchu rysunki pozostają statyczne, ale reagują na zmianę parametrów.
+          </p>
+        </header>
+
+        <nav class="physics-category-nav" aria-label="Kategorie animacji">
+          <div role="tablist" aria-label="Kategoria fizyki">
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-dynamics"
+                aria-controls="panel-dynamics"
+                aria-selected="true"
+                tabindex="0"
+                data-category="dynamics"
+                class="physics-category-tab is-active"
+              >
+                <span>01</span>Dynamika
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-rigid"
+                aria-controls="panel-rigid"
+                aria-selected="false"
+                tabindex="-1"
+                data-category="rigid"
+                class="physics-category-tab "
+              >
+                <span>02</span>Bryła sztywna
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-thermodynamics"
+                aria-controls="panel-thermodynamics"
+                aria-selected="false"
+                tabindex="-1"
+                data-category="thermodynamics"
+                class="physics-category-tab "
+              >
+                <span>03</span>Termodynamika
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-gravitation"
+                aria-controls="panel-gravitation"
+                aria-selected="false"
+                tabindex="-1"
+                data-category="gravitation"
+                class="physics-category-tab "
+              >
+                <span>04</span>Grawitacja
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-magnetism"
+                aria-controls="panel-magnetism"
+                aria-selected="false"
+                tabindex="-1"
+                data-category="magnetism"
+                class="physics-category-tab "
+              >
+                <span>05</span>Magnetyzm
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-electrostatics"
+                aria-controls="panel-electrostatics"
+                aria-selected="false"
+                tabindex="-1"
+                data-category="electrostatics"
+                class="physics-category-tab "
+              >
+                <span>06</span>Elektrostatyka
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-current"
+                aria-controls="panel-current"
+                aria-selected="false"
+                tabindex="-1"
+                data-category="current"
+                class="physics-category-tab "
+              >
+                <span>07</span>Prąd
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-atomic"
+                aria-controls="panel-atomic"
+                aria-selected="false"
+                tabindex="-1"
+                data-category="atomic"
+                class="physics-category-tab "
+              >
+                <span>08</span>Fizyka atomowa
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-nuclear"
+                aria-controls="panel-nuclear"
+                aria-selected="false"
+                tabindex="-1"
+                data-category="nuclear"
+                class="physics-category-tab "
+              >
+                <span>09</span>Fizyka jądrowa
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                id="tab-waves"
+                aria-controls="panel-waves"
+                aria-selected="false"
+                tabindex="-1"
+                data-category="waves"
+                class="physics-category-tab "
+              >
+                <span>10</span>Fale
+              </button>
+
+          </div>
+        </nav>
+
+
+          <section
+            id="panel-dynamics"
+            role="tabpanel"
+            aria-labelledby="tab-dynamics"
+            data-category-panel="dynamics"
+
+            class="physics-category-panel space-y-5"
+          >
+            <div class="simulation-section-heading">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-coral">01 • DYNAMIKA</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Ruch i siły</h2>
+              </div>
+              <span class="physics-count">3 symulacje</span>
+            </div>
+            <div class="grid grid-cols-1 gap-5">
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Rzut ukośny</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Tor bez oporu w jednorodnym polu grawitacyjnym.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-launch-angle">
+            <span class="simulation-control-heading">
+              <span>Kąt wyrzutu α</span>
+              <output id="sim-launch-angle-value" aria-live="polite">45°</output>
+            </span>
+            <input id="sim-launch-angle" type="range" aria-label="Kąt wyrzutu α" min="15" max="75" step="1" value="45" />
+          </label>
+
+          <label class="simulation-control" for="sim-launch-speed">
+            <span class="simulation-control-heading">
+              <span>Prędkość początkowa v₀</span>
+              <output id="sim-launch-speed-value" aria-live="polite">20 m/s</output>
+            </span>
+            <input id="sim-launch-speed" type="range" aria-label="Prędkość początkowa v₀" min="8" max="32" step="1" value="20" />
+          </label>
+
+          <label class="simulation-control" for="sim-launch-gravity">
+            <span class="simulation-control-heading">
+              <span>Przyspieszenie g</span>
+              <output id="sim-launch-gravity-value" aria-live="polite">9.8 m/s²</output>
+            </span>
+            <input id="sim-launch-gravity" type="range" aria-label="Przyspieszenie g" min="2" max="15" step="0.1" value="9.8" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="projectile" role="img" aria-label="Rzut ukośny"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Zasięg</span>
+            <output id="sim-projectile-range">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Wysokość maks.</span>
+            <output id="sim-projectile-height">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Czas lotu</span>
+            <output id="sim-projectile-time">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Prędkość pozioma vx</span>
+            <output id="sim-projectile-vx">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Prędkość pionowa vy</span>
+            <output id="sim-projectile-vy">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Przyspieszenie ay</span>
+            <output id="sim-projectile-ay">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">x = v₀ cos(α)t, y = v₀ sin(α)t − gt²/2</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Równia pochyła</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Składowe ciężaru i tarcie wyznaczają przyspieszenie.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-incline-angle">
+            <span class="simulation-control-heading">
+              <span>Kąt nachylenia α</span>
+              <output id="sim-incline-angle-value" aria-live="polite">30°</output>
+            </span>
+            <input id="sim-incline-angle" type="range" aria-label="Kąt nachylenia α" min="5" max="60" step="1" value="30" />
+          </label>
+
+          <label class="simulation-control" for="sim-incline-friction">
+            <span class="simulation-control-heading">
+              <span>Współczynnik tarcia μ</span>
+              <output id="sim-incline-friction-value" aria-live="polite">0.2</output>
+            </span>
+            <input id="sim-incline-friction" type="range" aria-label="Współczynnik tarcia μ" min="0" max="0.8" step="0.01" value="0.2" />
+          </label>
+
+          <label class="simulation-control" for="sim-incline-mass">
+            <span class="simulation-control-heading">
+              <span>Masa klocka m</span>
+              <output id="sim-incline-mass-value" aria-live="polite">5 kg</output>
+            </span>
+            <input id="sim-incline-mass" type="range" aria-label="Masa klocka m" min="1" max="20" step="0.5" value="5" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="incline" role="img" aria-label="Równia pochyła"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Przyspieszenie</span>
+            <output id="sim-incline-acceleration">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Siła nacisku N</span>
+            <output id="sim-incline-normal">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Siła tarcia</span>
+            <output id="sim-incline-friction-force">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">a = max(0, g(sin α − μ cos α)), N = mg cos α</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Układ dwóch ciał</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Oddziaływanie dwóch mas przez środkową siłę sprężynową.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-two-mass1">
+            <span class="simulation-control-heading">
+              <span>Masa 1 m₁</span>
+              <output id="sim-two-mass1-value" aria-live="polite">4 kg</output>
+            </span>
+            <input id="sim-two-mass1" type="range" aria-label="Masa 1 m₁" min="1" max="10" step="0.5" value="4" />
+          </label>
+
+          <label class="simulation-control" for="sim-two-mass2">
+            <span class="simulation-control-heading">
+              <span>Masa 2 m₂</span>
+              <output id="sim-two-mass2-value" aria-live="polite">6 kg</output>
+            </span>
+            <input id="sim-two-mass2" type="range" aria-label="Masa 2 m₂" min="1" max="10" step="0.5" value="6" />
+          </label>
+
+          <label class="simulation-control" for="sim-two-force">
+            <span class="simulation-control-heading">
+              <span>Siła F</span>
+              <output id="sim-two-force-value" aria-live="polite">12 N</output>
+            </span>
+            <input id="sim-two-force" type="range" aria-label="Siła F" min="1" max="30" step="1" value="12" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="two-body" role="img" aria-label="Układ dwóch ciał"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Przyspieszenie m₁</span>
+            <output id="sim-two-a1">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Przyspieszenie m₂</span>
+            <output id="sim-two-a2">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Siła w układzie</span>
+            <output id="sim-two-force-out">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">a₁ = F/m₁, a₂ = F/m₂</p>
+          </article>
+
+            </div>
+          </section>
+
+          <section
+            id="panel-rigid"
+            role="tabpanel"
+            aria-labelledby="tab-rigid"
+            data-category-panel="rigid"
+            hidden
+            class="physics-category-panel space-y-5"
+          >
+            <div class="simulation-section-heading">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-coral">02 • BRYŁA SZTYWNA</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Moment i obrót</h2>
+              </div>
+              <span class="physics-count">3 symulacje</span>
+            </div>
+            <div class="grid grid-cols-1 gap-5">
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Moment siły</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Wypadkowa momentów zależy od ramienia i kąta działania siły.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-torque-force">
+            <span class="simulation-control-heading">
+              <span>Siła F</span>
+              <output id="sim-torque-force-value" aria-live="polite">20 N</output>
+            </span>
+            <input id="sim-torque-force" type="range" aria-label="Siła F" min="1" max="50" step="1" value="20" />
+          </label>
+
+          <label class="simulation-control" for="sim-torque-arm">
+            <span class="simulation-control-heading">
+              <span>Ramię r</span>
+              <output id="sim-torque-arm-value" aria-live="polite">0.8 m</output>
+            </span>
+            <input id="sim-torque-arm" type="range" aria-label="Ramię r" min="0.1" max="2" step="0.1" value="0.8" />
+          </label>
+
+          <label class="simulation-control" for="sim-torque-angle">
+            <span class="simulation-control-heading">
+              <span>Kąt φ</span>
+              <output id="sim-torque-angle-value" aria-live="polite">60°</output>
+            </span>
+            <input id="sim-torque-angle" type="range" aria-label="Kąt φ" min="0" max="90" step="1" value="60" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="torque" role="img" aria-label="Moment siły"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Moment M</span>
+            <output id="sim-torque-value">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Wypadkowa siła</span>
+            <output id="sim-torque-force-out">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Kierunek</span>
+            <output id="sim-torque-direction">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">M = rF sin φ</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Moment bezwładności</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Porównanie tarczy i pręta o tej samej masie i wymiarze.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-inertia-mass">
+            <span class="simulation-control-heading">
+              <span>Masa m</span>
+              <output id="sim-inertia-mass-value" aria-live="polite">2 kg</output>
+            </span>
+            <input id="sim-inertia-mass" type="range" aria-label="Masa m" min="0.5" max="10" step="0.5" value="2" />
+          </label>
+
+          <label class="simulation-control" for="sim-inertia-radius">
+            <span class="simulation-control-heading">
+              <span>Promień R</span>
+              <output id="sim-inertia-radius-value" aria-live="polite">0.5 m</output>
+            </span>
+            <input id="sim-inertia-radius" type="range" aria-label="Promień R" min="0.1" max="1" step="0.1" value="0.5" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="inertia" role="img" aria-label="Moment bezwładności"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>I tarczy</span>
+            <output id="sim-inertia-disk">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>I pręta</span>
+            <output id="sim-inertia-rod">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Współczynnik</span>
+            <output id="sim-inertia-factor">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">I_tarczy = ½mR², I_pręta = 1/12 mL²</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Wahadło matematyczne</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Małe wychylenie, bez tłumienia i przyspieszenia g.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-pendulum-length">
+            <span class="simulation-control-heading">
+              <span>Długość L</span>
+              <output id="sim-pendulum-length-value" aria-live="polite">1 m</output>
+            </span>
+            <input id="sim-pendulum-length" type="range" aria-label="Długość L" min="0.2" max="3" step="0.1" value="1" />
+          </label>
+
+          <label class="simulation-control" for="sim-pendulum-angle">
+            <span class="simulation-control-heading">
+              <span>Amplituda α</span>
+              <output id="sim-pendulum-angle-value" aria-live="polite">12°</output>
+            </span>
+            <input id="sim-pendulum-angle" type="range" aria-label="Amplituda α" min="1" max="30" step="1" value="12" />
+          </label>
+
+          <label class="simulation-control" for="sim-pendulum-gravity">
+            <span class="simulation-control-heading">
+              <span>Grawitacja g</span>
+              <output id="sim-pendulum-gravity-value" aria-live="polite">9.81 m/s²</output>
+            </span>
+            <input id="sim-pendulum-gravity" type="range" aria-label="Grawitacja g" min="2" max="15" step="0.1" value="9.81" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="pendulum" role="img" aria-label="Wahadło matematyczne"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Okres T</span>
+            <output id="sim-pendulum-period">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Częstość f</span>
+            <output id="sim-pendulum-frequency">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Energia</span>
+            <output id="sim-pendulum-energy">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">T ≈ 2π√(L/g), model małych wychyleń</p>
+          </article>
+
+            </div>
+          </section>
+
+          <section
+            id="panel-thermodynamics"
+            role="tabpanel"
+            aria-labelledby="tab-thermodynamics"
+            data-category-panel="thermodynamics"
+            hidden
+            class="physics-category-panel space-y-5"
+          >
+            <div class="simulation-section-heading">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-coral">03 • TERMODYNAMIKA</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Gaz i ciepło</h2>
+              </div>
+              <span class="physics-count">3 symulacje</span>
+            </div>
+            <div class="grid grid-cols-1 gap-5">
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Gaz doskonały</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Zależność p–V dla stałej ilości substancji.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-gas-temperature">
+            <span class="simulation-control-heading">
+              <span>Temperatura T</span>
+              <output id="sim-gas-temperature-value" aria-live="polite">300 K</output>
+            </span>
+            <input id="sim-gas-temperature" type="range" aria-label="Temperatura T" min="150" max="600" step="5" value="300" />
+          </label>
+
+          <label class="simulation-control" for="sim-gas-volume">
+            <span class="simulation-control-heading">
+              <span>Objętość V</span>
+              <output id="sim-gas-volume-value" aria-live="polite">15 L</output>
+            </span>
+            <input id="sim-gas-volume" type="range" aria-label="Objętość V" min="5" max="30" step="0.5" value="15" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="gas" role="img" aria-label="Gaz doskonały"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Ciśnienie p</span>
+            <output id="sim-gas-pressure">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Ilość n</span>
+            <output id="sim-gas-amount">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Iloczyn pV</span>
+            <output id="sim-gas-pv">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">pV = nRT, n = 0,010 mol</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Wymiana ciepła</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Dwie części wody dążą do równowagi bez strat ciepła.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-heat-hot-temperature">
+            <span class="simulation-control-heading">
+              <span>Temperatura ciepłej T₁</span>
+              <output id="sim-heat-hot-temperature-value" aria-live="polite">80 °C</output>
+            </span>
+            <input id="sim-heat-hot-temperature" type="range" aria-label="Temperatura ciepłej T₁" min="50" max="100" step="1" value="80" />
+          </label>
+
+          <label class="simulation-control" for="sim-heat-cold-temperature">
+            <span class="simulation-control-heading">
+              <span>Temperatura chłodnej T₂</span>
+              <output id="sim-heat-cold-temperature-value" aria-live="polite">20 °C</output>
+            </span>
+            <input id="sim-heat-cold-temperature" type="range" aria-label="Temperatura chłodnej T₂" min="0" max="40" step="1" value="20" />
+          </label>
+
+          <label class="simulation-control" for="sim-heat-hot-mass">
+            <span class="simulation-control-heading">
+              <span>Masa ciepłej m₁</span>
+              <output id="sim-heat-hot-mass-value" aria-live="polite">1 kg</output>
+            </span>
+            <input id="sim-heat-hot-mass" type="range" aria-label="Masa ciepłej m₁" min="0.25" max="2" step="0.05" value="1" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="heat" role="img" aria-label="Wymiana ciepła"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Temperatura równowagi</span>
+            <output id="sim-heat-equilibrium">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Ciepło oddane</span>
+            <output id="sim-heat-energy">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Przyrost chłodnej</span>
+            <output id="sim-heat-cold-rise">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">Tᵣ = (m₁T₁+m₂T₂)/(m₁+m₂), c = 4186 J/(kg·K)</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Cykl Carnota</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Porównanie sprawności cyklu silnikowego między zbiornikami.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-carnot-hot">
+            <span class="simulation-control-heading">
+              <span>Temperatura ciepła Tₙ</span>
+              <output id="sim-carnot-hot-value" aria-live="polite">600 K</output>
+            </span>
+            <input id="sim-carnot-hot" type="range" aria-label="Temperatura ciepła Tₙ" min="400" max="900" step="10" value="600" />
+          </label>
+
+          <label class="simulation-control" for="sim-carnot-cold">
+            <span class="simulation-control-heading">
+              <span>Temperatura zimna T_z</span>
+              <output id="sim-carnot-cold-value" aria-live="polite">300 K</output>
+            </span>
+            <input id="sim-carnot-cold" type="range" aria-label="Temperatura zimna T_z" min="200" max="400" step="10" value="300" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="carnot" role="img" aria-label="Cykl Carnota"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Sprawność η</span>
+            <output id="sim-carnot-efficiency">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Strata temperatury</span>
+            <output id="sim-carnot-tempdrop">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Praca idealna/kg</span>
+            <output id="sim-carnot-work">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">η = 1 − T_z/Tₙ (górna granica, cykl odwracalny)</p>
+          </article>
+
+            </div>
+          </section>
+
+          <section
+            id="panel-gravitation"
+            role="tabpanel"
+            aria-labelledby="tab-gravitation"
+            data-category-panel="gravitation"
+            hidden
+            class="physics-category-panel space-y-5"
+          >
+            <div class="simulation-section-heading">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-coral">04 • GRAWITACJA</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Orbity i pola</h2>
+              </div>
+              <span class="physics-count">3 symulacje</span>
+            </div>
+            <div class="grid grid-cols-1 gap-5">
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Orbita kołowa</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Satelitarny ruch w przybliżeniu punktowej masy centralnej.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-orbit-radius">
+            <span class="simulation-control-heading">
+              <span>Promień orbity r</span>
+              <output id="sim-orbit-radius-value" aria-live="polite">500 km</output>
+            </span>
+            <input id="sim-orbit-radius" type="range" aria-label="Promień orbity r" min="100" max="1000" step="10" value="500" />
+          </label>
+
+          <label class="simulation-control" for="sim-orbit-mass">
+            <span class="simulation-control-heading">
+              <span>Masa planety M</span>
+              <output id="sim-orbit-mass-value" aria-live="polite">1 M⊕</output>
+            </span>
+            <input id="sim-orbit-mass" type="range" aria-label="Masa planety M" min="0.1" max="10" step="0.1" value="1" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="orbit" role="img" aria-label="Orbita kołowa"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Prędkość kołowa</span>
+            <output id="sim-orbit-speed">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Okres</span>
+            <output id="sim-orbit-period">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Względem Ziemi</span>
+            <output id="sim-orbit-relative">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">v = √(GM/r), T = 2πr/v</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Prędkość ucieczki</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Minimalna prędkość w modelu bez oporu i rotacji.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-escape-radius">
+            <span class="simulation-control-heading">
+              <span>Promień planety R</span>
+              <output id="sim-escape-radius-value" aria-live="polite">1 R⊕</output>
+            </span>
+            <input id="sim-escape-radius" type="range" aria-label="Promień planety R" min="0.5" max="10" step="0.1" value="1" />
+          </label>
+
+          <label class="simulation-control" for="sim-escape-mass">
+            <span class="simulation-control-heading">
+              <span>Masa planety M</span>
+              <output id="sim-escape-mass-value" aria-live="polite">1 M⊕</output>
+            </span>
+            <input id="sim-escape-mass" type="range" aria-label="Masa planety M" min="0.1" max="10" step="0.1" value="1" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="escape" role="img" aria-label="Prędkość ucieczki"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Prędkość ucieczki</span>
+            <output id="sim-escape-speed">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Energia/kg</span>
+            <output id="sim-escape-energy">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Względem Ziemi</span>
+            <output id="sim-escape-earth">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">vₑ = √(2GM/R)</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">II prawo Keplera</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Promień zakreśla równe powierzchnie w równych czasach.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-kepler-eccentricity">
+            <span class="simulation-control-heading">
+              <span>Mimośród e</span>
+              <output id="sim-kepler-eccentricity-value" aria-live="polite">0.3</output>
+            </span>
+            <input id="sim-kepler-eccentricity" type="range" aria-label="Mimośród e" min="0" max="0.8" step="0.05" value="0.3" />
+          </label>
+
+          <label class="simulation-control" for="sim-kepler-semi">
+            <span class="simulation-control-heading">
+              <span>Półoś wielka a</span>
+              <output id="sim-kepler-semi-value" aria-live="polite">1 AU</output>
+            </span>
+            <input id="sim-kepler-semi" type="range" aria-label="Półoś wielka a" min="0.5" max="3" step="0.1" value="1" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="kepler" role="img" aria-label="II prawo Keplera"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Okres T</span>
+            <output id="sim-kepler-period">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Stała pól</span>
+            <output id="sim-kepler-areas">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Odległość</span>
+            <output id="sim-kepler-distance">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">T² ∝ a³; model ilustruje prawo pól</p>
+          </article>
+
+            </div>
+          </section>
+
+          <section
+            id="panel-magnetism"
+            role="tabpanel"
+            aria-labelledby="tab-magnetism"
+            data-category-panel="magnetism"
+            hidden
+            class="physics-category-panel space-y-5"
+          >
+            <div class="simulation-section-heading">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-coral">05 • MAGNETYZM</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Ładunek i indukcja</h2>
+              </div>
+              <span class="physics-count">3 symulacje</span>
+            </div>
+            <div class="grid grid-cols-1 gap-5">
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Ładunek w polu B</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Cząstka porusza się prostopadle do jednorodnego pola.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-magnetic-field">
+            <span class="simulation-control-heading">
+              <span>Indukcja B</span>
+              <output id="sim-magnetic-field-value" aria-live="polite">4 mT</output>
+            </span>
+            <input id="sim-magnetic-field" type="range" aria-label="Indukcja B" min="1" max="12" step="0.5" value="4" />
+          </label>
+
+          <label class="simulation-control" for="sim-magnetic-speed">
+            <span class="simulation-control-heading">
+              <span>Szybkość v</span>
+              <output id="sim-magnetic-speed-value" aria-live="polite">200 km/s</output>
+            </span>
+            <input id="sim-magnetic-speed" type="range" aria-label="Szybkość v" min="50" max="500" step="10" value="200" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="magnetic" role="img" aria-label="Ładunek w polu B"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Promień r</span>
+            <output id="sim-magnetic-radius">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Okres T</span>
+            <output id="sim-magnetic-period">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Cząstka</span>
+            <output id="sim-magnetic-particle">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">r = mv/(|q|B), T = 2πm/(|q|B)</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Prosty solenoid</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Pole wewnątrz idealnego, długiego solenoidu.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-solenoid-turns">
+            <span class="simulation-control-heading">
+              <span>Zwoje na metr n</span>
+              <output id="sim-solenoid-turns-value" aria-live="polite">1000 1/m</output>
+            </span>
+            <input id="sim-solenoid-turns" type="range" aria-label="Zwoje na metr n" min="100" max="3000" step="100" value="1000" />
+          </label>
+
+          <label class="simulation-control" for="sim-solenoid-current">
+            <span class="simulation-control-heading">
+              <span>Prąd I</span>
+              <output id="sim-solenoid-current-value" aria-live="polite">2 A</output>
+            </span>
+            <input id="sim-solenoid-current" type="range" aria-label="Prąd I" min="0.1" max="10" step="0.1" value="2" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="solenoid" role="img" aria-label="Prosty solenoid"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Indukcja B</span>
+            <output id="sim-solenoid-field">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Strumień rel.</span>
+            <output id="sim-solenoid-flux">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Moc Amp.</span>
+            <output id="sim-solenoid-amphere">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">B = μ₀nI</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Indukcja Faradaya</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Prędkość zmiany strumienia indukuje SEM.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-induction-area">
+            <span class="simulation-control-heading">
+              <span>Powierzchnia A</span>
+              <output id="sim-induction-area-value" aria-live="polite">0.2 m²</output>
+            </span>
+            <input id="sim-induction-area" type="range" aria-label="Powierzchnia A" min="0.01" max="1" step="0.01" value="0.2" />
+          </label>
+
+          <label class="simulation-control" for="sim-induction-field">
+            <span class="simulation-control-heading">
+              <span>dB/dt</span>
+              <output id="sim-induction-field-value" aria-live="polite">2 T/s</output>
+            </span>
+            <input id="sim-induction-field" type="range" aria-label="dB/dt" min="0.1" max="10" step="0.1" value="2" />
+          </label>
+
+          <label class="simulation-control" for="sim-induction-turns">
+            <span class="simulation-control-heading">
+              <span>Liczba zwojów N</span>
+              <output id="sim-induction-turns-value" aria-live="polite">20</output>
+            </span>
+            <input id="sim-induction-turns" type="range" aria-label="Liczba zwojów N" min="1" max="100" step="1" value="20" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="induction" role="img" aria-label="Indukcja Faradaya"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>SEM</span>
+            <output id="sim-induction-emf">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Strumień</span>
+            <output id="sim-induction-flux">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Zwrot</span>
+            <output id="sim-induction-direction">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">ℰ = −N dΦ/dt</p>
+          </article>
+
+            </div>
+          </section>
+
+          <section
+            id="panel-electrostatics"
+            role="tabpanel"
+            aria-labelledby="tab-electrostatics"
+            data-category-panel="electrostatics"
+            hidden
+            class="physics-category-panel space-y-5"
+          >
+            <div class="simulation-section-heading">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-coral">06 • ELEKTROSTATYKA</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Ładunki i pola</h2>
+              </div>
+              <span class="physics-count">3 symulacje</span>
+            </div>
+            <div class="grid grid-cols-1 gap-5">
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Siła dwóch ładunków</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Prawo Coulomba dla dwóch punktowych ładunków.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-coulomb-q1">
+            <span class="simulation-control-heading">
+              <span>Ładunek q₁</span>
+              <output id="sim-coulomb-q1-value" aria-live="polite">2 μC</output>
+            </span>
+            <input id="sim-coulomb-q1" type="range" aria-label="Ładunek q₁" min="-5" max="5" step="0.1" value="2" />
+          </label>
+
+          <label class="simulation-control" for="sim-coulomb-q2">
+            <span class="simulation-control-heading">
+              <span>Ładunek q₂</span>
+              <output id="sim-coulomb-q2-value" aria-live="polite">1 μC</output>
+            </span>
+            <input id="sim-coulomb-q2" type="range" aria-label="Ładunek q₂" min="-5" max="5" step="0.1" value="1" />
+          </label>
+
+          <label class="simulation-control" for="sim-coulomb-distance">
+            <span class="simulation-control-heading">
+              <span>Odległość r</span>
+              <output id="sim-coulomb-distance-value" aria-live="polite">0.5 m</output>
+            </span>
+            <input id="sim-coulomb-distance" type="range" aria-label="Odległość r" min="0.1" max="2" step="0.1" value="0.5" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="coulomb" role="img" aria-label="Siła dwóch ładunków"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Siła F</span>
+            <output id="sim-coulomb-force">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Oddziaływanie</span>
+            <output id="sim-coulomb-kind">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Potencjał</span>
+            <output id="sim-coulomb-potential">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">F = k|q₁q₂|/r²</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Płaski kondensator</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Jednorodne przybliżenie pola między dwiema płytkami.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-capacitor-area">
+            <span class="simulation-control-heading">
+              <span>Powierzchnia A</span>
+              <output id="sim-capacitor-area-value" aria-live="polite">0.1 m²</output>
+            </span>
+            <input id="sim-capacitor-area" type="range" aria-label="Powierzchnia A" min="0.01" max="0.5" step="0.01" value="0.1" />
+          </label>
+
+          <label class="simulation-control" for="sim-capacitor-distance">
+            <span class="simulation-control-heading">
+              <span>Odległość d</span>
+              <output id="sim-capacitor-distance-value" aria-live="polite">0.005 m</output>
+            </span>
+            <input id="sim-capacitor-distance" type="range" aria-label="Odległość d" min="0.001" max="0.02" step="0.001" value="0.005" />
+          </label>
+
+          <label class="simulation-control" for="sim-capacitor-voltage">
+            <span class="simulation-control-heading">
+              <span>Napięcie U</span>
+              <output id="sim-capacitor-voltage-value" aria-live="polite">12 V</output>
+            </span>
+            <input id="sim-capacitor-voltage" type="range" aria-label="Napięcie U" min="1" max="100" step="1" value="12" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="capacitor" role="img" aria-label="Płaski kondensator"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Pojemność C</span>
+            <output id="sim-capacitor-c">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Ładunek Q</span>
+            <output id="sim-capacitor-q">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Pole E</span>
+            <output id="sim-capacitor-field">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">C = ε₀A/d, Q = CU, E = U/d</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Dipol elektryczny</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Potencjał i składowe pola dwóch przeciwnych ładunków.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-dipole-charge">
+            <span class="simulation-control-heading">
+              <span>Ładunek ±q</span>
+              <output id="sim-dipole-charge-value" aria-live="polite">1 μC</output>
+            </span>
+            <input id="sim-dipole-charge" type="range" aria-label="Ładunek ±q" min="0.1" max="5" step="0.1" value="1" />
+          </label>
+
+          <label class="simulation-control" for="sim-dipole-separation">
+            <span class="simulation-control-heading">
+              <span>Rozstaw d</span>
+              <output id="sim-dipole-separation-value" aria-live="polite">0.4 m</output>
+            </span>
+            <input id="sim-dipole-separation" type="range" aria-label="Rozstaw d" min="0.1" max="1" step="0.05" value="0.4" />
+          </label>
+
+          <label class="simulation-control" for="sim-dipole-position">
+            <span class="simulation-control-heading">
+              <span>Pozycja x</span>
+              <output id="sim-dipole-position-value" aria-live="polite">0.8 m</output>
+            </span>
+            <input id="sim-dipole-position" type="range" aria-label="Pozycja x" min="0.1" max="2" step="0.1" value="0.8" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="dipole" role="img" aria-label="Dipol elektryczny"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Moment p</span>
+            <output id="sim-dipole-moment">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Potencjał</span>
+            <output id="sim-dipole-potential">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Pole osiowe</span>
+            <output id="sim-dipole-field">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">p = qd, V ≈ kp/r²; E ≈ 2kp/r³</p>
+          </article>
+
+            </div>
+          </section>
+
+          <section
+            id="panel-current"
+            role="tabpanel"
+            aria-labelledby="tab-current"
+            data-category-panel="current"
+            hidden
+            class="physics-category-panel space-y-5"
+          >
+            <div class="simulation-section-heading">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-coral">07 • PRĄD</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Obwody elektryczne</h2>
+              </div>
+              <span class="physics-count">3 symulacje</span>
+            </div>
+            <div class="grid grid-cols-1 gap-5">
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Prawo Ohma</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Napięcie, prąd i moc opornika w obwodzie prostym.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-circuit-voltage">
+            <span class="simulation-control-heading">
+              <span>Napięcie U</span>
+              <output id="sim-circuit-voltage-value" aria-live="polite">9 V</output>
+            </span>
+            <input id="sim-circuit-voltage" type="range" aria-label="Napięcie U" min="1" max="24" step="0.5" value="9" />
+          </label>
+
+          <label class="simulation-control" for="sim-circuit-resistance">
+            <span class="simulation-control-heading">
+              <span>Opór R</span>
+              <output id="sim-circuit-resistance-value" aria-live="polite">18 Ω</output>
+            </span>
+            <input id="sim-circuit-resistance" type="range" aria-label="Opór R" min="2" max="100" step="1" value="18" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="circuit" role="img" aria-label="Prawo Ohma"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Natężenie I</span>
+            <output id="sim-circuit-current">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Moc P</span>
+            <output id="sim-circuit-power">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Ładunek w 1 s</span>
+            <output id="sim-circuit-charge">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">I = U/R, P = UI</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Szereg / równolegle</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Porównanie zastępczego oporu dwóch rezystorów.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-series-r1">
+            <span class="simulation-control-heading">
+              <span>R₁</span>
+              <output id="sim-series-r1-value" aria-live="polite">20 Ω</output>
+            </span>
+            <input id="sim-series-r1" type="range" aria-label="R₁" min="1" max="100" step="1" value="20" />
+          </label>
+
+          <label class="simulation-control" for="sim-series-r2">
+            <span class="simulation-control-heading">
+              <span>R₂</span>
+              <output id="sim-series-r2-value" aria-live="polite">30 Ω</output>
+            </span>
+            <input id="sim-series-r2" type="range" aria-label="R₂" min="1" max="100" step="1" value="30" />
+          </label>
+
+          <label class="simulation-control" for="sim-series-mode">
+            <span class="simulation-control-heading">
+              <span>Tryb</span>
+              <output id="sim-series-mode-value" aria-live="polite">0</output>
+            </span>
+            <input id="sim-series-mode" type="range" aria-label="Tryb" min="0" max="1" step="1" value="0" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="series" role="img" aria-label="Szereg / równolegle"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>R szeregowe</span>
+            <output id="sim-series-rs">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>R równoległe</span>
+            <output id="sim-series-rp">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Wybrany R</span>
+            <output id="sim-series-selected">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">R_s = R₁+R₂, 1/R_p=1/R₁+1/R₂</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Ładowanie RC</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Ładowanie kondensatora przez opornik od źródła stałego.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-rc-resistance">
+            <span class="simulation-control-heading">
+              <span>Opór R</span>
+              <output id="sim-rc-resistance-value" aria-live="polite">1000 Ω</output>
+            </span>
+            <input id="sim-rc-resistance" type="range" aria-label="Opór R" min="100" max="10000" step="100" value="1000" />
+          </label>
+
+          <label class="simulation-control" for="sim-rc-capacitance">
+            <span class="simulation-control-heading">
+              <span>Pojemność C</span>
+              <output id="sim-rc-capacitance-value" aria-live="polite">10 μF</output>
+            </span>
+            <input id="sim-rc-capacitance" type="range" aria-label="Pojemność C" min="1" max="100" step="1" value="10" />
+          </label>
+
+          <label class="simulation-control" for="sim-rc-voltage">
+            <span class="simulation-control-heading">
+              <span>Napięcie U</span>
+              <output id="sim-rc-voltage-value" aria-live="polite">5 V</output>
+            </span>
+            <input id="sim-rc-voltage" type="range" aria-label="Napięcie U" min="1" max="12" step="0.5" value="5" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="rc" role="img" aria-label="Ładowanie RC"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Stała τ</span>
+            <output id="sim-rc-tau">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Po 1τ</span>
+            <output id="sim-rc-one">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Po 5τ</span>
+            <output id="sim-rc-five">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">U_C(t)=U(1−e⁻ᵗ⁄ᵗᵃᵘ), τ=RC</p>
+          </article>
+
+            </div>
+          </section>
+
+          <section
+            id="panel-atomic"
+            role="tabpanel"
+            aria-labelledby="tab-atomic"
+            data-category-panel="atomic"
+            hidden
+            class="physics-category-panel space-y-5"
+          >
+            <div class="simulation-section-heading">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-coral">08 • FIZYKA ATOMOWA</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Poziomy i fotony</h2>
+              </div>
+              <span class="physics-count">3 symulacje</span>
+            </div>
+            <div class="grid grid-cols-1 gap-5">
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Poziomy wodoru</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Poziomy energii i przejście elektronowe w modelu Bohra.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-bohr-n1">
+            <span class="simulation-control-heading">
+              <span>Poziom końcowy n₁</span>
+              <output id="sim-bohr-n1-value" aria-live="polite">2</output>
+            </span>
+            <input id="sim-bohr-n1" type="range" aria-label="Poziom końcowy n₁" min="1" max="5" step="1" value="2" />
+          </label>
+
+          <label class="simulation-control" for="sim-bohr-n2">
+            <span class="simulation-control-heading">
+              <span>Poziom początkowy n₂</span>
+              <output id="sim-bohr-n2-value" aria-live="polite">3</output>
+            </span>
+            <input id="sim-bohr-n2" type="range" aria-label="Poziom początkowy n₂" min="2" max="6" step="1" value="3" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="bohr" role="img" aria-label="Poziomy wodoru"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Energia fotonu</span>
+            <output id="sim-bohr-energy">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Długość fali</span>
+            <output id="sim-bohr-wavelength">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Seria</span>
+            <output id="sim-bohr-series">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">E = 13,6 eV(1/n₁²−1/n₂²)</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Efekt fotoelektryczny</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Energia kinetyczna fotoelektronu zależy od częstotliwości.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-photo-frequency">
+            <span class="simulation-control-heading">
+              <span>Częstotliwość f</span>
+              <output id="sim-photo-frequency-value" aria-live="polite">7 ×10¹⁴ Hz</output>
+            </span>
+            <input id="sim-photo-frequency" type="range" aria-label="Częstotliwość f" min="3" max="12" step="0.1" value="7" />
+          </label>
+
+          <label class="simulation-control" for="sim-photo-work">
+            <span class="simulation-control-heading">
+              <span>Praca wyjścia W</span>
+              <output id="sim-photo-work-value" aria-live="polite">2.3 eV</output>
+            </span>
+            <input id="sim-photo-work" type="range" aria-label="Praca wyjścia W" min="1" max="5" step="0.1" value="2.3" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="photoelectric" role="img" aria-label="Efekt fotoelektryczny"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Energia fotonu</span>
+            <output id="sim-photo-photon">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Kinetyczna</span>
+            <output id="sim-photo-k">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Próg</span>
+            <output id="sim-photo-threshold">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">K = hf − W, emisja gdy hf > W</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Rozpraszanie Rutherforda</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Kąt rozpraszania maleje przy większym parametrze zderzenia.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-rutherford-impact">
+            <span class="simulation-control-heading">
+              <span>Parametr zderzenia b</span>
+              <output id="sim-rutherford-impact-value" aria-live="polite">0.8 fm</output>
+            </span>
+            <input id="sim-rutherford-impact" type="range" aria-label="Parametr zderzenia b" min="0.1" max="2" step="0.1" value="0.8" />
+          </label>
+
+          <label class="simulation-control" for="sim-rutherford-energy">
+            <span class="simulation-control-heading">
+              <span>Energia cząstki</span>
+              <output id="sim-rutherford-energy-value" aria-live="polite">5 MeV</output>
+            </span>
+            <input id="sim-rutherford-energy" type="range" aria-label="Energia cząstki" min="1" max="20" step="1" value="5" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="rutherford" role="img" aria-label="Rozpraszanie Rutherforda"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Kąt</span>
+            <output id="sim-rutherford-angle">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Trafienia</span>
+            <output id="sim-rutherford-hit">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Model</span>
+            <output id="sim-rutherford-model">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">Ilustracja jakościowa: większe b → mniejsze odchylenie</p>
+          </article>
+
+            </div>
+          </section>
+
+          <section
+            id="panel-nuclear"
+            role="tabpanel"
+            aria-labelledby="tab-nuclear"
+            data-category-panel="nuclear"
+            hidden
+            class="physics-category-panel space-y-5"
+          >
+            <div class="simulation-section-heading">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-coral">09 • FIZYKA JĄDROWA</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Rozpad i wiązanie</h2>
+              </div>
+              <span class="physics-count">3 symulacje</span>
+            </div>
+            <div class="grid grid-cols-1 gap-5">
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Krzywa rozpadu</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Rozpad wykładniczy z ustaloną liczbą początkową jąder.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-decay-half">
+            <span class="simulation-control-heading">
+              <span>Czas połowiczny T½</span>
+              <output id="sim-decay-half-value" aria-live="polite">5 s</output>
+            </span>
+            <input id="sim-decay-half" type="range" aria-label="Czas połowiczny T½" min="1" max="20" step="1" value="5" />
+          </label>
+
+          <label class="simulation-control" for="sim-decay-time">
+            <span class="simulation-control-heading">
+              <span>Czas t</span>
+              <output id="sim-decay-time-value" aria-live="polite">20 s</output>
+            </span>
+            <input id="sim-decay-time" type="range" aria-label="Czas t" min="0" max="100" step="1" value="20" />
+          </label>
+
+          <label class="simulation-control" for="sim-decay-n0">
+            <span class="simulation-control-heading">
+              <span>N₀</span>
+              <output id="sim-decay-n0-value" aria-live="polite">1000</output>
+            </span>
+            <input id="sim-decay-n0" type="range" aria-label="N₀" min="100" max="10000" step="100" value="1000" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="decay" role="img" aria-label="Krzywa rozpadu"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Pozostałe jądra</span>
+            <output id="sim-decay-n">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Aktywność</span>
+            <output id="sim-decay-rate">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Rozpadło</span>
+            <output id="sim-decay-decayed">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">N(t)=N₀ 2⁻ᵗ⁄ᵀ½</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Energia wiązania</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Energia wiązania na nukleon według przybliżenia półempirycznego.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-binding-a">
+            <span class="simulation-control-heading">
+              <span>Liczba nukleonów A</span>
+              <output id="sim-binding-a-value" aria-live="polite">56</output>
+            </span>
+            <input id="sim-binding-a" type="range" aria-label="Liczba nukleonów A" min="2" max="240" step="1" value="56" />
+          </label>
+
+          <label class="simulation-control" for="sim-binding-z">
+            <span class="simulation-control-heading">
+              <span>Liczba protonów Z</span>
+              <output id="sim-binding-z-value" aria-live="polite">26</output>
+            </span>
+            <input id="sim-binding-z" type="range" aria-label="Liczba protonów Z" min="1" max="110" step="1" value="26" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="binding" role="img" aria-label="Energia wiązania"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Energia wiązania</span>
+            <output id="sim-binding-energy">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Na nukleon</span>
+            <output id="sim-binding-per">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Defekt</span>
+            <output id="sim-binding-defect">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">Model półempiryczny Bethego-Weizsäckera</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Detektor połowicznego czasu</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Prosty detektor zlicza rozpad z losowością jakościową.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-detector-half">
+            <span class="simulation-control-heading">
+              <span>T½</span>
+              <output id="sim-detector-half-value" aria-live="polite">4 s</output>
+            </span>
+            <input id="sim-detector-half" type="range" aria-label="T½" min="1" max="10" step="0.5" value="4" />
+          </label>
+
+          <label class="simulation-control" for="sim-detector-sample">
+            <span class="simulation-control-heading">
+              <span>Próba</span>
+              <output id="sim-detector-sample-value" aria-live="polite">1000</output>
+            </span>
+            <input id="sim-detector-sample" type="range" aria-label="Próba" min="100" max="5000" step="100" value="1000" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="detector" role="img" aria-label="Detektor połowicznego czasu"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Zliczenia/s</span>
+            <output id="sim-detector-count">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Okno</span>
+            <output id="sim-detector-window">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>λ</span>
+            <output id="sim-detector-lambda">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">N(t)=N₀e⁻λt, λ=ln2/T½</p>
+          </article>
+
+            </div>
+          </section>
+
+          <section
+            id="panel-waves"
+            role="tabpanel"
+            aria-labelledby="tab-waves"
+            data-category-panel="waves"
+            hidden
+            class="physics-category-panel space-y-5"
+          >
+            <div class="simulation-section-heading">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-wider text-coral">10 • FALE</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Drgania i propagacja</h2>
+              </div>
+              <span class="physics-count">3 symulacje</span>
+            </div>
+            <div class="grid grid-cols-1 gap-5">
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Masa na sprężynie</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Harmoniczny oscylator bez tłumienia i wymuszenia.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-spring-mass">
+            <span class="simulation-control-heading">
+              <span>Masa m</span>
+              <output id="sim-spring-mass-value" aria-live="polite">1 kg</output>
+            </span>
+            <input id="sim-spring-mass" type="range" aria-label="Masa m" min="0.2" max="5" step="0.1" value="1" />
+          </label>
+
+          <label class="simulation-control" for="sim-spring-constant">
+            <span class="simulation-control-heading">
+              <span>Stała sprężyny k</span>
+              <output id="sim-spring-constant-value" aria-live="polite">12 N/m</output>
+            </span>
+            <input id="sim-spring-constant" type="range" aria-label="Stała sprężyny k" min="2" max="30" step="1" value="12" />
+          </label>
+
+          <label class="simulation-control" for="sim-spring-amplitude">
+            <span class="simulation-control-heading">
+              <span>Amplituda A</span>
+              <output id="sim-spring-amplitude-value" aria-live="polite">0.25 m</output>
+            </span>
+            <input id="sim-spring-amplitude" type="range" aria-label="Amplituda A" min="0.05" max="0.5" step="0.01" value="0.25" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="oscillator" role="img" aria-label="Masa na sprężynie"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Okres T</span>
+            <output id="sim-oscillator-period">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Częstość f</span>
+            <output id="sim-oscillator-frequency">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Energia E</span>
+            <output id="sim-oscillator-energy">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">T = 2π√(m/k), E = ½kA²</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Interferencja fal</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Suma wychyleń dwóch źródeł w fazie.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-wave-frequency">
+            <span class="simulation-control-heading">
+              <span>Częstotliwość f</span>
+              <output id="sim-wave-frequency-value" aria-live="polite">1.5 Hz</output>
+            </span>
+            <input id="sim-wave-frequency" type="range" aria-label="Częstotliwość f" min="0.5" max="3" step="0.1" value="1.5" />
+          </label>
+
+          <label class="simulation-control" for="sim-wave-spacing">
+            <span class="simulation-control-heading">
+              <span>Odległość źródeł d</span>
+              <output id="sim-wave-spacing-value" aria-live="polite">1.2 m</output>
+            </span>
+            <input id="sim-wave-spacing" type="range" aria-label="Odległość źródeł d" min="0.5" max="2.5" step="0.1" value="1.2" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="wave" role="img" aria-label="Interferencja fal"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Długość fali λ</span>
+            <output id="sim-wave-wavelength">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Częstotliwość</span>
+            <output id="sim-wave-frequency-readout">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Prędkość v</span>
+            <output id="sim-wave-speed">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">y₁+y₂, v = 1,5 m/s, λ=v/f</p>
+          </article>
+
+          <article class="simulation-card card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-ink">Fala stojąca</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1">Przyrost częstotliwości od pierwszego do wyższych harmoników.</p>
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(12rem,0.8fr)_minmax(0,1.2fr)] gap-4 items-stretch">
+              <div class="simulation-controls">
+          <label class="simulation-control" for="sim-standing-length">
+            <span class="simulation-control-heading">
+              <span>Długość struny L</span>
+              <output id="sim-standing-length-value" aria-live="polite">1 m</output>
+            </span>
+            <input id="sim-standing-length" type="range" aria-label="Długość struny L" min="0.2" max="2" step="0.1" value="1" />
+          </label>
+
+          <label class="simulation-control" for="sim-standing-speed">
+            <span class="simulation-control-heading">
+              <span>Prędkość fali v</span>
+              <output id="sim-standing-speed-value" aria-live="polite">200 m/s</output>
+            </span>
+            <input id="sim-standing-speed" type="range" aria-label="Prędkość fali v" min="50" max="500" step="10" value="200" />
+          </label>
+
+          <label class="simulation-control" for="sim-standing-mode">
+            <span class="simulation-control-heading">
+              <span>Tryb n</span>
+              <output id="sim-standing-mode-value" aria-live="polite">3</output>
+            </span>
+            <input id="sim-standing-mode" type="range" aria-label="Tryb n" min="1" max="5" step="1" value="3" />
+          </label>
+        </div>
+              <div class="min-w-0">
+                <div class="simulation-canvas-wrap">
+                  <canvas data-simulation="standing" role="img" aria-label="Fala stojąca"></canvas>
+                </div>
+                <div class="simulation-readouts">
+          <div class="simulation-readout">
+            <span>Częstość fn</span>
+            <output id="sim-standing-frequency">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Węzły</span>
+            <output id="sim-standing-nodes">—</output>
+          </div>
+
+          <div class="simulation-readout">
+            <span>Długość fali</span>
+            <output id="sim-standing-wavelength">—</output>
+          </div>
+        </div>
+              </div>
+            </div>
+            <p class="text-xs font-mono text-muted border-t border-white/[0.08] pt-3">fₙ = nv/(2L), λₙ = 2L/n</p>
+          </article>
+
+            </div>
+          </section>
+
+      </div>
+    </main>
+
+<div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
+
+<div id="latex-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div class="card-surface w-full max-w-2xl rounded-2xl overflow-hidden shadow-card-elevated border border-white/15 animate-[pageReveal_0.25s_ease_forwards]">
+        <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/[0.08] bg-[#111112]/85">
+            <span id="modal-badge" class="font-mono text-xs uppercase tracking-wider text-coral">ARKUSZ LATEX</span>
+            <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-white/5 transition-colors cursor-pointer" aria-label="Zamknij podgląd">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+            <div>
+                <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-ink"></h3>
+                <p id="modal-meta" class="text-xs font-mono text-muted mt-1"></p>
+            </div>
+
+            <div id="modal-problem-content" class="p-4 sm:p-5 rounded-xl glass-inset text-sm sm:text-base text-ink/95 leading-relaxed space-y-2 overflow-x-auto"></div>
+
+            <div id="modal-hint-box" class="hidden p-4 rounded-xl bg-coral/10 border border-coral/35 text-xs sm:text-sm text-ink/90 leading-relaxed">
+                <div class="font-mono text-xs uppercase tracking-wider text-coral mb-1">Wskazówka do rozwiązania:</div>
+                <div id="modal-hint-content"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-white/[0.08]">
+                <button id="modal-hint-btn" type="button" class="px-4 py-2.5 rounded-xl glass-inset hover:border-coral/45 font-mono text-xs text-coral transition-all cursor-pointer">
+                    Pokaż / ukryj wskazówkę
+                </button>
+                <button id="modal-download-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-xs sm:text-sm transition-all cursor-pointer">
+                    <span>Pobierz pełny zbiór (.pdf)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md">
+    <div class="card-surface w-full max-w-3xl rounded-2xl overflow-hidden shadow-card-elevated border border-white/15 animate-[pageReveal_0.25s_ease_forwards]">
+        <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.08] bg-[#111112]/80">
+            <span id="lightbox-tag" class="font-mono text-xs uppercase tracking-wider text-coral">GALERIA • PODGLĄD ZDJĘCIA</span>
+            <button id="lightbox-close-btn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-white/5 transition-colors cursor-pointer" aria-label="Zamknij zdjęcie">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="bg-[#09090A] flex items-center justify-center max-h-[70vh] overflow-hidden">
+            <img id="lightbox-img" alt="" class="max-h-[70vh] w-auto object-contain" />
+        </div>
+        <div class="px-5 py-4 bg-[#111112]/85 border-t border-white/[0.08]">
+            <h3 id="lightbox-title" class="font-display font-bold text-base sm:text-lg text-ink"></h3>
+            <p id="lightbox-desc" class="text-xs sm:text-sm text-muted mt-1"></p>
+        </div>
+    </div>
+</div>
+
+<footer class="relative z-10 border-t border-white/[0.08] bg-[#0A0A0B]/60 backdrop-blur-xl mt-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/[0.08]">
+
+            <div class="md:col-span-5 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg glass-inset flex items-center justify-center overflow-hidden">
+                        <img src="../img/logo.jpg" alt="" class="w-full h-full object-cover" />
+                    </div>
+                    <span class="font-display font-bold text-lg text-ink">Kamil Karol Kowalewski</span>
+                </div>
+                <p class="text-sm text-muted leading-relaxed max-w-sm">
+                    Korepetycje online z matematyki i fizyki bez stresu. Od egzaminu ósmoklasisty i matury rozszerzonej, po analizę matematyczną na studiach oraz olimpiady przedmiotowe.
+                </p>
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg glass-inset text-xs font-mono text-muted">
+                    <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+                    <span>AGH Kraków • Informatyka Stosowana (WFiIS)</span>
+                </div>
+            </div>
+
+            <div class="md:col-span-4 space-y-3">
+                <h4 class="text-xs font-mono uppercase tracking-wider text-muted">Mapa strony</h4>
+                <ul class="grid grid-cols-2 gap-2.5 text-sm">
+                    <li><a href="../" data-route="/" class="text-ink/80 hover:text-coral transition-colors">/ Strona główna</a></li>
+                    <li><a href="../zbiory-zadan/" data-route="/zbiory-zadan/" class="text-ink/80 hover:text-coral transition-colors">/ Zbiory zadań</a></li>
+                    <li><a href="../matematyka/" data-route="/matematyka/" class="text-ink/80 hover:text-coral transition-colors">/ Matematyka</a></li>
+                    <li><a href="../fizyka/" data-route="/fizyka/" class="text-ink/80 hover:text-coral transition-colors">/ Fizyka</a></li>
+                    <li><a href="../animacje-fizyka/" data-route="/animacje-fizyka/" class="text-ink/80 hover:text-coral transition-colors">/ Animacje fizyki</a></li>
+                    <li><a href="../mapa-wiedzy/" data-route="/mapa-wiedzy/" class="text-ink/80 hover:text-coral transition-colors">/ Mapa wiedzy</a></li>
+                    <li><a href="../opinie/" data-route="/opinie/" class="text-ink/80 hover:text-coral transition-colors">/ Opinie</a></li>
+                    <li><a href="../o-mnie/" data-route="/o-mnie/" class="text-ink/80 hover:text-coral transition-colors">/ O mnie</a></li>
+                    <li><a href="../kontakt/" data-route="/kontakt/" class="text-ink/80 hover:text-coral transition-colors">/ Kontakt</a></li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-3 space-y-3">
+                <h4 class="text-xs font-mono uppercase tracking-wider text-muted">Szybki kontakt</h4>
+                <p class="text-xs font-mono text-ink break-all">kowalewski.kamil.korepetycje@gmail.com</p>
+                <p class="text-sm text-ink font-mono">
+                    <a href="tel:+48517330464" class="hover:text-coral transition-colors">+48 517 330 464</a>
+                    <span aria-hidden="true"> · </span>
+                    <a href="sms:+48517330464" class="hover:text-coral transition-colors">Napisz SMS</a>
+                </p>
+                <p class="text-xs text-muted">Zajęcia 100% online • IDroo, Miro, GoodNotes, Obsidian</p>
+                <div class="pt-1">
+                    <a href="../kontakt/" data-route="/kontakt/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-coral hover:text-coralHover transition-colors">
+                        <span>Napisz wiadomość lub sprawdź terminy</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+            <p>© <span id="current-year">2026</span> Kamil Karol Kowalewski. Wszelkie prawa zastrzeżone.</p>
+            <a href="../polityka-prywatnosci.html" class="hover:text-coral transition-colors">Polityka prywatności</a>
+            <div class="flex items-center gap-4 font-mono">
+                <span class="text-coral">∀ε > 0 ∃δ > 0</span>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

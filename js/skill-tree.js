@@ -422,8 +422,8 @@ const SkillTreeEngine = (() => {
             }).join('');
 
             const routeLinks = node.subject === 'physics'
-                ? [['#/fizyka/', isEn ? 'Physics resources' : 'Zasoby z fizyki'], ['#/animacje-fizyka/', isEn ? 'Physics simulations' : 'Symulacje fizyki']]
-                : [['#/matematyka/', isEn ? 'Math resources' : 'Zasoby z matematyki'], ['#/zbiory-zadan/', isEn ? 'Problem sets' : 'Zbiory zadań']];
+                ? [['/fizyka/', isEn ? 'Physics resources' : 'Zasoby z fizyki'], ['/animacje-fizyka/', isEn ? 'Physics simulations' : 'Symulacje fizyki']]
+                : [['/matematyka/', isEn ? 'Math resources' : 'Zasoby z matematyki'], ['/zbiory-zadan/', isEn ? 'Problem sets' : 'Zbiory zadań']];
 
             const pdfSet = node.pdf && window.DataStore ? DataStore.problemSets.find((s) => s.id === node.pdf) : null;
 
@@ -481,7 +481,7 @@ const SkillTreeEngine = (() => {
                 </div>
                 <div class="knowledge-detail-links">
                     <h3>${isEn ? 'Go to resources' : 'Przejdź do zasobów'}</h3>
-                    ${routeLinks.map((r) => `<a href="${r[0]}" data-route="${r[0].slice(1)}">${r[1]}</a>`).join('')}
+                    ${routeLinks.map((r) => `<a href="${siteHref(r[0])}" data-route="${r[0]}">${r[1]}</a>`).join('')}
                     ${pdfSet ? `<button type="button" data-preview-latex="${pdfSet.id}">${isEn ? 'Preview PDF set' : 'Podgląd zbioru PDF'}</button>` : ''}
                 </div>
             `;
@@ -750,7 +750,6 @@ const SkillTreeEngine = (() => {
             }
         };
 
-        window.addEventListener('hashchange', () => setTimeout(tryMount, 0));
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', () => setTimeout(tryMount, 0));
         } else {

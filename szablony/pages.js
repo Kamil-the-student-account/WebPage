@@ -69,13 +69,13 @@ const Pages = {
             </p>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
-              <a href="#/kontakt/" data-route="/kontakt/" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-sm sm:text-base transition-all shadow-coral-glow active:scale-[0.98]">
+              <a href="/kontakt/" data-route="/kontakt/" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-sm sm:text-base transition-all shadow-coral-glow active:scale-[0.98]">
                 <span>Umów lekcję próbną</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
               </a>
-              <a href="#/zbiory-zadan/" data-route="/zbiory-zadan/" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl card-surface text-ink font-medium text-sm sm:text-base hover:text-coral transition-all">
+              <a href="/zbiory-zadan/" data-route="/zbiory-zadan/" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl card-surface text-ink font-medium text-sm sm:text-base hover:text-coral transition-all">
                 <span>Darmowe zbiory zadań (PDF)</span>
               </a>
             </div>
@@ -109,7 +109,8 @@ const Pages = {
             <div class="card-surface rounded-3xl p-4 sm:p-5 space-y-4 relative overflow-hidden">
               <div data-lightbox-photo="photo-me" class="group relative rounded-2xl overflow-hidden aspect-[4/4] bg-[#0F0F10] cursor-pointer border border-white/10">
                 <img
-                  src="52ae78ee-622f-4dac-8ff9-59b042701d9f.jpg"
+                  src="/img/kamil-kowalewski-korepetytor.jpg"
+                  fetchpriority="high"
                   alt="Kamil Karol Kowalewski – korepetytor matematyki i fizyki"
                   onerror="this.onerror=null;this.src='https://placehold.co/600x600/151516/FF7A59?text=Kamil+Kowalewski';"
                   class="w-full h-full object-cover object-center photo-card-img"
@@ -369,7 +370,7 @@ const Pages = {
               W ramach współpracy przygotowuję spersonalizowane zestawy zadań w LaTeX-u dopasowane dokładnie do Twoich braków, wymarzonego kierunku studiów lub konkretnego egzaminu.
             </p>
           </div>
-          <a href="#/kontakt/" data-route="/kontakt/" class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-sm transition-all">
+          <a href="/kontakt/" data-route="/kontakt/" class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-sm transition-all">
             <span>Zapytaj o współpracę</span>
             <span>→</span>
           </a>
@@ -1507,7 +1508,7 @@ const Pages = {
               <div class="border-b border-white/[0.08] pb-4">
                 <h2 class="font-display font-bold text-xl sm:text-2xl text-ink">Formularz zgłoszeniowy</h2>
                 <p class="text-xs text-muted mt-1">Odpowiadam zazwyczaj tego samego dnia.</p>
-                <p class="text-xs text-muted mt-2">Administratorem danych jest Kamil Karol Kowalewski. Szczegóły znajdziesz w <a href="polityka-prywatnosci.html" class="text-coral underline hover:text-coralHover">polityce prywatności</a>.</p>
+                <p class="text-xs text-muted mt-2">Administratorem danych jest Kamil Karol Kowalewski. Szczegóły znajdziesz w <a href="/polityka-prywatnosci.html" class="text-coral underline hover:text-coralHover">polityce prywatności</a>.</p>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

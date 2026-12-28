@@ -105,7 +105,7 @@ function openPhotoLightbox(photoId) {
             img.onerror = null;
             img.src = `https://placehold.co/800x600/151516/FF7A59?text=${encodeURIComponent(I18n.t(photo.tag))}`;
         };
-        img.src = photo.src;
+        img.src = siteHref(photo.src);
         img.alt = photo.title;
     }
 
@@ -164,120 +164,18 @@ function initScrollAnimations(root) {
     });
 }
 
-const VALID_ROUTES = [
-    '/',
-    '/zbiory-zadan/',
-    '/matematyka/',
-    '/fizyka/',
-    '/animacje-fizyka/',
-    '/mapa-wiedzy/',
-    '/opinie/',
-    '/o-mnie/',
-    '/kontakt/'
-];
-
-const ROUTE_METADATA = {
-    '/': {
-        pl: {
-            title: 'Korepetycje online z matematyki i fizyki | Kamil Kowalewski',
-            description: 'Indywidualne korepetycje online z matematyki i fizyki. Przygotowanie do matury rozszerzonej, olimpiad i studiów. Kamil Kowalewski, AGH Kraków.'
-        },
-        en: {
-            title: 'Online Maths & Physics Tutoring | Kamil Kowalewski',
-            description: 'One-to-one online maths and physics tutoring for school exams, Olympiads and university study. Learn with Kamil Kowalewski, AGH Krakow.'
-        }
-    },
-    '/zbiory-zadan/': {
-        pl: {
-            title: 'Zbiory zadań maturalnych z matematyki i fizyki | Kamil Kowalewski',
-            description: 'Autorskie zbiory zadań PDF z matematyki i fizyki rozszerzonej. Ćwicz zagadnienia maturalne, analizę i rozwiązywanie zadań krok po kroku.'
-        },
-        en: {
-            title: 'Maths & Physics Exam Problem Sets | Kamil Kowalewski',
-            description: 'Download original PDF problem sets for advanced mathematics and physics. Practise exam topics, calculus and step-by-step problem solving.'
-        }
-    },
-    '/matematyka/': {
-        pl: {
-            title: 'Matematyka rozszerzona – materiały i wzory | Kamil Kowalewski',
-            description: 'Materiały do matematyki rozszerzonej: teoria, wzory i przykłady z analizy, algebry, funkcji, geometrii oraz rachunku prawdopodobieństwa.'
-        },
-        en: {
-            title: 'Advanced Mathematics Resources | Kamil Kowalewski',
-            description: 'Study advanced mathematics with concise theory, formulas and examples in calculus, algebra, functions, geometry and probability.'
-        }
-    },
-    '/fizyka/': {
-        pl: {
-            title: 'Fizyka rozszerzona – materiały i wzory | Kamil Kowalewski',
-            description: 'Materiały do fizyki rozszerzonej z mechaniki, termodynamiki, elektryczności, magnetyzmu i fizyki atomowej. Teoria, wzory i przykłady.'
-        },
-        en: {
-            title: 'Advanced Physics Resources | Kamil Kowalewski',
-            description: 'Explore advanced physics resources in mechanics, thermodynamics, electricity, magnetism and atomic physics, with theory and worked examples.'
-        }
-    },
-    '/animacje-fizyka/': {
-        pl: {
-            title: 'Interaktywne animacje i symulacje fizyki | Kamil Kowalewski',
-            description: 'Poznaj fizykę przez interaktywne symulacje. Zmieniaj parametry i obserwuj ruch, drgania, fale, obwody oraz zjawiska elektromagnetyczne.'
-        },
-        en: {
-            title: 'Interactive Physics Simulations | Kamil Kowalewski',
-            description: 'Explore physics with interactive simulations. Change parameters and observe motion, oscillations, waves, circuits and electromagnetic effects.'
-        }
-    },
-    '/mapa-wiedzy/': {
-        pl: {
-            title: 'Mapa zagadnień z matematyki i fizyki | Kamil Kowalewski',
-            description: 'Interaktywna mapa działów i zagadnień z matematyki oraz fizyki rozszerzonej. Odkrywaj powiązania i planuj naukę.'
-        },
-        en: {
-            title: 'Mathematics & Physics Topic Map | Kamil Kowalewski',
-            description: 'An interactive map of advanced mathematics and physics sections. Explore topic relationships and plan your learning path.'
-        }
-    },
-    '/opinie/': {
-        pl: {
-            title: 'Opinie uczniów i rodziców | Kamil Kowalewski',
-            description: 'Sprawdź zweryfikowane opinie uczniów, maturzystów, studentów oraz rodziców po korepetycjach online z matematyki i fizyki.'
-        },
-        en: {
-            title: 'Student & Parent Reviews | Kamil Kowalewski',
-            description: 'Read verified reviews from high school students, university learners and parents after online mathematics and physics lessons.'
-        }
-    },
-    '/o-mnie/': {
-        pl: {
-            title: 'O mnie – korepetycje z matematyki i fizyki | Kamil Kowalewski',
-            description: 'Poznaj doświadczenie Kamila Kowalewskiego, studenta AGH i korepetytora matematyki oraz fizyki. Sprawdź opinie, galerię i podejście do nauki.'
-        },
-        en: {
-            title: 'About Kamil – Maths & Physics Tutor | Kamil Kowalewski',
-            description: 'Meet Kamil Kowalewski, an AGH student and mathematics and physics tutor. Read student reviews and learn about his teaching approach.'
-        }
-    },
-    '/kontakt/': {
-        pl: {
-            title: 'Kontakt i terminy korepetycji online | Kamil Kowalewski',
-            description: 'Skontaktuj się w sprawie korepetycji online z matematyki lub fizyki. Zapytaj o dostępne terminy, poziom zajęć i przygotowanie do matury.'
-        },
-        en: {
-            title: 'Contact & Online Tutoring Availability | Kamil Kowalewski',
-            description: 'Get in touch about online mathematics or physics tutoring. Ask about availability, lesson levels and exam preparation.'
-        }
-    }
-};
-
 let currentRoute = '/';
 let activeCanvasCleanup = null;
-let routeTransitionTimer = null;
+let requestedRoute = '/';
+let navigationId = 0;
+const routeRequests = new Map();
 
 function updateRouteMetadata(route) {
-    const metadata = ROUTE_METADATA[route] || ROUTE_METADATA['/'];
+    const metadata = ROUTES[route];
     const localized = metadata[I18n.language] || metadata.pl;
-    const canonical = document.querySelector('link[rel="canonical"]')?.href || window.location.href.split('#')[0];
+    const canonical = SITE_URL + route;
     document.title = localized.title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
     const values = [
         ['meta[name="description"]', localized.description],
         ['meta[property="og:title"]', localized.title],
@@ -295,14 +193,29 @@ function updateRouteMetadata(route) {
 }
 
 function normalizeRoute(rawPath) {
-    if (!rawPath) return '/';
-    let cleaned = String(rawPath).trim();
-    if (cleaned.startsWith('#')) cleaned = cleaned.slice(1);
-    const queryIdx = cleaned.indexOf('?');
-    if (queryIdx !== -1) cleaned = cleaned.slice(0, queryIdx);
-    if (!cleaned.startsWith('/')) cleaned = '/' + cleaned;
-    if (cleaned.length > 1 && !cleaned.endsWith('/')) cleaned += '/';
-    return VALID_ROUTES.includes(cleaned) ? cleaned : '/';
+    const path = String(rawPath || '/').split(/[?#]/)[0].replace(/index\.html$/, '');
+    const route = path.endsWith('/') ? path : `${path}/`;
+    return Object.hasOwn(ROUTES, route) ? route : '/';
+}
+
+function loadRouteContent(route) {
+    if (!routeRequests.has(route)) {
+        const url = siteHref(route);
+        const request = fetch(url)
+            .then((response) => {
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return response.text();
+            })
+            .then((html) => {
+                const content = new DOMParser().parseFromString(html, 'text/html').getElementById('app-root');
+                makeAbsolute(content.querySelectorAll('[href]'), 'href', url);
+                makeAbsolute(content.querySelectorAll('[src]'), 'src', url);
+                return content.innerHTML;
+            });
+        request.catch(() => routeRequests.delete(route));
+        routeRequests.set(route, request);
+    }
+    return routeRequests.get(route);
 }
 
 function triggerProgressBar() {
@@ -376,6 +289,30 @@ function updateActiveNavLinks(route) {
         } else {
             btn.className = 'quick-tab-btn px-2.5 py-1 rounded-lg font-mono text-xs glass-inset text-muted hover:text-ink hover:border-coral/40 transition-all cursor-pointer';
         }
+    });
+}
+
+function bindReviewFilters(root) {
+    const buttons = root.querySelectorAll('[data-review-filter]');
+    const cards = root.querySelectorAll('[data-review-card]');
+
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-review-filter');
+
+            buttons.forEach((button) => {
+                const active = button === btn;
+                button.setAttribute('aria-pressed', String(active));
+                button.className = active
+                    ? 'review-filter-btn px-4 py-2 rounded-xl text-xs font-mono transition-all cursor-pointer bg-coral text-obsidian font-semibold'
+                    : 'review-filter-btn px-4 py-2 rounded-xl text-xs font-mono transition-all cursor-pointer glass-inset text-muted hover:text-ink hover:border-coral/40';
+            });
+
+            cards.forEach((card) => {
+                const match = filter === 'all' || card.getAttribute('data-review-category') === filter;
+                card.classList.toggle('hidden', !match);
+            });
+        });
     });
 }
 
@@ -610,7 +547,7 @@ function initKnowledgeMap(root) {
         existingScript.addEventListener('load', tryMount, { once: true });
     } else {
         const script = document.createElement('script');
-        script.src = 'js/skill-tree.js';
+        script.src = siteHref('/js/skill-tree.js');
         script.onload = tryMount;
         script.onerror = () => console.error('[Mapa wiedzy] Nie udało się załadować pliku js/skill-tree.js.');
         document.body.appendChild(script);
@@ -622,43 +559,28 @@ function initKnowledgeMap(root) {
     };
 }
 
-function renderCurrentRoute() {
+function bindCurrentRoute() {
     const root = document.getElementById('app-root');
     if (!root) return;
 
     switch (currentRoute) {
         case '/zbiory-zadan/':
-            root.innerHTML = Pages.ProblemSetsPage();
             bindProblemSetsEvents(root);
             break;
         case '/matematyka/':
-            root.innerHTML = Pages.MathPage();
             activeCanvasCleanup = Labs.initIntegralCanvas();
             break;
         case '/fizyka/':
-            root.innerHTML = Pages.PhysicsPage();
             activeCanvasCleanup = Labs.initProjectileCanvas();
             break;
-        case '/animacje-fizyka/':
-            root.innerHTML = Pages.PhysicsAnimationsPage();
-            break;
         case '/mapa-wiedzy/':
-            root.innerHTML = Pages.KnowledgeMapPage();
             activeCanvasCleanup = initKnowledgeMap(root);
             break;
         case '/opinie/':
-            root.innerHTML = Pages.ReviewsPage();
-            break;
-        case '/o-mnie/':
-            root.innerHTML = Pages.AboutPage();
+            bindReviewFilters(root);
             break;
         case '/kontakt/':
-            root.innerHTML = Pages.ContactPage();
             bindContactEvents(root);
-            break;
-        case '/':
-        default:
-            root.innerHTML = Pages.HomePage();
             break;
     }
 
@@ -689,55 +611,50 @@ function renderCurrentRoute() {
     });
 }
 
-function navigateTo(targetRoute, updateHash = true) {
-    const normalized = normalizeRoute(targetRoute);
+function showRoute(route, content) {
+    if (typeof activeCanvasCleanup === 'function') {
+        activeCanvasCleanup();
+        activeCanvasCleanup = null;
+    }
+    currentRoute = route;
+    document.getElementById('app-root').innerHTML = content;
+    bindCurrentRoute();
+    updateActiveNavLinks(route);
+}
+
+function playExitAnimation() {
+    const view = document.getElementById('app-root').firstElementChild;
+    if (view) {
+        view.classList.remove('view-enter');
+        view.classList.add('view-exit');
+    }
+    return new Promise((resolve) => setTimeout(resolve, 170));
+}
+
+function navigateTo(targetRoute, updateUrl = true) {
+    const route = normalizeRoute(targetRoute);
+    const isNewRoute = route !== currentRoute;
+    const id = ++navigationId;
+    requestedRoute = route;
+
     closeMobileMenu();
     triggerProgressBar();
-    updateActiveNavLinks(normalized);
+    updateActiveNavLinks(route);
 
-    if (updateHash) {
-        const nextHash = '#' + normalized;
-        if (window.location.hash !== nextHash) {
-            try {
-                window.history.pushState(null, '', nextHash);
-            } catch (_) {
-                window.location.hash = nextHash;
-            }
-        }
+    if (updateUrl && currentPath() !== route) {
+        window.history.pushState(null, '', siteHref(route));
     }
 
-    const root = document.getElementById('app-root');
-    if (!root) return;
-
-    if (routeTransitionTimer) {
-        clearTimeout(routeTransitionTimer);
-        routeTransitionTimer = null;
-    }
-
-    const performRender = () => {
-        if (typeof activeCanvasCleanup === 'function') {
-            activeCanvasCleanup();
-            activeCanvasCleanup = null;
+    Promise.all([loadRouteContent(route), isNewRoute ? playExitAnimation() : null]).then(
+        ([content]) => {
+            if (id !== navigationId) return;
+            showRoute(route, content);
+            if (isNewRoute || updateUrl) window.scrollTo({ top: 0, behavior: 'smooth' });
+        },
+        () => {
+            if (id === navigationId) window.location.assign(siteHref(route));
         }
-        currentRoute = normalized;
-        renderCurrentRoute();
-        updateActiveNavLinks(normalized);
-    };
-
-    if (root.innerHTML.trim() !== '' && normalized !== currentRoute) {
-        const currentWrapper = root.firstElementChild;
-        if (currentWrapper) {
-            currentWrapper.classList.remove('view-enter');
-            currentWrapper.classList.add('view-exit');
-        }
-        routeTransitionTimer = setTimeout(() => {
-            performRender();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }, 170);
-    } else {
-        performRender();
-        if (updateHash) window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    );
 }
 
 function closeMobileMenu() {
@@ -783,10 +700,18 @@ window.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('click', (e) => {
         const routeTrigger = e.target.closest('[data-route]');
-        if (routeTrigger) {
+        const opensNewTab = e.ctrlKey || e.metaKey || e.shiftKey;
+        if (routeTrigger && !opensNewTab) {
             e.preventDefault();
-            navigateTo(routeTrigger.getAttribute('data-route'), true);
+            navigateTo(routeTrigger.getAttribute('data-route'));
         }
+    });
+
+    ['pointerover', 'touchstart', 'focusin'].forEach((eventName) => {
+        document.addEventListener(eventName, (e) => {
+            const route = e.target.closest?.('[data-route]')?.getAttribute('data-route');
+            if (route) loadRouteContent(normalizeRoute(route)).catch(() => {});
+        }, { passive: true });
     });
 
     const bgBtn = document.getElementById('bg-intensity-btn');
@@ -864,17 +789,17 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    const syncFromLocation = () => {
-        const nextRoute = window.location.hash
-            ? normalizeRoute(window.location.hash)
-            : normalizeRoute(window.location.pathname);
-        if (nextRoute !== currentRoute) {
-            navigateTo(nextRoute, false);
-        }
-    };
+    window.addEventListener('popstate', () => {
+        const route = normalizeRoute(currentPath());
+        if (route !== requestedRoute) navigateTo(route, false);
+    });
 
-    window.addEventListener('hashchange', syncFromLocation);
-    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', () => {
+        if (!window.location.hash.startsWith('#/')) return;
+        const route = normalizeRoute(window.location.hash.slice(1));
+        window.history.replaceState(null, '', siteHref(route));
+        navigateTo(route, false);
+    });
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
@@ -884,9 +809,10 @@ window.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    const initialPath = window.location.hash
-        ? normalizeRoute(window.location.hash)
-        : normalizeRoute(window.location.pathname);
-
-    navigateTo(initialPath, false);
+    makeAbsolute(document.querySelectorAll('a[href], link[rel*="icon"]'), 'href', window.location.href);
+    currentRoute = normalizeRoute(currentPath());
+    requestedRoute = currentRoute;
+    triggerProgressBar();
+    updateActiveNavLinks(currentRoute);
+    bindCurrentRoute();
 });

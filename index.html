@@ -3,111 +3,53 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/jpeg" sizes="48x48" href="/logo_black_noname.jpg" />
-    <link rel="icon" type="image/jpeg" sizes="192x192" href="/logo_black_noname.jpg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/logo_black_noname.jpg" />
+    <script>
+        if (/^#\/[a-z-]+\/?$/.test(location.hash)) location.replace(location.hash.slice(2).replace(/\/?$/, '/'));
+    </script>
+    <title>Korepetycje z matematyki i fizyki online | Kamil Kowalewski</title>
+    <meta name="description" content="Korepetycje online z matematyki i fizyki: matura podstawowa i rozszerzona, egzamin ósmoklasisty, studia, olimpiady. Kamil Kowalewski, AGH Kraków." />
     <link rel="canonical" href="https://korepetycje-kowalewski.pl/" />
-    <title>Kamil Kowalewski - Korepetycje z Matematyki i Fizyki | AGH</title>
     <meta name="author" content="Kamil Karol Kowalewski" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
-    <meta name="description" content="Korepetycje online z matematyki i fizyki bez stresu - od szkoły podstawowej i matury rozszerzonej po analizę matematyczną na studiach i olimpiady. Kamil Karol Kowalewski (Informatyka Stosowana WFiIS AGH)." />
     <meta name="theme-color" content="#0C0C0D" />
+    <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:locale:alternate" content="en_GB" />
     <meta property="og:site_name" content="Kamil Kowalewski - Korepetycje" />
-    <meta property="og:title" content="Kamil Kowalewski - Korepetycje z Matematyki i Fizyki | AGH" />
-    <meta property="og:description" content="Korepetycje online z matematyki i fizyki bez stresu - od szkoły podstawowej i matury rozszerzonej po analizę matematyczną na studiach i olimpiady. Kamil Karol Kowalewski (Informatyka Stosowana WFiIS AGH)." />
+    <meta property="og:title" content="Korepetycje z matematyki i fizyki online | Kamil Kowalewski" />
+    <meta property="og:description" content="Korepetycje online z matematyki i fizyki: matura podstawowa i rozszerzona, egzamin ósmoklasisty, studia, olimpiady. Kamil Kowalewski, AGH Kraków." />
     <meta property="og:url" content="https://korepetycje-kowalewski.pl/" />
-    <meta property="og:image" content="https://korepetycje-kowalewski.pl/logo_black_noname.jpg" />
+    <meta property="og:image" content="https://korepetycje-kowalewski.pl/img/logo-kamil-kowalewski-korepetycje.jpg" />
     <meta property="og:image:alt" content="Logo Kamila Kowalewskiego" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Kamil Kowalewski - Korepetycje z Matematyki i Fizyki | AGH" />
-    <meta name="twitter:description" content="Korepetycje online z matematyki i fizyki bez stresu - od szkoły podstawowej i matury rozszerzonej po analizę matematyczną na studiach i olimpiady. Kamil Karol Kowalewski (Informatyka Stosowana WFiIS AGH)." />
-    <meta name="twitter:image" content="https://korepetycje-kowalewski.pl/logo_black_noname.jpg" />
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@graph": [
-                {
-                    "@type": "WebSite",
-                    "@id": "https://korepetycje-kowalewski.pl/#website",
-                    "url": "https://korepetycje-kowalewski.pl/",
-                    "name": "Korepetycje z matematyki i fizyki - Kamil Kowalewski",
-                    "inLanguage": ["pl-PL", "en-GB"],
-                    "publisher": { "@id": "https://korepetycje-kowalewski.pl/#person" }
-                },
-                {
-                    "@type": "Person",
-                    "@id": "https://korepetycje-kowalewski.pl/#person",
-                    "name": "Kamil Karol Kowalewski",
-                    "url": "https://korepetycje-kowalewski.pl/",
-                    "jobTitle": "Korepetytor matematyki i fizyki",
-                    "affiliation": {
-                        "@type": "CollegeOrUniversity",
-                        "name": "Akademia Górniczo-Hutnicza w Krakowie"
-                    },
-                    "knowsAbout": [
-                        "Matematyka rozszerzona",
-                        "Fizyka rozszerzona",
-                        "Analiza matematyczna",
-                        "Mechanika"
-                    ],
-                    "makesOffer": {
-                        "@type": "Offer",
-                        "itemOffered": {
-                            "@type": "Service",
-                            "name": "Indywidualne korepetycje online z matematyki i fizyki",
-                            "serviceType": "Korepetycje online",
-                            "availableChannel": {
-                                "@type": "ServiceChannel",
-                                "serviceUrl": "https://korepetycje-kowalewski.pl/#/kontakt/"
-                            }
-                        }
-                    }
-                }
-            ]
-        }
-    </script>
+    <meta name="twitter:title" content="Korepetycje z matematyki i fizyki online | Kamil Kowalewski" />
+    <meta name="twitter:description" content="Korepetycje online z matematyki i fizyki: matura podstawowa i rozszerzona, egzamin ósmoklasisty, studia, olimpiady. Kamil Kowalewski, AGH Kraków." />
+    <meta name="twitter:image" content="https://korepetycje-kowalewski.pl/img/logo-kamil-kowalewski-korepetycje.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://korepetycje-kowalewski.pl/#website","url":"https://korepetycje-kowalewski.pl/","name":"Korepetycje z matematyki i fizyki - Kamil Kowalewski","inLanguage":"pl-PL","publisher":{"@id":"https://korepetycje-kowalewski.pl/#person"}},{"@type":"Person","@id":"https://korepetycje-kowalewski.pl/#person","name":"Kamil Karol Kowalewski","alternateName":"Kamil Kowalewski","url":"https://korepetycje-kowalewski.pl/o-mnie/","image":"https://korepetycje-kowalewski.pl/img/kamil-kowalewski-korepetytor.jpg","jobTitle":"Korepetytor matematyki i fizyki","affiliation":{"@type":"CollegeOrUniversity","name":"Akademia Górniczo-Hutnicza w Krakowie"},"knowsAbout":["Matematyka rozszerzona","Fizyka rozszerzona","Analiza matematyczna","Mechanika"]},{"@type":"WebPage","@id":"https://korepetycje-kowalewski.pl/#webpage","url":"https://korepetycje-kowalewski.pl/","name":"Korepetycje z matematyki i fizyki online | Kamil Kowalewski","description":"Korepetycje online z matematyki i fizyki: matura podstawowa i rozszerzona, egzamin ósmoklasisty, studia, olimpiady. Kamil Kowalewski, AGH Kraków.","inLanguage":"pl-PL","isPartOf":{"@id":"https://korepetycje-kowalewski.pl/#website"}},{"@type":"Service","@id":"https://korepetycje-kowalewski.pl/#korepetycje","name":"Indywidualne korepetycje online z matematyki i fizyki","serviceType":"Korepetycje online","provider":{"@id":"https://korepetycje-kowalewski.pl/#person"},"areaServed":{"@type":"Country","name":"Polska"},"availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://korepetycje-kowalewski.pl/kontakt/"},"offers":{"@type":"Offer","url":"https://korepetycje-kowalewski.pl/kontakt/","priceSpecification":{"@type":"UnitPriceSpecification","price":"100","priceCurrency":"PLN","referenceQuantity":{"@type":"QuantitativeValue","value":"60","unitCode":"MIN"}}}}]}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <link rel="stylesheet" href="css/styles.css?v=d7b39724" />
+    <link rel="stylesheet" href="css/tailwind.css?v=241e52eb" />
+    <noscript><style>.reveal-item, .stagger-item, .view-enter { opacity: 1 !important; transform: none !important; }</style></noscript>
+
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        obsidian: '#0C0C0D',
-                        surface: '#151516',
-                        surfaceHover: '#1B1B1D',
-                        ink: '#EDEDED',
-                        muted: '#8E8E93',
-                        coral: '#FF7A59',
-                        coralHover: '#FF8D70'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace']
-                    },
-                    boxShadow: {
-                        'coral-glow': '0 0 34px -6px rgba(255, 122, 89, 0.28)',
-                        'card-elevated': '0 16px 42px -15px rgba(0, 0, 0, 0.72)'
-                    }
-                }
-            }
-        };
-    </script>
-
-    <link rel="stylesheet" href="css/styles.css?v=5" />
+    <script defer src="js/paths.js?v=4febf26c"></script>
+    <script defer src="js/data.js?v=bc669594"></script>
+    <script defer src="js/i18n.js?v=a28a5ef0"></script>
+    <script defer src="js/routes.js?v=6dbccd91"></script>
+    <script defer src="js/pdf-engine.js?v=54513176"></script>
+    <script defer src="js/labs.js?v=a031a90a"></script>
+    <script defer src="js/physics-animations.js?v=452c5e6f"></script>
+    <script defer src="js/knowledge-map-data.js?v=60a9882a"></script>
+    <script defer src="js/skill-tree.js?v=5c8bce5a"></script>
+    <script defer src="js/app.js?v=d0928a10"></script>
 </head>
 <body class="bg-obsidian text-ink min-h-screen flex flex-col selection:bg-coral selection:text-obsidian relative">
 
@@ -121,9 +63,9 @@
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div class="site-header-row flex items-center justify-between h-16 sm:h-[72px] gap-3">
 
-            <a href="#/" data-route="/" class="site-brand group flex items-center gap-3 focus:outline-none shrink-0 whitespace-nowrap">
+            <a href="./" data-route="/" class="site-brand group flex items-center gap-3 focus:outline-none shrink-0 whitespace-nowrap">
                 <div class="w-9 h-9 rounded-xl bg-surface/60 backdrop-blur-md border border-white/10 group-hover:border-coral/60 flex items-center justify-center transition-all duration-300 shadow-sm shrink-0">
-                    <img src="logo_black_noname.jpg" alt="" class="w-full h-full rounded-xl object-cover" />
+                    <img src="img/logo.jpg" alt="" class="w-full h-full rounded-xl object-cover" />
                 </div>
                 <div class="flex flex-col">
                     <span class="font-display font-bold text-sm sm:text-base tracking-tight text-ink group-hover:text-white transition-colors">
@@ -137,31 +79,31 @@
 
             <nav id="desktop-nav" class="relative hidden xl:flex items-center gap-0.5 2xl:gap-1 min-w-0" aria-label="Główna nawigacja">
                 <div id="nav-active-pill" class="opacity-0"></div>
-                <a href="#/" data-route="/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                <a href="./" data-route="/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
                     Start
                 </a>
-                <a href="#/zbiory-zadan/" data-route="/zbiory-zadan/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                <a href="zbiory-zadan/" data-route="/zbiory-zadan/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
                     Zbiory zadań
                 </a>
-                <a href="#/matematyka/" data-route="/matematyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                <a href="matematyka/" data-route="/matematyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
                     Matematyka
                 </a>
-                <a href="#/fizyka/" data-route="/fizyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                <a href="fizyka/" data-route="/fizyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
                     Fizyka
                 </a>
-                <a href="#/animacje-fizyka/" data-route="/animacje-fizyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                <a href="animacje-fizyka/" data-route="/animacje-fizyka/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
                     Animacje fizyki
                 </a>
-                <a href="#/mapa-wiedzy/" data-route="/mapa-wiedzy/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                <a href="mapa-wiedzy/" data-route="/mapa-wiedzy/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
                     Mapa wiedzy
                 </a>
-                <a href="#/opinie/" data-route="/opinie/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                <a href="opinie/" data-route="/opinie/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
                     Opinie
                 </a>
-                <a href="#/o-mnie/" data-route="/o-mnie/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                <a href="o-mnie/" data-route="/o-mnie/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
                     O mnie
                 </a>
-                <a href="#/kontakt/" data-route="/kontakt/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
+                <a href="kontakt/" data-route="/kontakt/" class="nav-link relative z-10 px-2 2xl:px-2.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200">
                     Kontakt
                 </a>
             </nav>
@@ -178,7 +120,7 @@
                     <button type="button" data-language="en" aria-label="Ustaw język angielski" title="English" class="px-1.5 sm:px-2 py-1 rounded-lg text-muted whitespace-nowrap transition-colors cursor-pointer">ENG</button>
                 </div>
 
-                <a href="#/kontakt/" data-route="/kontakt/" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all duration-200 shadow-coral-glow active:scale-[0.98]">
+                <a href="kontakt/" data-route="/kontakt/" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all duration-200 shadow-coral-glow active:scale-[0.98]">
                     <span>Umów lekcję</span>
                     <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
@@ -199,16 +141,16 @@
 
     <div id="mobile-menu" class="hidden xl:hidden border-t border-white/[0.08] bg-[#0C0C0D]/95 backdrop-blur-xl">
         <div class="px-4 pt-3 pb-5 space-y-1.5">
-            <a href="#/" data-route="/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Strona główna</a>
-            <a href="#/zbiory-zadan/" data-route="/zbiory-zadan/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Zbiory zadań (PDF)</a>
-            <a href="#/matematyka/" data-route="/matematyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Materiały z matematyki</a>
-            <a href="#/fizyka/" data-route="/fizyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Materiały z fizyki</a>
-            <a href="#/animacje-fizyka/" data-route="/animacje-fizyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Animacje fizyki</a>
-            <a href="#/mapa-wiedzy/" data-route="/mapa-wiedzy/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Mapa wiedzy</a>
-            <a href="#/opinie/" data-route="/opinie/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Opinie</a>
-            <a href="#/o-mnie/" data-route="/o-mnie/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">O mnie</a>
+            <a href="./" data-route="/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Strona główna</a>
+            <a href="zbiory-zadan/" data-route="/zbiory-zadan/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Zbiory zadań (PDF)</a>
+            <a href="matematyka/" data-route="/matematyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Materiały z matematyki</a>
+            <a href="fizyka/" data-route="/fizyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Materiały z fizyki</a>
+            <a href="animacje-fizyka/" data-route="/animacje-fizyka/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Animacje fizyki</a>
+            <a href="mapa-wiedzy/" data-route="/mapa-wiedzy/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Mapa wiedzy</a>
+            <a href="opinie/" data-route="/opinie/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">Opinie</a>
+            <a href="o-mnie/" data-route="/o-mnie/" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium">O mnie</a>
             <div class="pt-2">
-                <a href="#/kontakt/" data-route="/kontakt/" class="block w-full text-center px-4 py-3.5 rounded-xl bg-coral text-obsidian font-semibold text-base">
+                <a href="kontakt/" data-route="/kontakt/" class="block w-full text-center px-4 py-3.5 rounded-xl bg-coral text-obsidian font-semibold text-base">
                     Kontakt i terminy →
                 </a>
             </div>
@@ -216,7 +158,324 @@
     </div>
 </header>
 
-<main id="app-root" class="relative z-10 flex-grow"></main>
+<main id="app-root" class="relative z-10 flex-grow">
+      <div class="view-enter max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16 sm:space-y-24">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6 stagger-item" style="animation-delay: 40ms;">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-inset border border-coral/35 text-xs font-mono text-coral">
+              <span class="w-2 h-2 rounded-full bg-coral animate-ping"></span>
+              <span>KOREPETYCJE ONLINE • MATEMATYKA & FIZYKA</span>
+            </div>
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-tight text-ink">
+              Matematyka i fizyka <span class="text-coral">bez stresu</span> – od podstaw po olimpiady.
+            </h1>
+
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+              Cześć, nazywam się <strong class="text-ink font-semibold">Kamil Karol Kowalewski</strong>. Studiuję <strong class="text-ink font-medium">Informatykę Stosowaną na WFiIS AGH</strong> w Krakowie, działam w sekcji olimpijskiej SKM i od 4 lat pomagam uczniom oraz studentom zrozumieć nauki ścisłe na głębokim, intuicyjnym poziomie.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <a href="kontakt/" data-route="/kontakt/" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-sm sm:text-base transition-all shadow-coral-glow active:scale-[0.98]">
+                <span>Umów lekcję próbną</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <a href="zbiory-zadan/" data-route="/zbiory-zadan/" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl card-surface text-ink font-medium text-sm sm:text-base hover:text-coral transition-all">
+                <span>Darmowe zbiory zadań (PDF)</span>
+              </a>
+            </div>
+
+
+              <div class="space-y-2.5">
+
+                  <div class="card-surface rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 border-white/10">
+                    <div class="space-y-0.5 min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-coral">Nowy zbiór LaTeX</span>
+                        <span class="text-[11px] font-mono text-muted">• 100 <span>zadań</span></span>
+                      </div>
+                      <div class="font-display font-bold text-sm sm:text-base text-ink truncate">Zbiór zadań: Całki powierzchniowe</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button type="button" data-preview-latex="zbior-calek-powierzchniowe" class="px-3 py-2 rounded-xl glass-inset hover:border-coral/45 text-xs font-mono text-ink transition-all cursor-pointer">
+                        Podgląd
+                      </button>
+                      <button type="button" data-download-pdf="zbior-calek-powierzchniowe" class="px-3.5 py-2 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-xs transition-all cursor-pointer">
+                        Pobierz PDF
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="card-surface rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 border-white/10">
+                    <div class="space-y-0.5 min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-coral">Nowy zbiór LaTeX</span>
+                        <span class="text-[11px] font-mono text-muted">• 100 <span>zadań</span></span>
+                      </div>
+                      <div class="font-display font-bold text-sm sm:text-base text-ink truncate">Zbiór zadań: Całkowanie przez podstawianie i części</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button type="button" data-preview-latex="zbior-calek-podstawienie" class="px-3 py-2 rounded-xl glass-inset hover:border-coral/45 text-xs font-mono text-ink transition-all cursor-pointer">
+                        Podgląd
+                      </button>
+                      <button type="button" data-download-pdf="zbior-calek-podstawienie" class="px-3.5 py-2 rounded-xl bg-coral hover:bg-coralHover text-obsidian font-semibold text-xs transition-all cursor-pointer">
+                        Pobierz PDF
+                      </button>
+                    </div>
+                  </div>
+
+              </div>
+
+          </div>
+
+          <div class="lg:col-span-5 stagger-item" style="animation-delay: 140ms;">
+            <div class="card-surface rounded-3xl p-4 sm:p-5 space-y-4 relative overflow-hidden">
+              <div data-lightbox-photo="photo-me" class="group relative rounded-2xl overflow-hidden aspect-[4/4] bg-[#0F0F10] cursor-pointer border border-white/10">
+                <img
+                  src="img/kamil-kowalewski-korepetytor.jpg"
+                  fetchpriority="high"
+                  alt="Kamil Karol Kowalewski – korepetytor matematyki i fizyki"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x600/151516/FF7A59?text=Kamil+Kowalewski';"
+                  class="w-full h-full object-cover object-center photo-card-img"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0D] via-[#0C0C0D]/20 to-transparent opacity-85"></div>
+                <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between gap-2">
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-coral text-obsidian font-mono font-semibold text-[11px]">
+                      2× Laureat • 4× Finalista
+                    </span>
+                    <p class="font-display font-bold text-base text-ink mt-1.5">Kamil Karol Kowalewski</p>
+                    <p class="text-xs font-mono text-muted">WFiIS AGH Kraków • Sekcja Olimpijska SKM</p>
+                  </div>
+                  <span class="px-2.5 py-1.5 rounded-lg glass-inset text-[11px] font-mono text-ink/90 group-hover:border-coral/50 transition-colors">
+                    Powiększ ↗
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-3 rounded-xl glass-inset">
+                  <div class="font-display font-bold text-lg sm:text-xl text-coral">
+                    <span class="counter-number" data-target="4" data-suffix=" lata">4 lata</span>
+                  </div>
+                  <div class="text-[11px] font-mono text-muted mt-0.5">doświadczenia</div>
+                </div>
+                <div class="p-3 rounded-xl glass-inset">
+                  <div class="font-display font-bold text-lg sm:text-xl text-ink">
+                    <span class="counter-number" data-target="100" data-suffix="+">100+</span>
+                  </div>
+                  <div class="text-[11px] font-mono text-muted mt-0.5">uczniów</div>
+                </div>
+                <div class="p-3 rounded-xl glass-inset">
+                  <div class="font-display font-bold text-lg sm:text-xl text-coral">100%</div>
+                  <div class="text-[11px] font-mono text-muted mt-0.5">zajęcia online</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="reveal-item space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-wider text-coral">Skuteczność potwierdzona wynikami</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Mediana wyników moich podopiecznych</h2>
+            </div>
+            <span class="text-xs font-mono text-muted">Dane z egzaminów CKE (E8 & Matura)</span>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="card-surface rounded-2xl p-5 space-y-1.5">
+              <span class="text-xs font-mono text-muted">Egzamin ósmoklasisty</span>
+              <div class="font-display font-extrabold text-3xl sm:text-4xl text-coral">
+                <span class="counter-number" data-target="95" data-suffix="%">95%</span>
+              </div>
+              <p class="text-xs text-muted">Matematyka (mediana)</p>
+            </div>
+            <div class="card-surface rounded-2xl p-5 space-y-1.5">
+              <span class="text-xs font-mono text-muted">Matura Podstawowa</span>
+              <div class="font-display font-extrabold text-3xl sm:text-4xl text-ink">
+                <span class="counter-number" data-target="90" data-suffix="%">90%</span>
+              </div>
+              <p class="text-xs text-muted">Matematyka (mediana)</p>
+            </div>
+            <div class="card-surface rounded-2xl p-5 space-y-1.5">
+              <span class="text-xs font-mono text-muted">Matura Rozszerzona</span>
+              <div class="font-display font-extrabold text-3xl sm:text-4xl text-coral">
+                <span class="counter-number" data-target="87" data-suffix="%">87%</span>
+              </div>
+              <p class="text-xs text-muted">Fizyka (mediana)</p>
+            </div>
+            <div class="card-surface rounded-2xl p-5 space-y-1.5">
+              <span class="text-xs font-mono text-muted">Matura Rozszerzona</span>
+              <div class="font-display font-extrabold text-3xl sm:text-4xl text-ink">
+                <span class="counter-number" data-target="85" data-suffix="%">85%</span>
+              </div>
+              <p class="text-xs text-muted">Matematyka (mediana)</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="reveal-item space-y-6">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-coral">Nawigacja po serwisie</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Skróty do wszystkich sekcji</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <a href="zbiory-zadan/" data-route="/zbiory-zadan/" class="card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between gap-5 group  ">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-xs text-coral">/zbiory-zadan/</span>
+            <span class="text-muted group-hover:text-coral group-hover:translate-x-1 transition-all">→</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-ink">Zbiory zadań (PDF)</h3>
+          <p class="text-sm text-muted leading-relaxed">Autorskie zestawy zadań składane w systemie LaTeX z analizy matematycznej (całki powierzchniowe, krzywoliniowe, podstawianie, granice) oraz matury PR i linki do arkusze.pl.</p>
+        </div>
+        <span class="text-xs font-mono text-coral">18 zbiorów gotowych do pobrania • PDF</span>
+      </a>
+
+
+      <a href="matematyka/" data-route="/matematyka/" class="card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between gap-5 group  ">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-xs text-coral">/matematyka/</span>
+            <span class="text-muted group-hover:text-coral group-hover:translate-x-1 transition-all">→</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-ink">Materiały z matematyki</h3>
+          <p class="text-sm text-muted leading-relaxed">Interaktywne laboratorium całki oznaczonej i sum Riemanna oraz kompendium wzorów od E8 po analizę na studiach.</p>
+        </div>
+        <span class="text-xs font-mono text-coral">Symulacja całki + wzory KaTeX</span>
+      </a>
+
+
+      <a href="fizyka/" data-route="/fizyka/" class="card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between gap-5 group  ">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-xs text-coral">/fizyka/</span>
+            <span class="text-muted group-hover:text-coral group-hover:translate-x-1 transition-all">→</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-ink">Materiały z fizyki</h3>
+          <p class="text-sm text-muted leading-relaxed">Symulator rzutu ukośnego z wektorami prędkości dla Ziemi, Księżyca i Marsa oraz najważniejsze prawa fizyki.</p>
+        </div>
+        <span class="text-xs font-mono text-coral">Symulator balistyczny + kompendium</span>
+      </a>
+
+
+      <a href="opinie/" data-route="/opinie/" class="card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between gap-5 group  ">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-xs text-coral">/opinie/</span>
+            <span class="text-muted group-hover:text-coral group-hover:translate-x-1 transition-all">→</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-ink">Opinie uczniów i rodziców</h3>
+          <p class="text-sm text-muted leading-relaxed">Zweryfikowane wrażenia maturzystów, uczniów szkoły podstawowej, studentów oraz rodziców po wspólnych zajęciach online.</p>
+        </div>
+        <span class="text-xs font-mono text-coral">Średnia 5.0 / 5 • Wyniki i relacje</span>
+      </a>
+
+
+      <a href="o-mnie/" data-route="/o-mnie/" class="card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between gap-5 group  ">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg glass-inset font-mono text-xs text-coral">/o-mnie/</span>
+            <span class="text-muted group-hover:text-coral group-hover:translate-x-1 transition-all">→</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-ink">O mnie i doświadczenie</h3>
+          <p class="text-sm text-muted leading-relaxed">Moja droga od VIII LO w Katowicach i olimpiad przedmiotowych po Informatykę Stosowaną na AGH, galeria i oś czasu.</p>
+        </div>
+        <span class="text-xs font-mono text-coral">Biografia • Galeria • Oś czasu</span>
+      </a>
+
+
+      <a href="kontakt/" data-route="/kontakt/" class="card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between gap-5 group  border-coral/35">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-coral/15 border border-coral/35 font-mono text-xs text-coral">/kontakt/ • Cennik i rezerwacja</span>
+            <span class="text-coral group-hover:translate-x-1 transition-all">→</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-ink">Kontakt, cennik (100 zł / 60 min) i wolne terminy</h3>
+          <p class="text-sm text-muted leading-relaxed">Wyślij wiadomość bezpośrednio na mój e-mail kowalewski.kamil.korepetycje@gmail.com, sprawdź zasady współpracy online i zarezerwuj termin.</p>
+        </div>
+        <span class="text-xs font-mono text-coral">Formularz bezpośredni + szybki kontakt telefoniczny</span>
+      </a>
+
+          </div>
+        </section>
+
+        <section class="reveal-item">
+
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-coral">Zweryfikowane wrażenia • Średnia 4.9 / 5</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">Opinie uczniów i rodziców</h2>
+          </div>
+          <a href="opinie/" data-route="/opinie/" class="inline-flex items-center gap-2 text-xs font-mono text-coral hover:text-coralHover transition-colors">
+            <span>Zobacz wszystkie opinie (15)</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+      <article data-review-card data-review-category="matura" class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4 border border-white/10">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-0.5 text-sm" aria-label="Ocena 5 na 5"><span class="text-coral">★★★★★</span></span>
+          </div>
+          <p class="text-sm text-ink/90 leading-relaxed">„Zajęcia były merytoryczne, dobrze zorganizowane i bardzo pomocne w przygotowaniu do matury z fizyki. Dzięki nim znacznie lepiej zrozumiałem materiał i czułem się pewniej na egzaminie. Polecam.”</p>
+        </div>
+
+        <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2">
+          <div class="font-display font-bold text-sm text-ink">Mateusz P.</div>
+          <time datetime="2026-06-18" class="text-[11px] font-mono text-muted shrink-0">
+            18 czerwca 2026
+          </time>
+        </div>
+      </article>
+
+      <article data-review-card data-review-category="matura" class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4 border border-white/10">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-0.5 text-sm" aria-label="Ocena 4 na 5"><span class="text-coral">★★★★</span><span class="text-muted/40">★</span></span>
+          </div>
+          <p class="text-sm text-ink/90 leading-relaxed">„Zdecydowanie polecam korepetycje z Panem Kamilem. To naprawdę dobry nauczyciel który łączy w sobie pasję do fizyki i matematyki z ogromną wiedzą i otwartością na naukowe dygresje co było widać w trakcie zajęć. Wspólnie udało nam się przejść od podstaw fizyki do poziomu matury rozszerzonej w zaledwie 1 rok szkolny co uważam za duży sukces i najlepszy dowód na skuteczność jego metod. Warto podkreślić, że ma bardzo otwarty umysł i chętnie angażuje się w głębsze, naukowe dygresje wykraczające poza podręcznik. To świetna cecha, jeśli szuka się kogoś, kto naprawdę czuje fizykę i o niej chętnie dyskutuje choć wymaga to od ucznia pilnowania tempa lekcji, jeśli zależy nam na przerobieniu konkretnej partii materiału w danym czasie.”</p>
+        </div>
+
+        <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2">
+          <div class="font-display font-bold text-sm text-ink">Konrad W.</div>
+          <time datetime="2026-06-12" class="text-[11px] font-mono text-muted shrink-0">
+            12 czerwca 2026
+          </time>
+        </div>
+      </article>
+
+      <article data-review-card data-review-category="matura" class="card-surface rounded-2xl p-6 flex flex-col justify-between gap-4 border border-white/10">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-0.5 text-sm" aria-label="Ocena 5 na 5"><span class="text-coral">★★★★★</span></span>
+          </div>
+          <p class="text-sm text-ink/90 leading-relaxed">„Bardzo polecam. Jego sposób nauczania pomógł mi dobrze przygotować się do matury z fizyki i zdać ją z pozytywnym dla mnie wynikiem. Lekcje były merytoryczne omawialiśmy zarówno teorię, jak i zadania maturalne, które były tłumaczone jasno, zrozumiale i od podstaw. Zajęcia odbywały się w miłej i pozytywnej atmosferze, co sprzyjało nauce.”</p>
+        </div>
+
+        <div class="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2">
+          <div class="font-display font-bold text-sm text-ink">Bartek K.</div>
+          <time datetime="2026-06-09" class="text-[11px] font-mono text-muted shrink-0">
+            9 czerwca 2026
+          </time>
+        </div>
+      </article>
+
+        </div>
+      </div>
+
+        </section>
+      </div>
+    </main>
 
 <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
 
@@ -267,7 +526,7 @@
             </button>
         </div>
         <div class="bg-[#09090A] flex items-center justify-center max-h-[70vh] overflow-hidden">
-            <img id="lightbox-img" src="" alt="" class="max-h-[70vh] w-auto object-contain" />
+            <img id="lightbox-img" alt="" class="max-h-[70vh] w-auto object-contain" />
         </div>
         <div class="px-5 py-4 bg-[#111112]/85 border-t border-white/[0.08]">
             <h3 id="lightbox-title" class="font-display font-bold text-base sm:text-lg text-ink"></h3>
@@ -283,7 +542,7 @@
             <div class="md:col-span-5 space-y-4">
                 <div class="flex items-center gap-3">
                     <div class="w-8 h-8 rounded-lg glass-inset flex items-center justify-center overflow-hidden">
-                        <img src="logo_black_noname.jpg" alt="" class="w-full h-full object-cover" />
+                        <img src="img/logo.jpg" alt="" class="w-full h-full object-cover" />
                     </div>
                     <span class="font-display font-bold text-lg text-ink">Kamil Karol Kowalewski</span>
                 </div>
@@ -299,15 +558,15 @@
             <div class="md:col-span-4 space-y-3">
                 <h4 class="text-xs font-mono uppercase tracking-wider text-muted">Mapa strony</h4>
                 <ul class="grid grid-cols-2 gap-2.5 text-sm">
-                    <li><a href="#/" data-route="/" class="text-ink/80 hover:text-coral transition-colors">/ Strona główna</a></li>
-                    <li><a href="#/zbiory-zadan/" data-route="/zbiory-zadan/" class="text-ink/80 hover:text-coral transition-colors">/ Zbiory zadań</a></li>
-                    <li><a href="#/matematyka/" data-route="/matematyka/" class="text-ink/80 hover:text-coral transition-colors">/ Matematyka</a></li>
-                    <li><a href="#/fizyka/" data-route="/fizyka/" class="text-ink/80 hover:text-coral transition-colors">/ Fizyka</a></li>
-                    <li><a href="#/animacje-fizyka/" data-route="/animacje-fizyka/" class="text-ink/80 hover:text-coral transition-colors">/ Animacje fizyki</a></li>
-                    <li><a href="#/mapa-wiedzy/" data-route="/mapa-wiedzy/" class="text-ink/80 hover:text-coral transition-colors">/ Mapa wiedzy</a></li>
-                    <li><a href="#/opinie/" data-route="/opinie/" class="text-ink/80 hover:text-coral transition-colors">/ Opinie</a></li>
-                    <li><a href="#/o-mnie/" data-route="/o-mnie/" class="text-ink/80 hover:text-coral transition-colors">/ O mnie</a></li>
-                    <li><a href="#/kontakt/" data-route="/kontakt/" class="text-ink/80 hover:text-coral transition-colors">/ Kontakt</a></li>
+                    <li><a href="./" data-route="/" class="text-ink/80 hover:text-coral transition-colors">/ Strona główna</a></li>
+                    <li><a href="zbiory-zadan/" data-route="/zbiory-zadan/" class="text-ink/80 hover:text-coral transition-colors">/ Zbiory zadań</a></li>
+                    <li><a href="matematyka/" data-route="/matematyka/" class="text-ink/80 hover:text-coral transition-colors">/ Matematyka</a></li>
+                    <li><a href="fizyka/" data-route="/fizyka/" class="text-ink/80 hover:text-coral transition-colors">/ Fizyka</a></li>
+                    <li><a href="animacje-fizyka/" data-route="/animacje-fizyka/" class="text-ink/80 hover:text-coral transition-colors">/ Animacje fizyki</a></li>
+                    <li><a href="mapa-wiedzy/" data-route="/mapa-wiedzy/" class="text-ink/80 hover:text-coral transition-colors">/ Mapa wiedzy</a></li>
+                    <li><a href="opinie/" data-route="/opinie/" class="text-ink/80 hover:text-coral transition-colors">/ Opinie</a></li>
+                    <li><a href="o-mnie/" data-route="/o-mnie/" class="text-ink/80 hover:text-coral transition-colors">/ O mnie</a></li>
+                    <li><a href="kontakt/" data-route="/kontakt/" class="text-ink/80 hover:text-coral transition-colors">/ Kontakt</a></li>
                 </ul>
             </div>
 
@@ -321,7 +580,7 @@
                 </p>
                 <p class="text-xs text-muted">Zajęcia 100% online • IDroo, Miro, GoodNotes, Obsidian</p>
                 <div class="pt-1">
-                    <a href="#/kontakt/" data-route="/kontakt/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-coral hover:text-coralHover transition-colors">
+                    <a href="kontakt/" data-route="/kontakt/" class="inline-flex items-center gap-1.5 text-xs font-semibold text-coral hover:text-coralHover transition-colors">
                         <span>Napisz wiadomość lub sprawdź terminy</span>
                         <span>→</span>
                     </a>
@@ -338,18 +597,5 @@
         </div>
     </div>
 </footer>
-
-<script src="js/data.js?v=5"></script>
-<script src="js/i18n.js?v=5"></script>
-<script src="js/components.js?v=5"></script>
-<script src="js/reviews.js?v=5"></script>
-<script src="js/pages.js?v=5"></script>
-<script src="js/pdf-engine.js?v=5"></script>
-<script src="js/labs.js?v=5"></script>
-<script src="js/physics-animations.js?v=5"></script>
-<script src="js/knowledge-map-data.js?v=5"></script>
-<script src="js/skill-tree.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
 </body>
 </html>
-

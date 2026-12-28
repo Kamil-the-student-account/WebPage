@@ -2,7 +2,6 @@
 
 const I18n = (() => {
     const STORAGE_KEY = 'website-language';
-    const PAGE_TITLE = 'Kamil Kowalewski - Korepetycje z Matematyki i Fizyki | AGH';
     const translations = {
         'Matematyka & Fizyka': 'Mathematics & Physics',
         'Dynamika': 'Dynamics', 'Bryła sztywna': 'Rigid body', 'Termodynamika': 'Thermodynamics', 'Grawitacja': 'Gravitation', 'Magnetyzm': 'Magnetism', 'Elektrostatyka': 'Electrostatics', 'Prąd': 'Electric current', 'Fizyka atomowa': 'Atomic physics', 'Fizyka jądrowa': 'Nuclear physics', 'Fale': 'Waves',
@@ -558,7 +557,7 @@ const I18n = (() => {
         'Informacja o prywatności': 'Privacy notice',
         'Wróć do strony': 'Back to the website',
         '← Wróć do strony': '← Back to the website',
-        'Ostatnia aktualizacja: 19 grudnia 2026 r.': 'Last updated: 19 December 2026',
+        'Ostatnia aktualizacja: 28 grudnia 2026 r.': 'Last updated: 28 December 2026',
         'Administrator danych': 'Data controller',
         'Jakie dane i w jakim celu': 'Data collected and purposes',
         'Podstawa przetwarzania': 'Legal basis',
@@ -572,7 +571,7 @@ const I18n = (() => {
         'Formularz może zawierać imię, adres e-mail, opcjonalny telefon lub komunikator, wybrany przedmiot i poziom nauki, preferowany termin oraz treść wiadomości. Wykorzystuję te informacje wyłącznie do odpowiedzi na zapytanie i ustalenia korepetycji.': 'The form may collect your name, email address, optional phone number or messaging handle, subject and study level, preferred time, and message. I use this information only to respond to your enquiry and arrange tutoring.',
         'Dane przetwarzam w celu podjęcia działań przed zawarciem umowy na Twoje żądanie (art. 6 ust. 1 lit. b RODO). Jeśli dojdzie do współpracy, mogę przechowywać niezbędną korespondencję w celu ustalenia, dochodzenia lub obrony roszczeń (art. 6 ust. 1 lit. f RODO).': 'I process data to take steps at your request before entering into an agreement (GDPR Article 6(1)(b)). If we work together, I may retain necessary correspondence to establish, exercise, or defend legal claims (Article 6(1)(f)).',
         'Zapytania, które nie zakończą się współpracą, usuwam po zakończeniu korespondencji, nie później niż po 6 miesiącach. Dane związane z lekcjami przechowuję przez okres współpracy oraz tak długo, jak jest to niezbędne do rozliczenia spraw i ewentualnych roszczeń.': 'Enquiries that do not lead to tutoring are deleted when the correspondence ends, and no later than six months afterward. Lesson-related data is kept during our work together and for as long as needed to resolve related matters or legal claims.',
-        'Dane z formularza są przekazywane usłudze FormSubmit, która dostarcza wiadomość na mój adres e-mail. Dostawca hostingu oraz usługi zewnętrzne używane do ładowania czcionek i bibliotek strony (Google Fonts, jsDelivr i Tailwind CDN) mogą przetwarzać dane techniczne, takie jak adres IP i informacje o przeglądarce.': 'Form data is sent to FormSubmit, which delivers the message to my email address. The hosting provider and external services used to load fonts and website libraries (Google Fonts, jsDelivr, and Tailwind CDN) may process technical data such as your IP address and browser information.',
+        'Dane z formularza są przekazywane usłudze FormSubmit, która dostarcza wiadomość na mój adres e-mail. Dostawca hostingu oraz usługi zewnętrzne używane do ładowania czcionek i bibliotek strony (Google Fonts i jsDelivr) mogą przetwarzać dane techniczne, takie jak adres IP i informacje o przeglądarce.': 'Form data is sent to FormSubmit, which delivers the message to my email address. The hosting provider and external services used to load fonts and website libraries (Google Fonts and jsDelivr) may process technical data such as your IP address and browser information.',
         'Możesz żądać dostępu do danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania, a w przypadkach przewidzianych prawem także ich przeniesienia. Przysługuje Ci również prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych. W sprawach danych napisz na adres:': 'You may request access to, correction, erasure, or restriction of your data and, where provided by law, data portability. You may also lodge a complaint with the Polish Data Protection Authority. For data-related requests, email:',
         'Podanie imienia i adresu e-mail jest dobrowolne, ale niezbędne, żebym mógł odpowiedzieć na zapytanie. Pozostałe pola formularza są opcjonalne.': 'Providing your name and email address is voluntary but necessary for me to respond. The other form fields are optional.',
         'Strona zapisuje wybrany język w pamięci lokalnej przeglądarki (localStorage). Nie używam własnych plików cookies ani narzędzi analitycznych. Zewnętrzne usługi wymienione powyżej mogą stosować własne mechanizmy zgodnie ze swoimi zasadami.': 'The site stores your selected language in your browser’s local storage. I do not use my own cookies or analytics tools. The external services listed above may use their own technologies under their respective policies.',
@@ -851,7 +850,6 @@ const I18n = (() => {
 
     function apply(root = document.documentElement) {
         if (root) translateNode(root);
-        if (root === document.documentElement) document.title = t(PAGE_TITLE);
         document.documentElement.lang = language;
         updateControls();
     }
